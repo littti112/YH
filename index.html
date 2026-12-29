@@ -1629,6 +1629,36 @@ dialog.social-dialog{width:min(94vw,560px);max-height:90svh;border:1px solid #c5
 .inbox-contact .inbox-handle{display:inline-block;max-width:100%;overflow-wrap:anywhere}
 .inbox-sender{overflow-wrap:anywhere}
 
+/* Journal — a magazine contents page instead of a row of sub-tabs. */
+.cocoa-editorial .journal-contents{max-width:720px;margin:0 auto;padding-bottom:6px}
+.cocoa-editorial .journal-mast{margin-bottom:0;padding-bottom:17px}
+.cocoa-editorial .journal-mast p{font:italic clamp(12px,3vw,16px)/1.3 Georgia,serif;white-space:nowrap}
+.cocoa-editorial .journal-index{display:flex;flex-direction:column}
+.cocoa-editorial .journal-index-entry{display:flex;align-items:center;gap:16px;padding:clamp(17px,3vw,28px) 8px;border-bottom:1px solid #b9a69b;color:#442216;background:transparent;min-width:0}
+.cocoa-editorial .journal-index-copy{display:flex;flex:1;min-width:0;flex-direction:column;align-items:flex-start;gap:6px}
+.cocoa-editorial .journal-index-label{font:750 10px/1.25 system-ui,sans-serif;letter-spacing:.17em;color:#725950}
+.cocoa-editorial .journal-index-copy strong{font:700 italic clamp(30px,7.8vw,46px)/1.02 Georgia,serif;letter-spacing:-.045em}
+.cocoa-editorial .journal-index-description{font-size:13px;line-height:1.5;color:#725950}
+.cocoa-editorial .journal-index-entry>.warm-chevron{margin:0 5px 0 auto;flex:none}
+.cocoa-editorial .journal-index-entry:hover{background:#fff8dc}
+.cocoa-editorial .journal-index-inbox{background:#f2eaf5;border:1px solid #b9a69b;margin:18px 0 0;padding:17px 14px;gap:16px}
+.cocoa-editorial .journal-index-inbox:hover{background:#ebdbf0}
+.cocoa-editorial .journal-envelope{display:grid;place-items:center;flex:none;width:clamp(44px,14vw,72px);aspect-ratio:1.25;background:#fff1b9;border:1px solid #a88d81;transform:rotate(-8deg);margin:0 2px}
+.cocoa-editorial .journal-envelope .inbox-mail{color:#442216;border-color:currentColor}
+.cocoa-editorial .journal-envelope .inbox-mail:after{border-color:currentColor}
+.cocoa-editorial .journal-return{margin:0 0 12px}
+.cocoa-editorial .journal-return .back-link{font-size:13px;line-height:1.4;min-height:32px;gap:9px}
+.cocoa-editorial .journal-section-head h1{font-size:clamp(34px,9vw,68px)}
+.cocoa-editorial .journal-section-head p{max-width:43%;line-height:1.5}
+@media(max-width:370px){
+ .cocoa-editorial .journal-mast{gap:6px}
+ .cocoa-editorial .journal-mast h1{font-size:41px}
+ .cocoa-editorial .journal-mast p{font-size:11px}
+ .cocoa-editorial .journal-index-inbox{gap:10px;padding:15px 10px}
+ .cocoa-editorial .journal-index-entry{padding-block:15px}
+ .cocoa-editorial .journal-section-head{flex-wrap:wrap;gap:8px}
+}
+
 </style></head>
 <body><main class="desktop"><section class="window" aria-label="유한𖤐따뜻따뜻"><header class="toolbar magazine-masthead"><a class="brand" href="#cover" aria-label="유한 𖤐 따뜻따뜻">유한 <svg class="brand-star" aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M12 2.5 17.9 20.7 2.5 9.45 21.5 9.45 6.1 20.7Z"/></svg> 따뜻따뜻</a><span class="warm-date">03.21 ♡ 11.27</span></header><section id="warmMast" class="warm-mast" hidden><h1>Warm <span>days.</span></h1><p>유단태 &amp; 한예영</p></section><nav id="tabs" aria-label="分頁" hidden></nav><section id="content" class="content" aria-live="polite"></section></section><footer class="desktop-footer"><span>YH © 따뜻따뜻</span><a id="adminEntry" hidden href="#admin">管理後台</a><span>유단태 ♡ 한예영</span></footer></main><dialog id="modal" aria-labelledby="dialogTitle"><div class="dialog-head"><span id="dialogTitle">ALBUM</span><button id="modalClose" class="icon" aria-label="關閉圖片">×</button></div><div id="modalBody"></div></dialog><script>
 window.YH_DATA = {
@@ -2910,16 +2940,23 @@ function storyPage(parts,sub){
  const s=[...D.stories,...D.daily].find(x=>x.id===sub);
  if(s)return storyRead(s,["horizontal","vertical"].includes(parts[2])?timelineRoute(parts[2],storyCats.some(x=>x[0]===parts[3])?parts[3]:"all"):D.daily.includes(s)?"story/daily":"story/chapters");
  if(sub==="event"){const e=D.timeline.find(x=>x.id===parts[2]&&x.body);if(e)return storyRead(e,timelineRoute(parts[3]==="horizontal"?"horizontal":"vertical",storyCats.some(x=>x[0]===parts[4])?parts[4]:"all"));}
- const mode=["chapters","daily","inbox"].includes(sub)?sub:"timeline";
- const nav='<nav class="story-tabs" aria-label="故事分類">'+[["timeline","Timeline"],["chapters","Main story"],["daily","Daily notes"],["inbox","Inbox"]].map(([k,v])=>'<a href="#story/'+k+'" '+(mode===k?'aria-current="page"':'')+'>'+v+'</a>').join("")+'</nav>';
- const title=editorialHead("Our journal.","兩人的相遇與日常");
- if(mode==="inbox")return title+nav+inboxPage(parts[2]);
- if(mode==="chapters")return title+nav+storyChapterList();
- if(mode==="daily")return title+nav+(D.daily.length?D.daily.map(s=>entry(s,"story/"+s.id)).join(""):empty("交往後日常目前尚未收錄。"));
+ const sections=[
+  ["timeline","Timeline.","THE MOMENTS","一起走過的時間"],
+  ["chapters","Main story.","THE STORY","從初次相遇開始的故事"],
+  ["daily","Daily notes.","EVERYDAY LIFE","兩個人的日常片段"],
+  ["inbox","Inbox.","PRIVATE MESSAGES","他們的日常聊天紀錄"]
+ ];
+ const mode=sections.find(([k])=>k===sub);
+ if(!mode)return '<section class="journal-contents"><header class="editorial-head journal-mast"><h1>Journal.</h1><p>Our little stories.</p></header><nav class="journal-index" aria-label="Journal 目錄">'+sections.map(([k,name,label,description])=>'<a class="journal-index-entry'+(k==="inbox"?" journal-index-inbox":"")+'" href="#story/'+k+'">'+(k==="inbox"?'<span class="journal-envelope" aria-hidden="true"><span class="inbox-mail"></span></span>':"")+'<span class="journal-index-copy"><span class="journal-index-label">'+label+'</span><strong>'+name+'</strong><span class="journal-index-description">'+description+'</span></span><i class="warm-chevron" aria-hidden="true"></i></a>').join("")+'</nav></section>';
+ const back='<div class="journal-return"><a class="back-link" href="#story"><i class="warm-chevron left" aria-hidden="true"></i> Journal</a></div>';
+ const title=back+'<header class="editorial-head journal-section-head"><h1>'+mode[1]+'</h1><p>'+mode[3]+'</p></header>';
+ if(sub==="inbox")return back+inboxPage(parts[2]);
+ if(sub==="chapters")return title+storyChapterList();
+ if(sub==="daily")return title+(D.daily.length?D.daily.map(s=>entry(s,"story/"+s.id)).join(""):empty("交往後日常目前尚未收錄。"));
  const view=parts[2]==="horizontal"?"horizontal":"vertical",cat=storyCats.some(x=>x[0]===parts[3])?parts[3]:"all";
  const events=D.timeline.filter(e=>cat==="all"||e.category===cat);
  const controls='<div class="timeline-controls"><div class="timeline-view" aria-label="時間線方向">'+[["vertical","直向"],["horizontal","橫向"]].map(([k,v])=>'<a href="#'+timelineRoute(k,cat)+'" '+(k===view?'aria-current="true"':'')+'>'+v+'</a>').join("")+'</div><nav class="timeline-cats" aria-label="時間線分類">'+storyCats.map(([k,v])=>'<a href="#'+timelineRoute(view,k)+'" '+(k===cat?'aria-current="true"':'')+'>'+v+'</a>').join("")+'</nav></div>';
- return title+nav+controls+(events.length?(view==="horizontal"?timelineHorizontal(events,view,cat):timelineVertical(events,view,cat)):empty());
+ return title+controls+(events.length?(view==="horizontal"?timelineHorizontal(events,view,cat):timelineVertical(events,view,cat)):empty());
 }
 
 const albumAll="all";
