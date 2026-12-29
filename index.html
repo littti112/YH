@@ -1425,6 +1425,45 @@ dialog.album-dialog{border-color:#442216;background:#fffdf5;color:#442216;border
 .album-sticker.heart:before{content:none}
 .album-sticker.heart:after{inset:24%;width:auto;height:auto;transform:none;border-radius:0;clip-path:polygon(50% 19%,61% 7%,79% 5%,92% 16%,97% 33%,89% 51%,50% 94%,11% 51%,3% 33%,8% 16%,21% 5%,39% 7%)}
 
+/* Warm days — quieter, tighter photo arrangement */
+.cocoa-editorial .warm-hero{padding-top:8px;padding-bottom:13px}
+.cocoa-editorial .warm-photo-stack.two-covers{
+ grid-template-columns:repeat(20,minmax(0,1fr));width:95%;margin-left:2.5%;padding:7px 0 8px
+}
+.cocoa-editorial .warm-photo-stack.two-covers .cover-0{grid-column:1/12;transform:rotate(-3.8deg)}
+.cocoa-editorial .warm-photo-stack.two-covers .cover-1{grid-column:11/21;margin-top:clamp(21px,7vw,51px);transform:rotate(3.8deg)}
+.cocoa-editorial .warm-paw-badge{top:12px;right:4%;width:clamp(54px,13.5vw,96px);box-shadow:0 0 0 3px #fffdf5}
+.cocoa-editorial .warm-hero:has(.two-covers) .warm-paw-badge{top:10px;right:2%;transform:rotate(8deg)}
+.cocoa-editorial .warm-hero:has(.two-covers) .warm-note{bottom:0;right:0;width:clamp(92px,25%,160px)}
+.cocoa-editorial .warm-qq-row:has(.warm-qq-track){position:relative;z-index:5;margin-top:clamp(-45px,-9.5vw,-27px);margin-bottom:5px;align-items:flex-end}
+.cocoa-editorial .warm-qq-track{height:clamp(70px,16vw,92px);pointer-events:none}
+.cocoa-editorial .warm-runner{width:clamp(66px,15vw,86px);height:clamp(66px,15vw,86px)}
+.cocoa-editorial .warm-qq-toggle{margin-bottom:4px;position:relative;z-index:6;width:36px;height:36px;background:#fffdf5e8}
+.cocoa-editorial .warm-people{padding-top:12px}
+/* Reference-style lightly overlapped masonry, with a clean center and no busy stickers. */
+.cocoa-editorial .album-photo-stack{padding:14px clamp(12px,3.2vw,26px) 20px;column-gap:2px;gap:2px}
+.album-collage-column{flex:0 0 calc(50% - 1px)}
+.album-collage-column.column-1{padding-top:clamp(6px,2.6vw,16px)}
+.cocoa-editorial .album-photo-stack .album-stack{width:103%;margin-bottom:0;transform:rotate(var(--photo-angle));filter:none}
+.cocoa-editorial .album-photo-stack .album-stack:not(:last-child){margin-bottom:clamp(-11px,-2vw,-5px)}
+.cocoa-editorial .album-photo-stack .album-stack:last-child{margin-bottom:0}
+.cocoa-editorial .album-photo-stack.single-photo .album-stack{width:min(88%,430px);margin:0}
+.cocoa-editorial .album-polaroid{padding:clamp(4px,1.1vw,8px);border:1px solid #594034;box-shadow:1px 2px 2px #4422160a}
+.cocoa-editorial .album-stack:focus-visible{transform:rotate(0) translateY(-2px)}
+@media(hover:hover){.cocoa-editorial .album-stack:hover{transform:rotate(0) translateY(-2px)}}
+
+/* Keep the timeline age chips readable in both layout directions. */
+.cocoa-editorial .vertical-timeline .story-ages,
+.cocoa-editorial .timeline-scroll .story-ages,
+.cocoa-editorial .chapter-copy .story-ages{
+ display:flex;visibility:visible;opacity:1;flex-wrap:wrap;gap:5px;font-size:clamp(11px,2.5vw,13px);line-height:1.4
+}
+.cocoa-editorial .story-ages .age-dantae,.cocoa-editorial .story-ages .age-yeyoung{
+ display:inline-block;visibility:visible;opacity:1;color:#442216;font-weight:650;white-space:nowrap;border-radius:3px;padding:3px 7px
+}
+.cocoa-editorial .story-ages .age-dantae{background:#f8edbd}
+.cocoa-editorial .story-ages .age-yeyoung{background:#e8d4ef}
+
 </style></head>
 <body><main class="desktop"><section class="window" aria-label="유한𖤐따뜻따뜻"><header class="toolbar"><div class="history" id="history" hidden><button id="back" class="icon" aria-label="上一頁">←</button><button id="forward" class="icon" aria-label="下一頁">→</button></div><a class="brand" href="#cover" aria-label="유한 𖤐 따뜻따뜻">유한 <svg class="brand-star" aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M12 2.5 17.9 20.7 2.5 9.45 21.5 9.45 6.1 20.7Z"/></svg> 따뜻따뜻</a><span class="warm-date">03.21 ♡ 11.27</span><form id="searchForm" class="search"><svg class="magnify" aria-hidden="true" viewBox="0 0 22 22" fill="none"><circle cx="9.3" cy="9.3" r="6.1"/><path d="M13.7 13.7 19.4 19.4"/></svg><input id="searchInput" placeholder="搜尋檔案" aria-label="搜尋檔案" type="search"></form><div class="controls"><button class="icon" id="minimize" aria-label="收合視窗" title="收合視窗">−</button><button class="icon" id="maximize" aria-label="切換視窗大小" title="切換視窗大小">□</button><button class="icon" id="close" aria-label="返回封面" title="返回封面">×</button></div></header><section id="warmMast" class="warm-mast" hidden><h1>Warm <span>days.</span></h1><p>유단태 &amp; 한예영</p></section><nav id="tabs" aria-label="分頁" hidden></nav><section id="content" class="content" aria-live="polite"></section></section><footer class="desktop-footer"><span>YH © 따뜻따뜻</span><a id="adminEntry" hidden href="#admin">管理後台</a><span>유단태 ♡ 한예영</span></footer></main><dialog id="modal" aria-labelledby="dialogTitle"><div class="dialog-head"><span id="dialogTitle">ALBUM</span><button id="modalClose" class="icon" aria-label="關閉圖片">×</button></div><div id="modalBody"></div></dialog><script>
 window.YH_DATA = {
@@ -2433,18 +2472,41 @@ function profile(p){
 }
 const storyCats=[["all","ALL"],["couple","柳韓"],["dantae","丹泰"],["yeyoung","奕煐"],["hanhwan","韓煥"],["aoliu","奧柳"],["other","其他"]];
 const fmtDate=d=>String(d||"").replace(/-/g,".");
+// Age calculations use complete civil dates, independent from the month/day shown on profile cards.
+const canonicalBirthdays={dantae:"2001-03-21",yeyoung:"2002-11-27"};
+function dateParts(value){
+ const text=String(value??"").normalize("NFKC").trim();
+ const m=text.match(/^(\d{4})\s*[-.\/年]\s*(\d{1,2})\s*[-.\/月]\s*(\d{1,2})(?:日)?$/);
+ if(!m)return null;
+ const [y,mo,d]=m.slice(1).map(Number),dt=new Date(Date.UTC(y,mo-1,d));
+ if(y<1000||dt.getUTCFullYear()!==y||dt.getUTCMonth()!==mo-1||dt.getUTCDate()!==d)return null;
+ return [y,mo,d];
+}
+function timelineBirth(id){
+ const raw=D.profiles.find(p=>p.id===id)?.facts?.find(x=>x[0]==="生日")?.[1];
+ if(dateParts(raw))return raw;
+ const fallback=canonicalBirthdays[id];
+ if(!fallback)return "";
+ const short=String(raw??"").normalize("NFKC").trim().match(/^(\d{1,2})\s*[-.\/月]\s*(\d{1,2})(?:日)?$/);
+ if(short){const guess=fallback.slice(0,4)+"-"+short[1]+"-"+short[2];if(dateParts(guess))return guess;}
+ return fallback;
+}
 function ageAt(date,birthday){
- const d=String(date).replace(/\./g,"-"), b=String(birthday).replace(/\./g,"-");
- if(d<b)return null;
- return Number(d.slice(0,4))-Number(b.slice(0,4))-(d.slice(5)<b.slice(5)?1:0);
+ const d=dateParts(date),b=dateParts(birthday);
+ if(!d||!b)return undefined;
+ const before=d[1]<b[1]||(d[1]===b[1]&&d[2]<b[2]);
+ const age=d[0]-b[0]-(before?1:0);
+ return age<0?null:age;
+}
+function ageText(age,compact=false){
+ return age===undefined?"—":age===null?"未出生":age+(compact?"歲":" 歲");
 }
 function ageLabel(date,end,birthday){
- const a=ageAt(date,birthday),b=end?ageAt(end,birthday):a, f=v=>v===null?"未出生":v+" 歲";
- return a===b?f(a):f(a)+" → "+f(b);
+ const a=ageAt(date,birthday),b=end?ageAt(end,birthday):a;
+ return a===b?ageText(a):ageText(a)+" → "+ageText(b);
 }
 function ages(date,end){
- const birth=id=>D.profiles.find(p=>p.id===id).facts.find(x=>x[0]==="生日")[1];
- return '<div class="story-ages"><span class="age-dantae">丹泰 '+esc(ageLabel(date,end,birth("dantae")))+'</span><span class="age-yeyoung">奕煐 '+esc(ageLabel(date,end,birth("yeyoung")))+'</span></div>';
+ return '<div class="story-ages"><span class="age-dantae">丹泰 '+esc(ageLabel(date,end,timelineBirth("dantae")))+'</span><span class="age-yeyoung">奕煐 '+esc(ageLabel(date,end,timelineBirth("yeyoung")))+'</span></div>';
 }
 function storyInline(raw){
  return String(raw).split(/(<[^>]+>)/g).map(t=>{
@@ -2592,8 +2654,7 @@ function timelineVertical(events,view,cat){
 function timelineHorizontal(events,view,cat){
  const yearMin=Math.min(...events.map(e=>+e.date.slice(0,4))),yearMax=Math.max(...events.map(e=>+(e.end||e.date).slice(0,4))),units=yearMax-yearMin+1;
  const start=Date.UTC(yearMin,0,1),finish=Date.UTC(yearMax+1,0,1),pos=d=>(Date.parse(d+"T00:00:00Z")-start)/(finish-start)*100;
- const birth=id=>D.profiles.find(p=>p.id===id).facts.find(x=>x[0]==="生日")[1];
- const shortAge=(date,id)=>{const a=ageAt(date,birth(id));return a===null?"未出生":a+"歲"};
+ const shortAge=(date,id)=>ageText(ageAt(date,timelineBirth(id)),true);
  const marks=Array.from({length:units},(_,i)=>{const d=(yearMin+i)+"-01-01";return {x:pos(d),label:"丹 "+shortAge(d,"dantae")+"／奕 "+shortAge(d,"yeyoung")}});
  const ticks=marks.map(m=>'<span class="track-tick" style="left:'+m.x+'%">'+esc(m.label)+'</span>').join(""),grid=marks.map(m=>'<span class="track-tick" style="left:'+m.x+'%"></span>').join("");
  return '<p class="timeline-hint">左右滑動查看年齡，長條表示時間區間。</p><div class="timeline-scroll" tabindex="0" aria-label="橫向時間線（可左右捲動）"><div class="track-sheet" style="--track-width:'+Math.max(480,units*128)+'px"><div class="track-row track-header"><div class="track-label">事件／年齡</div><div class="track-area">'+ticks+'</div></div>'+events.map(e=>{const a=pos(e.date),b=pos(e.end||e.date);return '<div class="track-row category-'+e.category+'"><div class="track-label">'+ages(e.date,e.end)+'<p class="event-date"><span class="event-tag">'+esc(eventCat(e))+'</span> <span class="event-monthday">'+esc(eventDate(e))+'</span></p><h3>'+eventTitle(e,view,cat)+'</h3></div><div class="track-area">'+grid+(b>a?'<span class="duration-bar" style="left:'+a+'%;width:'+(b-a)+'%"></span><span class="timeline-dot track-dot" style="left:'+b+'%"></span>':'')+'<span class="timeline-dot track-dot" style="left:'+a+'%"></span></div></div>'}).join("")+'</div></div>';
@@ -2633,10 +2694,9 @@ function albumShown(f){
 function albumArtist(x){return x.artist||"未填寫"}
 function albumRatio(x){return /^\d+\/[1-9]\d*$/.test(x.ratio||"")&&Number(x.ratio.split("/")[0])>0?x.ratio:"4/5"}
 function albumCard(x,i=0){
- const angles=[-5,5,3,-5,-4,5],stickers={0:"tape",3:"star",6:"heart",9:"tape"};
- const sticker=stickers[i%11];
+ const angles=[-3.8,3.2,2.9,-3.5,-2.7,3.9];
  return '<button type="button" class="album-tile album-stack" data-open="album:'+esc(x.id)+'" aria-label="'+esc(x.title||"委託稿件")+'" style="--art-ratio:'+albumRatio(x)+';--photo-angle:'+angles[i%angles.length]+'deg;--photo-layer:'+(i+1)+'">'+
- '<div class="album-polaroid"><div class="album-frame '+tone(x.tone)+'">'+(x.image?'<img draggable="false" src="'+path(x.image)+'" alt="'+esc(x.title||"委託稿件")+'" loading="lazy" decoding="async">':'<div class="album-placeholder"><span class="photoicon" aria-hidden="true"></span></div>')+'</div></div>'+(sticker?'<span class="album-sticker '+sticker+'" aria-hidden="true"></span>':"")+'</button>';
+ '<div class="album-polaroid"><div class="album-frame '+tone(x.tone)+'">'+(x.image?'<img draggable="false" src="'+path(x.image)+'" alt="'+esc(x.title||"委託稿件")+'" loading="lazy" decoding="async">':'<div class="album-placeholder"><span class="photoicon" aria-hidden="true"></span></div>')+'</div></div>'+'</button>';
 }
 function albumCollage(shown){
  if(shown.length===1)return '<div class="album-masonry album-photo-stack single-photo">'+albumCard(shown[0],0)+'</div>';
