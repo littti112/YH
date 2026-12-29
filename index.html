@@ -1,0 +1,1513 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f7f3e9"><title>YH · 柳韓檔案館</title><style>:root{--ink:#454550;--paper:#fff;--cream:#f7f3e9;--gold:#f4e6b5;--purple:#e1d9f2;--stroke:1px;--line:var(--stroke) solid var(--ink);--inner-radius:2px;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;color:var(--ink);background:var(--cream);font-size:16px}*{box-sizing:border-box}body{margin:0;background-image:radial-gradient(#d9d0bf 1px,transparent 1px);background-size:20px 20px}button,input{font:inherit;color:inherit}button,a{ -webkit-tap-highlight-color:transparent}button{cursor:pointer}a{color:inherit;text-decoration:none}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #7966a2;outline-offset:3px}button:disabled{opacity:.35;cursor:default}[hidden]{display:none!important}.desktop{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:clamp(14px,5vw,64px) clamp(12px,5vw,60px);gap:17px}.window{width:min(100%,1080px);min-width:0;background:white;border:var(--line);border-radius:17px;box-shadow:7px 7px 0 var(--ink);overflow:hidden;transition:width .2s}.window.expanded{width:100%}.toolbar{display:flex;gap:12px;align-items:center;background:var(--cream);border-bottom:var(--line);padding:14px 18px;min-height:68px}.brand{font-size:clamp(14px,2.1vw,22px);font-weight:800;white-space:nowrap;letter-spacing:-.06em}.brand-star{display:inline-block;width:1.02em;height:1.02em;vertical-align:-.12em;overflow:visible;flex:none}.brand-star path,.magnify circle,.magnify path{stroke:currentColor;stroke-width:var(--stroke);stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}.history,.controls{display:flex;gap:5px;align-items:center}.icon{height:32px;min-width:32px;border:var(--line);background:white;border-radius:var(--inner-radius);font-size:22px;line-height:1;padding:0 5px;font-weight:700}.history .icon{border:0;background:transparent;font-size:25px}.icon:hover:not(:disabled){background:var(--gold)}.search{flex:1;min-width:70px;display:flex;align-items:center;gap:9px;border:var(--line);border-radius:var(--inner-radius);background:white;padding:5px 9px;margin:0}.search input{border:0;background:transparent;width:100%;min-width:0;outline:none;font-size:14px}.magnify{display:block;width:17px;height:17px;flex:none;overflow:visible}.desktop-footer{display:flex;justify-content:space-between;width:min(100%,1080px);font-size:12px;color:#6f6971;gap:10px}.content{padding:clamp(15px,3vw,36px);min-height:460px;max-height:72svh;overflow:auto;scrollbar-color:#b7aec4 #faf8f3}.cover{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,3vw,32px);position:relative;padding:4px 7px 58px;align-items:start;min-height:0}.cover .artframe:nth-child(2){margin-top:clamp(25px,5vw,65px)}.artframe{border:var(--line);overflow:hidden;position:relative;background:var(--tone,var(--cream));min-width:0}.artframe img{width:100%;height:100%;display:block;object-fit:contain}.cover .artframe{aspect-ratio:4/5;max-height:48svh;border-radius:var(--inner-radius)}.gold{--tone:var(--gold)}.purple{--tone:var(--purple)}.cream{--tone:var(--cream)}.placeholder{height:100%;min-height:100px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:12px;color:var(--ink);background:repeating-linear-gradient(135deg,transparent,transparent 22px,#ffffff45 22px,#ffffff45 23px)}.placeholder .photoicon{width:56px;height:45px;border:var(--stroke) solid currentColor;border-radius:6px;position:relative;opacity:.6;overflow:hidden}.photoicon:before{content:"";position:absolute;width:9px;height:9px;border:var(--stroke) solid currentColor;border-radius:50%;top:7px;left:8px}.photoicon:after{content:"";position:absolute;width:35px;height:35px;transform:rotate(45deg);border:var(--stroke) solid currentColor;left:16px;top:23px}.placeholder strong{font-size:clamp(13px,1.9vw,19px);letter-spacing:.07em}.placeholder small{font-size:12px;opacity:.7}.start{position:absolute;bottom:0;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:15px;border:var(--line);border-radius:var(--inner-radius);padding:10px 24px;font-weight:800;letter-spacing:.14em;background:white;box-shadow:3px 3px 0 var(--ink)}.start:hover{background:var(--gold);transform:translate(-50%,-2px)}#tabs{display:flex;border-bottom:var(--line);padding:0 20px;gap:8px}#tabs a{flex:1;text-align:center;padding:20px 0 16px;position:relative;font-weight:850;font-size:clamp(13px,2.5vw,26px);letter-spacing:.06em}#tabs a[aria-current=page]:after{content:"";position:absolute;bottom:-2px;left:10%;width:80%;height:2px;border-radius:0;background:var(--ink)}#tabs a:hover{background:var(--cream)}.folders{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2.5vw,28px)}.folder{border:var(--line);border-radius:6px;background:var(--tone);padding:clamp(15px,3vw,34px);min-height:clamp(140px,25vw,290px);display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:20px;text-align:left;box-shadow:3px 4px 0 var(--ink);transition:transform .15s}.folder:hover{transform:translate(-2px,-3px);box-shadow:5px 7px 0 var(--ink)}.folder strong{font-size:clamp(17px,3.1vw,35px);font-weight:900;letter-spacing:-.035em;line-height:1.05}.folder.wide{grid-column:1/-1;min-height:0;flex-direction:row;justify-content:flex-start;align-items:center;gap:clamp(12px,4vw,40px);padding-block:18px}.folder-art{width:clamp(65px,13vw,145px);height:auto;aspect-ratio:1.35;object-fit:contain}.folder.wide .folder-art{width:clamp(58px,9vw,100px)}.folder-drawing{display:block;position:relative;width:clamp(65px,13vw,145px);aspect-ratio:1.4;border:var(--line);border-radius:12px;background:white;margin-top:15px}.folder-drawing:before{content:"";position:absolute;width:40%;height:15px;left:-2px;top:-16px;border:var(--line);border-bottom:0;border-radius:8px 8px 0 0;background:white}.folder-drawing:after{content:"♡";position:absolute;inset:18% 25%;border:var(--line);background:var(--tone);border-radius:5px;display:grid;place-items:center;font-size:clamp(18px,4vw,40px)}.wide .folder-drawing{width:clamp(58px,9vw,100px)}.wide .folder-drawing:after{content:none}.page-title{display:flex;gap:12px;align-items:center;margin:0 0 20px}.page-title h1{font-size:clamp(22px,4vw,36px);margin:0;line-height:1.2}.back-link{display:inline-block;border:var(--line);border-radius:var(--inner-radius);padding:6px 10px;font-weight:700;background:white}.profile{display:grid;grid-template-columns: minmax(0,2fr) minmax(0,3fr);gap:25px}.profile .artframe{aspect-ratio:3/4;border-radius:var(--inner-radius)}.profile h2{font-size:25px;margin:0 0 5px}.profile p,.article p{line-height:1.85;white-space:pre-line;overflow-wrap:anywhere}.facts{display:grid;grid-template-columns:auto 1fr;gap:10px 20px;padding:16px;border:var(--line);border-radius:var(--inner-radius);background:var(--tone)}.facts dt{font-weight:700}.facts dd{margin:0}.subsection{margin-top:24px;border-top:1px solid #d5d0d6;padding-top:16px}.subsection h3{font-size:17px;margin:0}.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}.chip{padding:7px 13px;border:var(--line);border-radius:var(--inner-radius);background:white}.chip.active{background:var(--gold);font-weight:700}.entries{display:grid;gap:12px}.entry{display:block;border:var(--line);border-radius:var(--inner-radius);background:var(--cream);padding:17px}.entry:hover{background:var(--purple)}.entry h2{margin:4px 0;font-size:21px}.entry p{margin:5px 0;line-height:1.6}.meta{font-size:13px;color:#716b74}.timeline{border-left:var(--line);margin-left:10px;padding-left:20px}.timeline .entry{position:relative}.timeline .entry:before{content:"";width:11px;height:11px;border:var(--line);background:var(--gold);border-radius:50%;position:absolute;left:-29px;top:20px}.masonry{columns:3 180px;column-gap:16px}.tile{display:block;width:100%;break-inside:avoid;margin:0 0 17px;text-align:left;border:0;padding:0;background:transparent}.tile .artframe{border-radius:var(--inner-radius);aspect-ratio:var(--ratio,4/5)}.tile .artframe:has(img){aspect-ratio:auto}.tile .artframe img{height:auto}.tile strong{display:block;margin:7px 0 2px}.outfits{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px}.outfits .tile{margin:0}.empty{padding:28px;border:var(--stroke) dashed #ada4b1;border-radius:var(--inner-radius);text-align:center;line-height:1.8}.article{max-width:760px;margin:0 auto}.article h1{font-size:30px}.article .artframe{aspect-ratio:3/4;max-width:360px;margin:16px auto}.collapsed .content,.collapsed #tabs{display:none!important}dialog{width:min(90vw,680px);max-height:86svh;border:var(--line);padding:0;border-radius:12px;box-shadow:6px 6px 0 var(--ink);color:var(--ink);background:white}dialog::backdrop{background:#45455080}.dialog-head{display:flex;justify-content:space-between;align-items:center;background:var(--cream);border-bottom:var(--line);padding:10px 16px;font-weight:bold}#modalBody{padding:18px}#modalBody .artframe{height:min(50vh,440px);border-radius:var(--inner-radius)}.fade{animation:appear .23s ease-out}@keyframes appear{from{opacity:.4;transform:translateY(5px)}to{opacity:1;transform:none}}@media(max-width:600px){.desktop{padding:14px 10px 24px;justify-content:center}.window{border-radius:12px;box-shadow:4px 4px 0 var(--ink)}.toolbar{gap:6px;padding:9px 8px;flex-wrap:wrap;min-height:0}.brand{flex:1;font-size:17px}.search{order:5;flex-basis:100%}.icon{height:29px;min-width:29px;font-size:19px}.history{gap:1px}.history .icon{min-width:25px;padding:0;font-size:22px}.controls{gap:3px}#tabs{padding:0 5px;gap:0}#tabs a{font-size:clamp(11px,3.4vw,17px);padding:16px 0 12px}.content{max-height:76svh;min-height:0;padding:14px}.cover{padding:4px 0 62px;gap:10px}.cover .artframe{aspect-ratio:3/4;max-height:none}.cover .artframe:nth-child(2){margin-top:24px}.folder{min-height:175px;padding:16px 12px;gap:20px}.folder strong{font-size:clamp(16px,4.6vw,23px)}.folder.wide{min-height:86px}.folders{gap:14px}.profile{grid-template-columns:1fr;gap:17px}.profile .artframe{max-height:310px}.masonry{columns:2 110px;column-gap:12px}.outfits{grid-template-columns:1fr 1fr}.desktop-footer{font-size:11px}.placeholder .photoicon{width:39px;height:32px}.photoicon:after{width:26px;height:26px;left:12px;top:17px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* v0.1 revision: white desktop, reduced shadow, character handbook */
+:root{background:#fff;--window-shadow:3px 3px 0 rgba(69,69,80,.23)}
+body{background:#fff;background-image:none}
+.window{box-shadow:var(--window-shadow)}
+dialog{box-shadow:var(--window-shadow)}
+.folder{box-shadow:2px 2px 0 rgba(69,69,80,.22)}
+.folder:hover{box-shadow:3px 3px 0 rgba(69,69,80,.25)}
+.start{box-shadow:2px 2px 0 rgba(69,69,80,.2)}
+.character-manual{max-width:1000px;margin:auto}
+.manual-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.manual-tabs{display:flex;gap:7px;flex-wrap:wrap}
+.manual-tab{display:block;padding:8px 12px;font-size:13px;font-weight:800;letter-spacing:.035em;border:var(--line);border-radius:var(--inner-radius);background:#fff}
+.manual-tab[aria-current=page]{background:var(--tone)}
+.manual-tab:hover{background:var(--tone)}
+.manual-spread{display:grid;grid-template-columns:minmax(0, .88fr) minmax(0,1.12fr);gap:clamp(16px,3vw,36px);align-items:stretch}
+.manual-portrait{display:flex;flex-direction:column;min-width:0;border:var(--line);border-radius:var(--inner-radius);overflow:hidden;background:var(--tone)}
+.manual-framebar{background:white;border-bottom:var(--line);display:flex;align-items:center;justify-content:space-between;padding:10px 13px;font-weight:800;font-size:13px;letter-spacing:.09em}
+.manual-art{border:0;flex:1;min-height:330px;aspect-ratio:3/4}
+.manual-art:has(img){display:flex;align-items:center;justify-content:center}
+.manual-art img{height:100%;max-height:565px;object-fit:contain}
+.manual-info{display:flex;flex-direction:column;gap:21px;min-width:0}
+.manual-name{background:var(--tone);border:var(--line);border-radius:var(--inner-radius);padding:19px 20px 16px;overflow-wrap:anywhere}
+.manual-name h1{font-size:clamp(28px,4.1vw,46px);font-weight:900;letter-spacing:-.055em;line-height:1.02;margin:0 0 9px}
+.manual-name p{font-weight:700;font-size:17px;margin:0}
+.manual-name p span{font-weight:500;font-size:14px;margin-left:10px;opacity:.81}
+.manual-info h2,.manual-detail h2{margin:0 0 12px;font-size:17px;font-weight:850;letter-spacing:.06em;display:flex;gap:9px;align-items:baseline;flex-wrap:wrap}
+.manual-info h2 span{font-size:13px;letter-spacing:0;font-weight:500;color:#716b74}
+.manual-facts{margin:0;display:grid;grid-template-columns:1fr 1fr;border-top:var(--line);border-left:var(--line);border-radius:var(--inner-radius);overflow:hidden}
+.manual-fact{padding:12px 13px;border-right:var(--line);border-bottom:var(--line);min-width:0}
+.manual-fact:last-child:nth-child(odd){grid-column:1/-1}
+.manual-fact dt{font-size:13px;color:#716b74;margin-bottom:5px}
+.manual-fact dd{font-weight:760;margin:0;font-size:17px;overflow-wrap:anywhere}
+.manual-intro{border-top:var(--line);padding-top:16px}
+.manual-intro p,.manual-detail p{line-height:1.85;margin:0;white-space:pre-line;overflow-wrap:anywhere}
+.manual-details{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-top:24px;padding-top:22px;border-top:var(--line)}
+.manual-detail{border:var(--line);border-radius:var(--inner-radius);overflow:hidden}
+.manual-detail h2{background:var(--tone);padding:10px 15px;margin:0;border-bottom:var(--line);font-size:15px;letter-spacing:0}
+.manual-detail p{padding:15px}
+@media(max-width:600px){.window{box-shadow:2px 2px 0 rgba(69,69,80,.22)}.manual-nav{gap:9px;margin-bottom:15px}.manual-tab{font-size:11px;padding:7px 9px}.manual-spread{grid-template-columns:1fr;gap:18px}.manual-portrait{width:min(100%,320px);margin:auto}.manual-art{min-height:0;max-height:360px}.manual-name{padding:15px}.manual-name h1{font-size:clamp(28px,9vw,38px)}.manual-fact{padding:11px}.manual-detail p{padding:12px}.manual-details{margin-top:17px;padding-top:16px}}
+/* Keep the whole portrait visible on typical desktop screens. */
+@media(min-width:601px){.desktop{padding-block:clamp(18px,3svh,32px)}.manual-art{min-height:280px;max-height:430px}.manual-art img{max-height:430px}}
+
+/* FILES official layout: independently expanding sections and footer navigation. */
+.character-manual{max-width:1000px}
+.manual-nav{margin-bottom:19px}
+.manual-spread{grid-template-columns:minmax(0,.91fr) minmax(0,1.09fr);gap:clamp(14px,2.8vw,32px);align-items:start}
+.manual-portrait{border-radius:var(--inner-radius);min-height:0}
+.manual-art{aspect-ratio:4/5;min-height:0;max-height:410px}
+.manual-art img{max-height:410px}
+.manual-info{gap:17px}
+.manual-name{padding:18px 20px}
+.manual-name h1{font-size:clamp(29px,4.3vw,48px);letter-spacing:-.065em}
+.manual-name p span{font-size:13px;letter-spacing:.045em}
+.manual-facts{grid-template-columns:1fr 1fr}
+.manual-fact{min-height:71px}
+.couple-hero{border:var(--line);border-radius:var(--inner-radius);overflow:hidden;background:var(--cream)}
+.couple-heading{display:flex;align-items:baseline;gap:18px;padding:13px 20px;background:linear-gradient(90deg,var(--gold),var(--purple));border-bottom:var(--line);flex-wrap:wrap}
+.couple-heading h1{font-size:clamp(26px,4vw,43px);margin:0;line-height:1.1;letter-spacing:-.04em}
+.couple-heading p{margin:0;font-weight:600;font-size:15px}
+.couple-art{aspect-ratio:16/9;border:0;max-height:420px}
+.couple-art img{object-fit:contain}
+.file-accordion{display:flex;flex-direction:column;gap:11px;margin-top:23px}
+.file-section{border:var(--line);border-radius:var(--inner-radius);overflow:hidden;background:#fff}
+.file-section summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:14px;cursor:pointer;background:var(--tone);padding:14px 18px;font-weight:800;font-size:17px}
+.file-section summary::-webkit-details-marker{display:none}
+.file-section summary:focus-visible{outline:3px solid var(--ink);outline-offset:-4px}
+.file-section[open] summary{border-bottom:var(--line)}
+.file-section summary:hover{filter:brightness(.98)}
+.expand-mark{width:22px;height:22px;flex:none;border:var(--line);position:relative;border-radius:var(--inner-radius);background:#fff}
+.expand-mark:before,.expand-mark:after{content:"";position:absolute;left:50%;top:50%;width:10px;height:var(--stroke);background:var(--ink);transform:translate(-50%,-50%)}
+.expand-mark:after{transform:translate(-50%,-50%) rotate(90deg)}
+.file-section[open] .expand-mark:after{display:none}
+.file-section-body{padding:5px 20px}
+.file-detail{padding:17px 0}
+.file-detail+.file-detail{border-top:1px solid #e1dee5}
+.file-detail h3{font-size:16px;font-weight:800;margin:0 0 8px;display:flex;gap:8px;align-items:baseline}
+.file-detail h3:before{content:"";display:inline-block;width:8px;height:8px;border:var(--line);background:var(--tone);border-radius:2px;flex:none}
+.file-detail p{margin:0;font-size:15px;line-height:1.9;white-space:pre-line;overflow-wrap:anywhere}
+.hex-value{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.color-swatch{display:inline-block;width:13px;height:13px;border:1px solid #aaa5ac;border-radius:var(--inner-radius);background:var(--swatch)}
+.file-footer{display:flex;align-items:center;justify-content:space-between;border-top:var(--line);margin-top:25px;padding-top:17px;gap:10px}
+.file-jump{display:inline-flex;align-items:center;gap:10px;font-weight:800;border:var(--line);border-radius:var(--inner-radius);padding:10px 15px;background:var(--tone);font-size:16px}
+.file-jump:hover{filter:brightness(.97)}
+.folder strong:lang(ko){letter-spacing:.01em}
+@media(max-width:600px){.manual-spread{grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);gap:12px;align-items:start}.manual-portrait{width:100%;margin:0}.manual-art{aspect-ratio:3/5;max-height:none}.manual-info{gap:10px}.manual-name{padding:11px 9px}.manual-name h1{font-size:clamp(23px,6.6vw,34px)}.manual-name p{font-size:14px}.manual-name p span{display:block;margin:4px 0 0;font-size:10px}.manual-basics h2{font-size:13px;gap:4px;margin-bottom:9px}.manual-basics h2 span{font-size:11px}.manual-facts{grid-template-columns:1fr}.manual-fact{min-height:0;display:flex;align-items:baseline;justify-content:space-between;gap:6px;padding:8px 6px}.manual-fact dt{white-space:nowrap;font-size:11px;margin:0}.manual-fact dd{font-size:12px;text-align:right}.manual-art .placeholder{padding:5px}.manual-art .placeholder strong{font-size:11px;letter-spacing:0}.manual-art .placeholder small{font-size:9px}.file-accordion{margin-top:18px;gap:9px}.file-section summary{padding:12px 13px;font-size:16px}.file-section-body{padding:2px 14px}.file-detail{padding:14px 0}.file-detail p{font-size:14px}.file-footer{margin-top:20px;padding-top:14px}.file-jump{font-size:14px;padding:8px 11px}.couple-heading{padding:12px;gap:10px}.couple-heading p{font-size:13px}.couple-art{aspect-ratio:4/3}.manual-nav{margin-bottom:14px}}
+@media(max-width:340px){.manual-spread{grid-template-columns:1fr}.manual-portrait{width:min(100%,260px);margin:auto}.manual-art{aspect-ratio:3/4;max-height:300px}.manual-facts{grid-template-columns:1fr 1fr}.manual-fact{display:block}.manual-fact dd{text-align:left;margin-top:4px}}
+
+/* FILES expand and collapse all */
+.file-section-controls{display:flex;justify-content:flex-end;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:2px}
+.file-section-controls button{display:inline-flex;align-items:center;gap:8px;border:var(--line);border-radius:var(--inner-radius);background:white;padding:7px 12px;font-size:13px;font-weight:700;line-height:1.35}
+.file-section-controls button:hover{background:var(--tone)}
+.file-section-controls button span{font-size:15px;line-height:1}
+@media(max-width:600px){.file-section-controls button{padding:8px 11px;font-size:13px}}
+
+/* STORY：留白、細描邊、固定大小的時間線圓點 */
+.story-tabs{display:flex;gap:0;border-bottom:var(--line);margin:0 0 22px;overflow-x:auto}
+.story-tabs a{flex:1;min-width:max-content;text-align:center;padding:12px 16px;border:var(--line);border-bottom:0;margin-right:-1px;background:white;font-size:14px;font-weight:700}
+.story-tabs a[aria-current=page]{background:var(--purple)}
+.story-tabs a:hover,.timeline-cats a:hover,.timeline-view a:hover{background:var(--cream)}
+.chapter-list{border-top:var(--line)}
+.chapter-item{display:grid;grid-template-columns:90px minmax(0,1fr) 26px;align-items:center;gap:20px;border-bottom:var(--line);padding:20px 10px;background:white}
+.chapter-item:hover{background:#faf8fc}
+.chapter-number{font-size:17px;font-weight:800;letter-spacing:.08em;color:#6c6573}
+.chapter-copy h2{font-size:23px;margin:7px 0 5px}
+.chapter-copy p{font-size:14px;margin:7px 0 0;line-height:1.6}
+.chapter-arrow{font-size:24px;text-align:right}
+.story-ages{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:11px;line-height:1.4;font-weight:700}
+.story-ages span{display:inline-block;padding:3px 7px;border-radius:var(--inner-radius);color:var(--ink);white-space:nowrap}
+.age-dantae{background:#f6ebce}.age-yeyoung{background:#eee6f7}
+.timeline-controls{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:20px}
+.timeline-view,.timeline-cats{display:flex;gap:5px;flex-wrap:wrap}
+.timeline-view a,.timeline-cats a{display:inline-flex;align-items:center;padding:7px 11px;border:var(--line);border-radius:var(--inner-radius);font-size:13px;background:#fff;white-space:nowrap}
+.timeline-view a[aria-current=true],.timeline-cats a[aria-current=true]{background:var(--purple);font-weight:700}
+.timeline-cats a[href$="/dantae"][aria-current=true]{background:var(--gold)}
+.timeline-hint{font-size:12px;color:#716b74;margin:0 0 12px;line-height:1.6}
+.vertical-timeline{position:relative;margin-left:10px;padding:0 0 0 24px;border-left:var(--line)}
+.timeline-year{font-size:20px;font-weight:800;margin:24px 0 10px;letter-spacing:.06em}
+.timeline-year:first-child{margin-top:0}
+.timeline-event,.track-row{--event-tone:#e8e5ea}
+.category-dantae{--event-tone:var(--gold)}.category-yeyoung{--event-tone:var(--purple)}.category-couple{--event-tone:#e8d2db}.category-hanhwan{--event-tone:#e8e6dd}
+.timeline-event{position:relative;padding:0 0 14px}
+.timeline-dot{display:block;box-sizing:border-box;width:10px;height:10px;min-width:10px;min-height:10px;flex:none;border:var(--line);border-radius:50%;background:var(--event-tone);z-index:2}
+.timeline-event>.timeline-dot{position:absolute;left:-29.5px;top:13px}
+.event-content{border-bottom:1px solid #e8e5e8;padding:9px 0 12px}
+.event-date{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12px;color:#716b74;margin:7px 0 5px}
+.event-tag{font-size:11px;padding:2px 6px;background:var(--event-tone);color:var(--ink);border-radius:var(--inner-radius)}
+.event-content h3,.track-label h3{font-size:16px;margin:0;line-height:1.55}
+.event-chapter{font-weight:500;color:#716b74}
+.event-link{display:block}
+.event-link:hover{text-decoration:underline;text-underline-offset:3px}
+.read-story{display:inline-block;font-size:11px;white-space:nowrap;margin-left:6px;padding:2px 5px;border:1px solid #aaa1b0;border-radius:var(--inner-radius);font-weight:600;color:#655475;background:white}
+.timeline-scroll{overflow:auto;border:var(--line);max-height:53vh;scrollbar-color:#b7aec4 #faf8f3;overscroll-behavior:contain}
+.track-sheet{min-width:calc(265px + var(--track-width));width:100%;background:white}
+.track-row{display:grid;grid-template-columns:265px minmax(var(--track-width),1fr);min-height:86px;border-bottom:1px solid #e8e5e8}
+.track-row:last-child{border-bottom:0}
+.track-label{position:sticky;left:0;z-index:4;background:white;border-right:var(--line);padding:13px;display:flex;flex-direction:column;gap:4px;justify-content:center;min-width:0}
+.track-label h3{font-size:14px}
+.track-label .meta{font-size:11px}
+.track-header{position:sticky;top:0;z-index:5;background:#faf8fc;min-height:42px;font-size:12px;font-weight:700}
+.track-header .track-label{background:#faf8fc}
+.track-area{position:relative;margin:0 20px 0 12px;min-width:0}
+.track-tick{height:100%;position:absolute;top:0;border-left:1px solid #e8e5e8;padding:11px 0 0 5px;white-space:nowrap;font-size:11px}
+.track-header .track-tick{border-color:#d5cfd9}
+.track-dot{position:absolute;top:50%;transform:translate(-50%,-50%)}
+.duration-bar{position:absolute;height:6px;top:50%;transform:translateY(-50%);background:var(--event-tone);border:1px solid var(--ink)}
+.story-reader{max-width:740px;margin:auto}
+.reader-head{padding:25px 0 18px;border-bottom:var(--line);margin-bottom:24px}
+.reader-head h1{font-size:clamp(25px,4vw,35px);margin:12px 0 8px;line-height:1.35}
+.reader-head .meta{margin:0;line-height:1.6}
+.reader-metadata{white-space:pre-line;font-size:13px;line-height:1.7;background:#f8f6fa;padding:12px;margin-top:12px;border-left:var(--line)}
+.story-friend-credit{font-size:12px;color:#716b74}
+.story-text{font-size:16px;line-height:1.95;overflow-wrap:anywhere}
+.story-text p{margin:0 0 .85em;white-space:pre-wrap}
+.story-space{height:.6em}.story-text hr{border:0;border-top:1px solid #e2dce5;margin:24px 0}
+.story-ink-gray{color:#77717a}.story-ink-brown{color:#795744}.story-ink-purple{color:#7b6297}.story-ink-yellow{color:#8c702c}.story-ink-green{color:#637b5e}
+.story-extra{border:var(--line);margin:25px 0}
+.story-extra summary{padding:12px 15px;background:#f4eff8;cursor:pointer;font-weight:700}
+.story-extra>div{padding:16px}
+.reader-nav{display:flex;justify-content:space-between;gap:12px;border-top:var(--line);padding-top:16px;margin-top:28px}
+.reader-nav a{font-size:12px;padding:9px 12px;border:var(--line)}
+.reader-nav strong{display:block;font-size:14px;margin-top:4px}
+@media(max-width:600px){.story-tabs a{font-size:13px;padding:9px 10px}.chapter-item{grid-template-columns:52px minmax(0,1fr) 17px;gap:9px;padding:15px 3px}.chapter-number{font-size:13px}.chapter-copy h2{font-size:19px}.chapter-copy p{font-size:13px}.story-ages{font-size:10px;gap:4px}.story-ages span{padding:3px 5px}.timeline-controls{gap:9px}.timeline-cats a,.timeline-view a{padding:6px 8px;font-size:12px}.vertical-timeline{padding-left:18px}.timeline-event>.timeline-dot{left:-23.5px}.track-sheet{min-width:calc(170px + var(--track-width))}.track-row{grid-template-columns:170px minmax(var(--track-width),1fr)}.track-label{padding:8px}.track-label h3{font-size:12px}.track-label .story-ages span{font-size:10px}.track-label .read-story{margin-left:0}.story-text{font-size:15px}.reader-nav a{padding:8px}.track-area{margin-right:15px}}
+
+/* ALBUM — five categories and image-first masonry */
+.album-page .page-title{margin-bottom:18px}
+.album-character{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-bottom:var(--line);margin-bottom:15px}
+.album-character a{text-align:center;font-weight:750;font-size:14px;padding:11px 5px;border:var(--line);border-bottom:0;background:white;margin-right:-1px;min-width:0}
+.album-character a:last-child{margin-right:0}
+.album-character a[aria-current=true]{background:var(--purple)}
+.album-character a[href$="%E6%9F%B3%E4%B8%B9%E6%B3%B0"][aria-current=true]{background:var(--gold)}
+.album-character a:hover{background:var(--cream)}
+.album-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #e2dfe4;margin:18px 0 15px;padding-bottom:8px;font-size:12px;color:#6f6971}
+.album-masonry{columns:3;column-gap:15px;column-fill:balance}
+.album-tile{display:inline-block;break-inside:avoid;vertical-align:top;width:100%;margin:0 0 16px;padding:0;background:white;border:var(--line);border-radius:var(--inner-radius);text-align:left;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.album-tile:hover{transform:translateY(-2px);box-shadow:2px 3px 0 #45455013}
+.album-tile:focus-visible{outline-offset:-2px}
+.album-frame{position:relative;background:var(--tone);min-width:0;overflow:hidden;border-bottom:var(--line)}
+.album-frame:has(img){background:white}
+.album-frame img{display:block;width:100%;height:auto;object-fit:contain}
+.album-placeholder{aspect-ratio:var(--art-ratio,4/5);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;background:var(--tone);color:#6c6573}
+.album-placeholder .photoicon{display:block;width:48px;height:38px;position:relative;border:var(--line);border-radius:2px;opacity:.55;overflow:hidden}
+.album-placeholder .photoicon:after{width:31px;height:31px;top:20px;left:13px}
+.album-placeholder>span:not(.photoicon){font-size:10px;font-weight:700;letter-spacing:.17em}
+.album-placeholder>small{font-size:11px;letter-spacing:0}
+.album-caption{padding:8px 10px;text-align:left}
+.album-credit{display:block;color:#716b74;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+dialog.album-dialog{width:min(92vw,880px);max-height:90svh;border-radius:8px;box-shadow:3px 4px 0 #45455020;overflow:auto}
+.album-dialog .dialog-head{position:sticky;top:0;z-index:2;background:#f8f6fb;border-bottom:var(--line);padding:10px 14px}
+.album-dialog #modalBody{padding:16px}
+.album-detail{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;align-items:start}
+.album-detail-image{display:flex;justify-content:center;align-items:center;min-height:150px;min-width:0;overflow:hidden;background:#fafafa;border:var(--line);border-radius:var(--inner-radius)}
+.album-detail-image img{display:block;max-width:100%;max-height:65svh;width:auto;height:auto;object-fit:contain}
+.album-detail-image .album-placeholder{width:100%;max-height:65svh;min-height:150px}
+.album-detail-info{display:flex;flex-direction:column;min-width:0;gap:15px}
+.album-detail-info h2{font-size:clamp(18px,2.8vw,25px);line-height:1.35;margin:2px 0 0;overflow-wrap:anywhere}
+.album-detail-credit{padding:8px 10px;border-left:2px solid #c3b4d9;background:#f7f4fa;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+.album-detail-credit a{text-decoration:underline;text-underline-offset:3px}
+.album-detail-facts{margin:0;border-top:1px solid #dfdce3}
+.album-detail-facts>div{display:grid;grid-template-columns:78px 1fr;gap:8px;align-items:baseline;padding:10px 0;border-bottom:1px solid #dfdce3;font-size:13px;line-height:1.5}
+.album-detail-facts dt{font-weight:750;color:#716b74}
+.album-detail-facts dd{margin:0;overflow-wrap:anywhere}
+.album-detail-note h3{margin:0 0 6px;font-size:13px}
+.album-detail-note p{margin:0;font-size:13px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+.album-detail-nav{display:flex;align-items:center;justify-content:space-between;border-top:var(--line);padding-top:14px;gap:12px}
+.album-detail-nav button{height:34px;min-width:42px;border:var(--line);background:white;border-radius:var(--inner-radius);font-size:18px}
+.album-detail-nav button:not(:disabled):hover{background:var(--purple)}
+.album-detail-nav span{font-size:12px;font-variant-numeric:tabular-nums}
+@media(max-width:720px){.album-masonry{columns:2;column-gap:11px}.album-caption{padding:8px}.album-detail{grid-template-columns:1fr;gap:16px}.album-detail-image img,.album-detail-image .album-placeholder{max-height:48svh}.album-dialog #modalBody{padding:12px}.album-detail-info{gap:12px}}
+@media(max-width:420px){.album-character a{font-size:12px}.album-masonry{column-gap:9px}.album-tile{margin-bottom:11px}.album-credit{font-size:11px}.album-summary{margin-top:12px}}
+
+/* OUTFIT — personal wardrobes and side-by-side outfit comparison */
+.outfit-header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.outfit-header .page-title{margin:0}
+.outfit-compare-link{border:var(--line);border-radius:var(--inner-radius);background:#f0eaf8;font-size:14px;font-weight:700;padding:9px 14px;text-align:center;line-height:1.4;cursor:pointer}
+.outfit-compare-link:hover{background:var(--purple)}
+.wardrobe-entries{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,2.5vw,24px)}
+.wardrobe-entry{border:var(--line);border-radius:var(--inner-radius);overflow:hidden;background:white;min-width:0;transition:transform .15s,box-shadow .15s}
+.wardrobe-entry:hover{transform:translateY(-2px);box-shadow:2px 3px 0 #45455017}
+.wardrobe-art{display:flex;align-items:center;justify-content:center;aspect-ratio:6/5;max-height:340px;background:var(--tone);padding:clamp(15px,4vw,36px);border-bottom:var(--line)}
+.wardrobe-art img{display:block;width:100%;height:100%;object-fit:contain}
+.wardrobe-drawing{width:min(66%,170px);aspect-ratio:3/4;background:white;position:relative;border:var(--line);display:grid;grid-template-columns:1fr 1fr;grid-template-rows:13% 1fr 13%;padding:5%;gap:0;box-shadow:3px 3px 0 #45455015}
+.wardrobe-top,.wardrobe-base{grid-column:1/-1;border:var(--line);background:var(--tone)}
+.wardrobe-door{height:100%;border:var(--line);border-top:0;border-bottom:0;position:relative;background:white}
+.wardrobe-door.right{border-left:0}
+.wardrobe-door:after{content:"";position:absolute;top:50%;height:14%;width:4px;border:var(--line);background:var(--tone);transform:translateY(-50%)}
+.wardrobe-door.left:after{right:11%}.wardrobe-door.right:after{left:11%}
+.wardrobe-label{display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap;padding:16px 18px}
+.wardrobe-label h2{margin:0;font-size:clamp(20px,3vw,30px);font-weight:800;letter-spacing:-.04em}
+.wardrobe-label span{font-size:12px;color:#716b74}
+.outfit-person-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-bottom:var(--line);margin-bottom:18px}
+.outfit-person-nav a{padding:10px;text-align:center;border:var(--line);border-bottom:0;margin-right:-1px;font-size:15px;font-weight:700}
+.outfit-person-nav a:last-child{margin-right:0}
+.outfit-person-nav a[aria-current=page]{background:var(--tone)}
+.outfit-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+.outfit-card{min-width:0;display:flex;flex-direction:column;align-items:stretch;padding:0;text-align:left;border:var(--line);border-radius:var(--inner-radius);overflow:hidden;background:white;font:inherit;transition:transform .15s,box-shadow .15s}
+.outfit-card:hover{transform:translateY(-2px);box-shadow:2px 3px 0 #45455013}
+.outfit-card:focus-visible{outline-offset:-2px}
+.outfit-picture{aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;min-width:0;width:100%;overflow:hidden;background:var(--tone);border-bottom:var(--line)}
+.outfit-picture:has(img){background:#fff}
+.outfit-picture img{display:block;width:100%;height:100%;object-fit:contain}
+.outfit-placeholder{height:100%;width:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;color:#716b74}
+.outfit-placeholder .photoicon{display:block;width:44px;height:35px;border:var(--line);border-radius:2px;position:relative;overflow:hidden;opacity:.55}
+.outfit-placeholder .photoicon:after{width:27px;height:27px;top:19px;left:13px}
+.outfit-placeholder>span:not(.photoicon){font-size:10px;letter-spacing:.16em;font-weight:700}
+.outfit-caption{display:flex;flex-direction:column;gap:5px;justify-content:flex-end;flex:1;padding:10px;overflow-wrap:anywhere}
+.outfit-caption strong{font-size:14px;line-height:1.45;font-weight:700}
+.outfit-source{display:block;align-self:flex-start;font-size:12px;line-height:1.5;color:#716b74}
+.outfit-pair-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,3vw,26px);align-items:start}
+.outfit-pair-panel{border:var(--line);border-radius:var(--inner-radius);background:white;min-width:0;padding:12px}
+.outfit-pair-heading{display:flex;justify-content:space-between;align-items:center;gap:5px;padding:10px;margin:-12px -12px 12px;background:var(--tone);border-bottom:var(--line)}
+.outfit-pair-heading h2{margin:0;font-size:clamp(18px,3vw,24px)}
+.outfit-pair-heading a{font-size:12px;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.outfit-pair-select{display:flex;flex-direction:column;gap:6px;min-width:0;margin-bottom:12px;font-size:12px;font-weight:700}
+.outfit-pair-select select{width:100%;min-width:0;font:inherit;font-weight:500;color:var(--ink);background:white;border:var(--line);border-radius:var(--inner-radius);padding:9px 7px}
+.outfit-pair-panel .outfit-card{width:100%}
+dialog.outfit-dialog{width:min(92vw,820px);max-height:90svh;border-radius:8px;box-shadow:3px 4px 0 #45455020;overflow:auto}
+.outfit-dialog .dialog-head{position:sticky;top:0;z-index:2;background:#f8f6fb}
+.outfit-detail{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:start}
+.outfit-detail .detail-picture{border:var(--line);border-radius:var(--inner-radius);max-height:65svh}
+.outfit-detail-info{display:flex;flex-direction:column;gap:16px;min-width:0}
+.outfit-detail-info h2{font-size:clamp(18px,3vw,24px);margin:0}
+.outfit-detail-facts{margin:0;border-top:1px solid #dfdce3}
+.outfit-detail-facts>div{display:grid;grid-template-columns:90px minmax(0,1fr);gap:10px;padding:11px 0;border-bottom:1px solid #dfdce3;font-size:14px;line-height:1.5}
+.outfit-detail-facts dt{font-weight:700;color:#716b74}
+.outfit-detail-facts dd{margin:0;overflow-wrap:anywhere}
+.outfit-source-link{text-decoration:underline;text-underline-offset:3px}
+.outfit-detail-note h3{margin:0 0 6px;font-size:14px}
+.outfit-detail-note p{font-size:14px;white-space:pre-wrap;margin:0;line-height:1.65}
+@media(max-width:720px){.outfit-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.wardrobe-label{padding:11px}.outfit-detail{grid-template-columns:1fr;gap:14px}.outfit-detail .detail-picture{max-height:48svh}.outfit-dialog #modalBody{padding:12px}.outfit-pair-panel{padding:7px}.outfit-pair-heading{margin:-7px -7px 8px;padding:8px}.outfit-pair-select{margin-bottom:8px}.outfit-pair-select select{padding:7px 4px;font-size:12px}.outfit-caption{padding:7px}.outfit-pair-panel .outfit-caption strong{font-size:12px}}
+@media(max-width:420px){.outfit-header .page-title{gap:7px}.outfit-header .back-link{font-size:11px;padding:5px 7px}.outfit-compare-link{font-size:12px;padding:7px 9px}.wardrobe-label h2{font-size:20px}.wardrobe-label span{font-size:11px}.outfit-pair-heading h2{font-size:16px}.outfit-pair-heading a{font-size:11px}.outfit-pair-select{font-size:11px}}
+/* Keep both full outfit images in view during comparison. */
+.wardrobe-art{width:100%}
+.outfit-pair-panel .outfit-picture{height:min(36svh,340px);aspect-ratio:auto}
+@media(max-width:720px){.outfit-pair-panel .outfit-picture{height:clamp(150px,52vw,320px)}}
+
+/* REF — commission-oriented character reference sheets */
+.ref-entry-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2.5vw,25px)}
+.ref-entry{min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:22px;min-height:clamp(155px,28vw,270px);border:var(--line);background:var(--tone);border-radius:var(--inner-radius);padding:20px 10px;transition:transform .15s,box-shadow .15s}
+.ref-entry:hover{transform:translateY(-2px);box-shadow:2px 3px 0 #45455018}
+.ref-entry h2{font-size:clamp(16px,3vw,26px);margin:0;text-align:center}
+.ref-entry-icon{display:block;width:76px;height:90px;max-width:65%;position:relative;background:#fff;border:var(--line);border-radius:var(--inner-radius);box-shadow:3px 3px 0 #45455012}
+.ref-person-icon i:first-child{position:absolute;top:13px;left:50%;transform:translateX(-50%);width:24px;height:24px;border:var(--line);border-radius:50%;background:var(--tone)}
+.ref-person-icon i:nth-child(2){position:absolute;left:50%;top:38px;transform:translateX(-50%);width:37px;height:22px;border:var(--line);border-radius:18px 18px 2px 2px;background:var(--tone)}
+.ref-person-icon i:last-child{position:absolute;bottom:11px;left:17%;width:66%;height:var(--stroke);background:var(--ink)}
+.ref-style-icon i:first-child{position:absolute;top:0;bottom:0;left:50%;width:var(--stroke);background:var(--ink)}
+.ref-style-icon i:nth-child(2),.ref-style-icon i:last-child{position:absolute;top:45%;width:3px;height:14px;border:var(--line);background:var(--tone)}
+.ref-style-icon i:nth-child(2){left:39%}.ref-style-icon i:last-child{right:39%}
+.ref-guide{max-width:900px;margin:0 auto}
+.ref-guide .page-title{margin-bottom:23px}
+.ref-height h2,.ref-setting-title h2{font-size:19px;margin:0 0 12px}
+.ref-image{display:block;width:100%;min-width:0;aspect-ratio:var(--ref-ratio,4/3);border:var(--line);background:var(--tone);border-radius:var(--inner-radius);overflow:hidden;text-align:center;padding:0;position:relative;cursor:pointer}
+.ref-image:has(img){background:white}
+.ref-image img{width:100%;height:100%;display:block;object-fit:contain}
+.ref-image:hover{outline:1px solid #a79cba;outline-offset:2px}
+.ref-image-placeholder{height:100%;width:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;color:#716b74;padding:9px}
+.ref-image-placeholder .photoicon{display:block;width:43px;height:34px;border:var(--line);border-radius:2px;position:relative;overflow:hidden;opacity:.6}
+.ref-image-placeholder .photoicon:after{width:27px;height:27px;top:18px;left:12px}
+.ref-image-placeholder>span:not(.photoicon){font-size:13px;font-weight:700;line-height:1.35;overflow-wrap:anywhere}
+.ref-image-placeholder small{font-size:10px;letter-spacing:.08em}
+.ref-height .ref-image{max-height:365px}
+.ref-credit{font-size:12px;color:#716b74;margin-top:5px;overflow-wrap:anywhere}
+.ref-credit a,.ref-source-link{text-decoration:underline;text-underline-offset:3px}
+.ref-height-labels{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;margin:9px 0 25px}
+.ref-height-labels>div{background:var(--tone);padding:10px;display:flex;justify-content:space-between;align-items:center;gap:5px;flex-wrap:wrap;font-size:13px;border-radius:var(--inner-radius)}
+.ref-height-labels>div:nth-child(2){grid-column:3;grid-row:1}
+.ref-height-labels>div strong{font-size:16px}
+.ref-height-diff{grid-column:2;grid-row:1;color:#716b74;font-size:12px;text-align:center;white-space:nowrap}
+.ref-setting-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-bottom:var(--line);margin-bottom:20px}
+.ref-setting-tabs a{border:var(--line);border-bottom:0;margin-right:-1px;text-align:center;padding:11px 10px;font-size:15px;font-weight:700;background:white}
+.ref-setting-tabs a:last-child{margin-right:0}
+.ref-setting-tabs a[aria-current=page]{background:var(--tone)}
+.ref-profile{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:22px;align-items:start}
+.ref-profile .ref-image{max-height:380px}
+.ref-profile-info h2{font-size:clamp(24px,4vw,38px);margin:0;line-height:1.25}
+.ref-person-name{font-size:13px;margin:6px 0 18px;color:#716b74;overflow-wrap:anywhere}
+.ref-profile-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin:0;border-top:var(--line);border-left:var(--line)}
+.ref-profile-facts>div{display:flex;flex-direction:column;gap:5px;padding:12px;border-bottom:var(--line);border-right:var(--line);overflow-wrap:anywhere}
+.ref-profile-facts dt{font-size:12px;font-weight:700;color:#716b74}
+.ref-profile-facts dd{font-size:15px;margin:0;line-height:1.5}
+.ref-section{margin-top:26px;border:var(--line);border-radius:var(--inner-radius);overflow:hidden;background:white}
+.ref-section>h2{margin:0;padding:12px 16px;font-size:17px;background:var(--tone);border-bottom:var(--line)}
+.ref-field{padding:15px 17px;min-width:0}
+.ref-field+.ref-field,.ref-field+.ref-visual-field,.ref-visual-field+.ref-visual-field{border-top:1px solid #e5e1e7}
+.ref-field h3{font-size:15px;margin:0 0 7px;line-height:1.4}
+.ref-field p{font-size:14px;margin:0;line-height:1.85;white-space:pre-wrap;overflow-wrap:anywhere}
+.ref-color-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ref-color-card{border:var(--line);border-radius:var(--inner-radius);padding:10px;min-width:0}
+.ref-color-card h4{margin:0 0 7px;font-size:13px}
+.ref-color-card p{font-size:12px;line-height:1.65}
+.ref-color-swatches{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 8px}
+.ref-color-swatches span{display:flex;flex-direction:column;align-items:flex-start;font-size:10px;line-height:1.4;gap:4px;overflow-wrap:anywhere}
+.ref-color-swatches i{display:block;width:38px;height:28px;border:var(--line);background:var(--swatch)}
+.ref-visual-field{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px;align-items:start;padding:15px 17px}
+.ref-visual-field>.ref-field{padding:0}
+.ref-visual-field .ref-image{max-height:240px}
+.ref-style-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:clamp(9px,2.5vw,22px)}
+.ref-style-person{min-width:0;border:var(--line);background:white;border-radius:var(--inner-radius);overflow:hidden}
+.ref-style-person>h2{margin:0;background:var(--tone);border-bottom:var(--line);font-size:clamp(19px,3vw,26px);padding:14px}
+.ref-style-group{padding:14px;min-width:0}
+.ref-style-group+.ref-style-group{border-top:var(--line)}
+.ref-style-group h3{font-size:16px;margin:0 0 10px}
+.ref-style-list{display:grid;grid-template-columns:1fr;gap:12px}
+.ref-style-group:last-child .ref-style-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ref-style-list figure{min-width:0;margin:0}
+.ref-style-list figure .ref-image{max-height:260px}
+.ref-style-list figcaption{font-size:13px;font-weight:650;margin-top:7px;overflow-wrap:anywhere;line-height:1.4}
+.ref-style-list figure p{font-size:12px;margin:5px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+dialog.ref-dialog{width:min(92vw,760px);border-radius:8px;box-shadow:3px 4px 0 #45455020}
+.ref-dialog .dialog-head{position:sticky;top:0;z-index:2}
+.ref-full-image{display:flex;align-items:center;justify-content:center;min-height:180px;background:#f7f4fa;border:var(--line)}
+.ref-full-image img{display:block;max-width:100%;max-height:63svh;object-fit:contain}
+.ref-full-caption h2{font-size:18px;margin:12px 0 5px}
+.ref-full-caption p{font-size:14px;white-space:pre-wrap;line-height:1.6}
+.ref-source-link{display:inline-block;font-size:13px;margin-top:8px}
+@media(max-width:720px){.ref-height .ref-image{max-height:250px}.ref-profile{gap:12px;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}.ref-profile-info h2{font-size:24px}.ref-person-name{font-size:11px;margin:4px 0 9px}.ref-profile-facts>div{padding:7px}.ref-profile-facts dt{font-size:11px}.ref-profile-facts dd{font-size:13px}.ref-section{margin-top:18px}.ref-color-grid{gap:6px}.ref-color-card{padding:7px}.ref-color-swatches i{width:30px;height:23px}.ref-style-group{padding:9px}.ref-style-group:last-child .ref-style-list{grid-template-columns:1fr}.ref-style-person>h2{padding:10px}.ref-image-placeholder small{font-size:8px}.ref-height-labels>div{padding:7px;font-size:12px}.ref-height-labels>div strong{font-size:14px}.ref-height-diff{font-size:11px}}
+@media(max-width:420px){.ref-profile-facts{grid-template-columns:1fr}.ref-profile .ref-image{aspect-ratio:3/4}.ref-fields{padding:12px}.ref-visual-field{grid-template-columns:1fr;gap:8px;padding:12px}.ref-visual-field .ref-image{aspect-ratio:16/9}.ref-field{padding:12px}.ref-color-grid{grid-template-columns:1fr}.ref-color-card{display:block}.ref-color-swatches{float:none}.ref-height-labels{gap:4px}.ref-height-labels>div{display:block}.ref-height-labels>div strong{display:block;margin-top:3px}.ref-entry-icon{width:62px;height:74px}.ref-entry-icon.ref-person-icon i:first-child{top:9px;width:20px;height:20px}.ref-entry-icon.ref-person-icon i:nth-child(2){top:31px;width:33px;height:19px}}
+
+/* Commission editor: owner selects materials; viewer reuses the exact REF sheet. */
+.ref-home .ref-entry-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.commission-editor .page-title{margin-bottom:18px}
+.commission-fixed{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border:var(--line);padding:13px 15px;background:#f8f6fb;border-radius:var(--inner-radius);font-size:13px;line-height:1.55}
+.commission-fixed strong{font-size:15px}
+.commission-fixed span{flex:1;min-width:160px}
+.commission-fixed a{font-size:12px;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.commission-block{margin-top:23px}
+.commission-block h2,.commission-block-head h2{font-size:19px;margin:0 0 12px}
+.commission-block-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.commission-block-head span{color:#716b74;font-size:12px;white-space:nowrap}
+.commission-input{display:block;border:var(--line);border-radius:var(--inner-radius);margin-bottom:10px;overflow:hidden}
+.commission-input span{display:block;padding:9px 13px;font-size:13px;font-weight:700;background:#f7f4fa;border-bottom:var(--line)}
+.commission-input textarea{display:block;resize:vertical;width:100%;min-height:62px;border:0;background:white;padding:12px;color:var(--ink);font:inherit;font-size:14px;line-height:1.6}
+.commission-choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.commission-choice{position:relative;display:flex;flex-direction:column;min-width:0;border:var(--line);border-radius:var(--inner-radius);overflow:hidden;cursor:pointer;background:white}
+.commission-choice input{position:absolute;top:7px;left:7px;width:19px;height:19px;z-index:1;margin:0;accent-color:#77658e;cursor:pointer}
+.commission-choice:has(input:checked){outline:2px solid #8c7ba2;outline-offset:1px}
+.commission-choice:focus-within{outline:2px solid #8c7ba2;outline-offset:2px}
+.commission-choice-image{display:block;aspect-ratio:var(--ref-ratio);width:100%;overflow:hidden;background:var(--tone);border-bottom:var(--line)}
+.commission-choice-image img{width:100%;height:100%;display:block;object-fit:contain;background:white}
+.commission-choice-title{display:flex;flex-direction:column;gap:2px;font-size:12px;line-height:1.45;padding:8px;overflow-wrap:anywhere}
+.commission-choice-title small{font-size:10px;color:#716b74}
+.commission-album{display:flex;gap:8px;align-items:center;border:var(--line);border-radius:var(--inner-radius);padding:12px 14px;font-size:14px;cursor:pointer;background:#faf8fc}
+.commission-album input{width:18px;height:18px;accent-color:#77658e}
+.commission-action{display:flex;flex-direction:column;gap:10px;align-items:flex-end;border-top:var(--line);margin-top:25px;padding-top:15px}
+.commission-action span{font-size:12px;color:#716b74;text-align:right;line-height:1.6}
+.commission-preview-window .search,.commission-preview-window .controls,.commission-preview-window .history{display:none!important}
+.commission-preview-window .brand{pointer-events:none}
+.commission-preview-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 18px;padding:9px 12px;border:var(--line);background:#f6f2fb;font-size:12px;color:#716b74}
+.commission-preview-bar .back-link{font-size:12px}
+.commission-view-title{margin:0 0 24px;font-size:clamp(25px,4vw,34px)}
+.commission-view-request{border:var(--line);border-radius:var(--inner-radius);margin-bottom:25px;overflow:hidden}
+.commission-view-request h2{font-size:17px;margin:0;background:var(--purple);padding:12px 16px;border-bottom:var(--line)}
+.commission-view-request h3{font-size:14px;margin:0 16px 5px}
+.commission-view-request p{font-size:14px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere;margin:13px 16px}
+.commission-selected,.commission-album-view{margin-top:26px;border-top:var(--line);padding-top:19px}
+.commission-selected>h2,.commission-album-view>h2{font-size:19px;margin:0 0 13px}
+.commission-album-view a{display:flex;justify-content:center;padding:13px}
+@media(max-width:600px){.ref-home .ref-entry-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.commission-entry{grid-column:1/-1;min-height:110px;flex-direction:row;gap:18px}.commission-choice-grid{grid-template-columns:1fr}.commission-choice-title{font-size:12px}.commission-action{align-items:stretch}.commission-action span{text-align:left}}
+
+/* Local owner workspace — same fine lines and soft YH palette. */
+#adminEntry{border-bottom:1px solid #aaa4ad;padding-bottom:2px}
+.admin-page,.admin-inline{font-size:14px;text-align:left}
+.admin-title{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:var(--line);padding-bottom:18px;margin-bottom:20px}
+.admin-title h1{margin:0 0 5px;font-size:24px;letter-spacing:.02em}.admin-title p{margin:0;color:#77717d;font-size:12px}
+.admin-title a,.admin-inline a{border-bottom:1px solid #aaa4ad;white-space:nowrap}
+.admin-layout{display:grid;grid-template-columns:158px minmax(0,1fr);gap:24px;align-items:start}
+.admin-nav{display:grid;gap:5px;border-right:1px solid #ddd7df;padding-right:13px}
+.admin-nav a{display:block;padding:9px 10px;border:1px solid transparent;line-height:1.35}
+.admin-nav a:hover,.admin-nav a[aria-current]{background:#f3eef9;border-color:var(--ink);border-radius:2px}
+.admin-main{min-width:0}.admin-dashboard{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.admin-dashboard a{min-width:0;display:flex;flex-direction:column;gap:10px;min-height:112px;justify-content:center;border:var(--line);border-radius:2px;padding:14px;background:white;box-shadow:2px 2px 0 #45455012}
+.admin-dashboard a:nth-child(3n+1){background:#fcf8ed}.admin-dashboard a:nth-child(3n+2){background:#f7f3fb}.admin-dashboard a:hover{outline:1px solid var(--ink);outline-offset:1px}
+.admin-dashboard small,.admin-dashboard span,.admin-record small,.admin-order small{font-size:11px;color:#746e7a;display:block}.admin-dashboard strong{font-size:15px}
+.admin-section-title,.admin-editor-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.admin-section-title h2,.admin-editor-head h2{font-size:19px;margin:0}
+.admin-page button,.admin-inline button,.admin-page .admin-primary,.admin-inline .admin-primary,.admin-upload{border:var(--line);border-radius:2px;padding:8px 12px;background:white;color:var(--ink);font-size:13px;line-height:1.4;cursor:pointer}
+.admin-page button:hover,.admin-inline button:hover,.admin-upload:hover{background:#f4eefa}.admin-page .admin-primary,.admin-inline .admin-primary{background:var(--purple);font-weight:600}
+.admin-list{display:grid;gap:8px}.admin-record{display:flex;gap:8px;align-items:stretch}.admin-record>button:first-child{flex:1;min-width:0;display:flex;align-items:center;gap:13px;text-align:left;padding:9px 12px;min-height:62px}.admin-record>button:first-child>span:nth-child(2){flex:1;min-width:0;overflow-wrap:anywhere}.admin-record strong{display:block;font-size:14px}.admin-record small{margin-top:4px}
+.admin-record-icon,.admin-record img{display:grid;place-items:center;width:42px;height:45px;object-fit:contain;background:#f5f0f7;border:1px solid #a59cae;flex:none;font-size:22px;font-weight:400}.admin-delete{font-size:12px!important;color:#8a5566!important}
+.admin-editor{border:var(--line);padding:16px;background:#fff;min-width:0}.admin-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}.admin-field{display:grid;gap:6px;min-width:0;font-size:13px}.admin-field>span,.admin-check{font-weight:600}.admin-field input:not([type=file]),.admin-field textarea,.admin-field select,.admin-inline select{width:100%;min-width:0;border:1px solid #aaa3af;border-radius:2px;background:#fff;padding:9px;font:inherit;color:inherit}.admin-field textarea{resize:vertical;line-height:1.65}.admin-field input:focus,.admin-field textarea:focus,.admin-field select:focus{outline:1px solid #8e79ae}.admin-wide,.admin-fields fieldset,.admin-check{grid-column:1/-1}.admin-fields fieldset{margin:0;border:1px solid #d9d2df;padding:13px;min-width:0}.admin-fields legend{font-weight:600;padding:0 6px}.admin-section{border-bottom:1px solid #e0d9e4;padding:9px 0}.admin-section summary{cursor:pointer;font-weight:600;padding:5px}.admin-section[open] summary{margin-bottom:10px}.admin-image-field{grid-column:1/-1;grid-template-columns:1fr 1fr}.admin-image-field>span,.admin-image-field>small,.admin-image-field>input,.admin-image-preview{grid-column:1/-1}.admin-image-preview{display:grid;place-items:center;min-height:100px;background:#faf8fc;border:1px dashed #bfb6c8;color:#8c8595;padding:8px}.admin-image-preview img{max-height:230px;max-width:100%;object-fit:contain}.admin-upload{text-align:center;position:relative}.admin-upload input{width:100%;position:absolute;inset:0;opacity:0;cursor:pointer}.admin-image-field small,.admin-hint{font-size:12px;color:#77707d;line-height:1.6}
+.admin-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center}.admin-status{color:#76638e;font-size:12px;line-height:1.6;margin:10px 0 0}.admin-order{padding:13px;border:var(--line);background:#fcfafc}.admin-order small{margin-top:5px}.admin-inline{background:#faf7fc;border:var(--line);padding:12px;margin-bottom:20px}.admin-inline-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.admin-inline-top select{flex:1;min-width:140px}.admin-inline-top>span{font-weight:600;font-size:12px}.admin-inline .admin-editor{margin-top:12px}.admin-unavailable{text-align:center;padding:50px 10px}.admin-unavailable a{text-decoration:underline}
+@media(max-width:700px){.admin-layout{grid-template-columns:1fr;gap:15px}.admin-nav{display:flex;overflow:auto;border-right:0;padding:0 0 7px;border-bottom:1px solid #ddd7df;gap:5px;scrollbar-width:thin}.admin-nav a{white-space:nowrap;padding:8px}.admin-dashboard{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.admin-dashboard a{padding:11px;min-height:95px}.admin-title h1{font-size:20px}.admin-title{gap:8px}.admin-fields{grid-template-columns:1fr}.admin-editor{padding:11px}.admin-image-field{grid-template-columns:1fr 1fr}.admin-record>button:first-child{gap:8px;padding:7px}.admin-record-icon,.admin-record img{width:34px;height:40px}.admin-inline-top select{order:3;flex-basis:100%}.admin-inline-top a{margin-left:auto}}
+
+/* Cloud staging entry: mobile-first and invisible to ordinary visitors. */
+.cloud-login{max-width:420px;margin:22px auto;padding:24px;border:var(--line);border-radius:2px;background:#fff;box-shadow:3px 3px 0 #45455012}
+.cloud-login h1{font-size:23px;margin:0 0 10px}.cloud-login p{font-size:14px;line-height:1.6;color:#746b7c}.cloud-login form{display:grid;gap:15px;margin:22px 0}
+.cloud-login label{display:grid;gap:6px;font-size:14px;font-weight:600}
+.cloud-login input{width:100%;min-height:44px;padding:10px 12px;border:var(--line);border-radius:2px;font:inherit;background:white}
+.cloud-login button,.cloud-strip button,.cloud-upload{border:var(--line);border-radius:2px;min-height:42px;background:var(--purple);padding:10px 13px;cursor:pointer;font:inherit}
+.cloud-login a{font-size:13px;text-decoration:underline}
+.cloud-strip{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:#fbf8fb;border:var(--line);padding:10px;margin-bottom:8px;font-size:13px}
+.cloud-strip>span{flex:1;min-width:135px}.cloud-upload{position:relative;display:inline-flex;align-items:center;justify-content:center;background:#fff}
+.cloud-upload input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}.cloud-strip button{background:white}
+@media(max-width:550px){.cloud-login{margin:6px auto;padding:18px}.cloud-strip>span{flex-basis:100%}.cloud-upload{flex:1}.cloud-strip{margin-bottom:12px}}
+
+
+/* ALBUM watermark: white, 5% opacity, staggered mini-browser window stamps.
+   Decorative overlay only; original files and artist credits are untouched. */
+.album-frame,.album-watermarked{--yh-watermark:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22176%22%20height%3D%22120%22%20viewBox%3D%220%200%20176%20120%22%3E%3Cg%20transform%3D%22translate%2811%2010%29%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%220.9%22%20stroke-linecap%3D%22round%22%3E%3Crect%20x%3D%22.5%22%20y%3D%22.5%22%20width%3D%2265%22%20height%3D%2239%22%20rx%3D%221.5%22%2F%3E%3Cpath%20d%3D%22M1%209H65.5%22%2F%3E%3Cpath%20d%3D%22M51%204.5h3m4-1.5v3m3-3%203%203m0-3-3%203%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22white%22%20font-family%3D%22Arial%2C%20Noto%20Sans%20KR%2C%20sans-serif%22%20text-anchor%3D%22middle%22%3E%3Ctext%20x%3D%2233%22%20y%3D%2221%22%20font-weight%3D%22700%22%20font-size%3D%228.3%22%20letter-spacing%3D%22.12%22%3EYU%20HAN%20%EC%9C%A0%ED%95%9C%3C%2Ftext%3E%3Ctext%20x%3D%2233%22%20y%3D%2232%22%20font-size%3D%227.5%22%3Edon%E2%80%99t%20use%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%2899%2070%29%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%220.9%22%20stroke-linecap%3D%22round%22%3E%3Crect%20x%3D%22.5%22%20y%3D%22.5%22%20width%3D%2265%22%20height%3D%2239%22%20rx%3D%221.5%22%2F%3E%3Cpath%20d%3D%22M1%209H65.5%22%2F%3E%3Cpath%20d%3D%22M51%204.5h3m4-1.5v3m3-3%203%203m0-3-3%203%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22white%22%20font-family%3D%22Arial%2C%20Noto%20Sans%20KR%2C%20sans-serif%22%20text-anchor%3D%22middle%22%3E%3Ctext%20x%3D%2233%22%20y%3D%2221%22%20font-weight%3D%22700%22%20font-size%3D%228.3%22%20letter-spacing%3D%22.12%22%3EYU%20HAN%20%EC%9C%A0%ED%95%9C%3C%2Ftext%3E%3Ctext%20x%3D%2233%22%20y%3D%2232%22%20font-size%3D%227.5%22%3Edon%E2%80%99t%20use%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E");}
+.album-frame::after,.album-watermarked::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background-image:var(--yh-watermark);background-size:176px 120px;background-repeat:repeat;opacity:.05;}
+.album-watermarked{position:relative;display:inline-block;max-width:100%;min-width:0;overflow:hidden;vertical-align:middle;}
+.album-watermarked:has(.album-placeholder){width:100%;}
+@media(max-width:720px){.album-frame::after{background-size:140.8px 96px;}.album-watermarked::after{background-size:176px 120px;}}
+</style></head>
+<body><main class="desktop"><section class="window" aria-label="YH 柳韓檔案館"><header class="toolbar"><div class="history" id="history" hidden><button id="back" class="icon" aria-label="上一頁">←</button><button id="forward" class="icon" aria-label="下一頁">→</button></div><a class="brand" href="#cover" aria-label="유한 𖤐 따뜻따뜻">유한 <svg class="brand-star" aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M12 2.5 17.9 20.7 2.5 9.45 21.5 9.45 6.1 20.7Z"/></svg> 따뜻따뜻</a><form id="searchForm" class="search"><svg class="magnify" aria-hidden="true" viewBox="0 0 22 22" fill="none"><circle cx="9.3" cy="9.3" r="6.1"/><path d="M13.7 13.7 19.4 19.4"/></svg><input id="searchInput" placeholder="搜尋檔案" aria-label="搜尋檔案" type="search"></form><div class="controls"><button class="icon" id="minimize" aria-label="收合視窗" title="收合視窗">−</button><button class="icon" id="maximize" aria-label="切換視窗大小" title="切換視窗大小">□</button><button class="icon" id="close" aria-label="返回封面" title="返回封面">×</button></div></header><nav id="tabs" aria-label="分頁" hidden></nav><section id="content" class="content" aria-live="polite"></section></section><footer class="desktop-footer"><span>YH © 따뜻따뜻</span><a id="adminEntry" hidden href="#admin">管理後台</a><span>유단태 ♡ 한예영</span></footer></main><dialog id="modal" aria-labelledby="dialogTitle"><div class="dialog-head"><span id="dialogTitle">ALBUM</span><button id="modalClose" class="icon" aria-label="關閉圖片">×</button></div><div id="modalBody"></div></dialog><script>window.YH_DATA = {
+  "cover": [
+    {
+      "name": "",
+      "image": "",
+      "tone": "gold"
+    },
+    {
+      "name": "",
+      "image": "",
+      "tone": "purple"
+    }
+  ],
+  "profiles": [
+    {
+      "id": "dantae",
+      "name": "",
+      "chinese": "",
+      "korean": "",
+      "tone": "gold",
+      "image": "",
+      "folderImage": "",
+      "facts": [
+        [
+          "國籍",
+          ""
+        ],
+        [
+          "生日",
+          ""
+        ],
+        [
+          "星座",
+          ""
+        ],
+        [
+          "身高",
+          ""
+        ],
+        [
+          "體重",
+          ""
+        ],
+        [
+          "MBTI",
+          ""
+        ]
+      ],
+      "intro": "",
+      "sections": [
+        {
+          "title": "外觀設定",
+          "items": [
+            [
+              "髮型/髮色",
+              ""
+            ],
+            [
+              "瞳色",
+              ""
+            ],
+            [
+              "身形",
+              ""
+            ],
+            [
+              "五官感覺",
+              ""
+            ],
+            [
+              "大學前順毛樣",
+              ""
+            ],
+            [
+              "代表色",
+              ""
+            ]
+          ]
+        },
+        {
+          "title": "人格特質",
+          "items": [
+            [
+              "簡述",
+              ""
+            ],
+            [
+              "喜歡的事物",
+              ""
+            ],
+            [
+              "厭惡的事物",
+              ""
+            ],
+            [
+              "興趣專長",
+              ""
+            ],
+            [
+              "不擅長&害怕的事",
+              ""
+            ]
+          ]
+        },
+        {
+          "title": "家庭背景",
+          "items": [
+            [
+              "出生地",
+              ""
+            ],
+            [
+              "家庭狀況",
+              ""
+            ],
+            [
+              "成長環境",
+              ""
+            ]
+          ]
+        },
+        {
+          "title": "互動相處",
+          "items": [
+            [
+              "與普通朋友的互動",
+              ""
+            ],
+            [
+              "與較好朋友的互動",
+              ""
+            ],
+            [
+              "與奕煐的互動",
+              ""
+            ],
+            [
+              "與姐姐的互動",
+              ""
+            ],
+            [
+              "面對陌生人",
+              ""
+            ]
+          ]
+        },
+        {
+          "title": "其他",
+          "items": [
+            [
+              "動物塑",
+              ""
+            ],
+            [
+              "癖好、小秘密/習慣",
+              ""
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "yeyoung",
+      "name": "",
+      "chinese": "",
+      "korean": "",
+      "tone": "purple",
+      "image": "",
+      "folderImage": "",
+      "facts": [
+        [
+          "國籍",
+          ""
+        ],
+        [
+          "生日",
+          ""
+        ],
+        [
+          "星座",
+          ""
+        ],
+        [
+          "身高",
+          ""
+        ],
+        [
+          "體重",
+          ""
+        ],
+        [
+          "MBTI",
+          ""
+        ]
+      ],
+      "intro": "",
+      "sections": [
+        {
+          "title": "外觀設定",
+          "items": [
+            [
+              "髮型/髮色",
+              ""
+            ],
+            [
+              "瞳色",
+              ""
+            ],
+            [
+              "身形/身材",
+              ""
+            ],
+            [
+              "五官感覺",
+              ""
+            ],
+            [
+              "其他補充",
+              ""
+            ],
+            [
+              "代表色",
+              ""
+            ]
+          ]
+        },
+        {
+          "title": "人格特質",
+          "items": [
+            [
+              "簡述",
+              ""
+            ],
+            [
+              "喜歡的事物",
+              ""
+            ],
+            [
+              "厭惡的事物",
+              ""
+            ],
+            [
+              "興趣專長",
+              ""
+            ],
+            [
+              "不擅長&害怕的事",
+              ""
+            ]
+          ]
+        },
+        {
+          "title": "家庭背景",
+          "items": [
+            [
+              "出生地",
+              ""
+            ],
+            [
+              "家庭狀況",
+              ""
+            ],
+            [
+              "成長環境",
+              ""
+            ]
+          ]
+        },
+        {
+          "title": "互動相處",
+          "items": [
+            [
+              "與普通朋友的互動",
+              ""
+            ],
+            [
+              "與較好的朋友的互動",
+              ""
+            ],
+            [
+              "與丹泰的互動",
+              ""
+            ],
+            [
+              "面對陌生人",
+              ""
+            ]
+          ]
+        },
+        {
+          "title": "其他",
+          "items": [
+            [
+              "姓名備註",
+              ""
+            ],
+            [
+              "動物塑",
+              ""
+            ],
+            [
+              "癖好、小秘密/習慣",
+              ""
+            ],
+            [
+              "穿搭習慣",
+              ""
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "couple",
+      "name": "",
+      "chinese": "",
+      "korean": "",
+      "tone": "cream",
+      "image": "",
+      "folderImage": "",
+      "facts": [],
+      "intro": "",
+      "sections": [
+        {
+          "title": "兩人關係",
+          "items": [
+            [
+              "定位",
+              ""
+            ],
+            [
+              "年齡/身高差",
+              ""
+            ],
+            [
+              "主動黏人 ｜ 被動接納",
+              ""
+            ],
+            [
+              "陽光外放 ｜ 文雅內斂",
+              ""
+            ],
+            [
+              "純情單純 ｜ 細膩小心機",
+              ""
+            ],
+            [
+              "依賴 ｜ 保護",
+              ""
+            ],
+            [
+              "依賴與黏膩",
+              ""
+            ],
+            [
+              "情緒互動",
+              ""
+            ],
+            [
+              "愛意表現",
+              ""
+            ],
+            [
+              "安全感",
+              ""
+            ],
+            [
+              "情感互補",
+              ""
+            ],
+            [
+              "日常互動",
+              ""
+            ]
+          ]
+        },
+        {
+          "title": "感情發展",
+          "items": [
+            [
+              "初相識",
+              ""
+            ],
+            [
+              "靠近期",
+              ""
+            ],
+            [
+              "曖昧期",
+              ""
+            ],
+            [
+              "試探期",
+              ""
+            ],
+            [
+              "穩定期",
+              ""
+            ]
+          ]
+        },
+        {
+          "title": "稱呼方式",
+          "items": [
+            [
+              "柳丹泰→韓奕煐",
+              ""
+            ],
+            [
+              "韓奕煐→柳丹泰",
+              ""
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "stories": [],
+  "timeline": [],
+  "daily": [],
+  "album": [],
+  "wardrobes": {
+    "dantae": {
+      "image": ""
+    },
+    "yeyoung": {
+      "image": ""
+    }
+  },
+  "outfits": [],
+  "refGuide": {
+    "height": {
+      "image": "",
+      "credit": "",
+      "title": "身高比較",
+      "ratio": "16/9"
+    },
+    "characters": {
+      "dantae": {
+        "portrait": {
+          "image": "",
+          "credit": "",
+          "title": "角色立繪"
+        },
+        "face": {
+          "image": "",
+          "credit": "",
+          "title": "五官參考"
+        },
+        "body": {
+          "image": "",
+          "credit": "",
+          "title": "身型參考"
+        },
+        "skin": "",
+        "accessories": ""
+      },
+      "yeyoung": {
+        "portrait": {
+          "image": "",
+          "credit": "",
+          "title": "角色立繪"
+        },
+        "face": {
+          "image": "",
+          "credit": "",
+          "title": "五官參考"
+        },
+        "body": {
+          "image": "",
+          "credit": "",
+          "title": "身型參考"
+        },
+        "skin": "",
+        "accessories": ""
+      }
+    },
+    "styling": {
+      "dantae": {
+        "outfits": [],
+        "hair": []
+      },
+      "yeyoung": {
+        "outfits": [],
+        "hair": []
+      }
+    }
+  },
+  "refs": [
+    {
+      "id": "characters",
+      "title": "角色資料",
+      "tone": "cream",
+      "text": ""
+    },
+    {
+      "id": "styling",
+      "title": "衣櫃＋髮型",
+      "tone": "purple",
+      "text": ""
+    }
+  ]
+};
+</script><script>/* YH cloud staging: public client configuration only. No administrator secrets. */
+"use strict";
+const YHCloud=(()=>{
+ const PROJECT="https://oujvyehosbqidomgzbsw.supabase.co";
+ const KEY="sb_publishable_9AO37eO8w-Lav3WWOOom5A_fpUxhIcR";
+ const OWNER="5744eba2-9297-4a69-aa96-9e323b96307d";
+ const SESSION="yh-cloud-session-v1";
+ const clone=x=>JSON.parse(JSON.stringify(x));
+ const blank=clone(window.YH_DATA);
+ let session=null,owner=false,ready=false,publicReady=false,version=null,busy=false,status="",refreshing=null;
+ const esc=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ function replaceData(data){for(const k of Object.keys(window.YH_DATA))delete window.YH_DATA[k];Object.assign(window.YH_DATA,clone(data))}
+ function safeData(d){
+  if(!d||!["cover","profiles","stories","timeline","daily","album","outfits","refs"].every(k=>Array.isArray(d[k]))||!["dantae","yeyoung","couple"].every(id=>d.profiles.some(p=>p.id===id&&Array.isArray(p.facts)&&Array.isArray(p.sections)))||!d.refGuide?.height||!d.refGuide?.characters?.dantae||!d.refGuide?.characters?.yeyoung||!d.refGuide?.styling?.dantae||!d.refGuide?.styling?.yeyoung||!d.wardrobes)return false;
+  // Reject embedded HTML as property keys and unsafe external image sources.
+  const visit=o=>{if(!o||typeof o!=="object")return true;for(const [k,v] of Object.entries(o)){if(["__proto__","prototype","constructor"].includes(k))return false;if((k==="image"||k==="folderImage")&&(typeof v!=="string"||!(/^(?:assets\/[\w .\-\u0080-\uffff/]+|)$/).test(v)))return false;if(k==="id"&&typeof v==="string"&&!/^[a-zA-Z0-9_-]+$/.test(v))return false;if(k==="category"&&typeof v==="string"&&!["couple","dantae","yeyoung","hanhwan","other","柳丹泰","韓奕煐","雙人","其他"].includes(v))return false;if(!visit(v))return false}return true};
+  return visit(d);
+ }
+ function keep(s){session=s;try{sessionStorage.setItem(SESSION,JSON.stringify(s))}catch{}}
+ function clear(){session=null;owner=false;version=null;try{sessionStorage.removeItem(SESSION)}catch{}}
+ async function request(path,{method="GET",body,auth=false,headers={}}={}){
+  if(auth)await token();
+  const h={apikey:KEY,"Content-Type":"application/json",...headers};if(auth)h.Authorization="Bearer "+session.access_token;
+  const r=await fetch(PROJECT+path,{method,headers:h,body:body===undefined?undefined:JSON.stringify(body),cache:"no-store"});
+  const raw=await r.text();let result;try{result=raw?JSON.parse(raw):null}catch{result=raw}
+  if(!r.ok)throw Error(result?.message||result?.msg||result?.error_description||("HTTP "+r.status));
+  return result;
+ }
+ async function token(){
+  if(!session?.access_token)throw Error("請先登入");
+  if((session.expires_at||0)>Date.now()/1000+60)return session.access_token;
+  if(!refreshing)refreshing=(async()=>{const r=await request("/auth/v1/token?grant_type=refresh_token",{method:"POST",body:{refresh_token:session.refresh_token}});keep({...r,expires_at:r.expires_at||Date.now()/1000+r.expires_in});return r.access_token})().finally(()=>refreshing=null);
+  return refreshing;
+ }
+ async function checkOwner(){
+  const user=await request("/auth/v1/user",{auth:true});
+  if(user.id!==OWNER){clear();throw Error("此帳號不是 YH 管理員");}owner=true;
+ }
+ async function loadPublic(){publicReady=false;replaceData(blank);}
+ async function loadDraft(){
+  const rows=await request("/rest/v1/yh_site_content?id=eq.draft&select=payload,updated_at",{auth:true});
+  const row=rows?.[0];if(row&&!safeData(row.payload))throw Error("草稿格式不符，請勿覆寫");
+  version=row?.updated_at||null;replaceData(row?row.payload:blank);
+ }
+ async function init(){
+  try{const raw=sessionStorage.getItem(SESSION);session=raw?JSON.parse(raw):null}catch{}
+  try{if(session){await checkOwner();await loadDraft()}else await loadPublic()}
+  catch(err){clear();replaceData(blank);publicReady=false;status="連線尚未完成，請重新登入或再試一次。";}
+  ready=true;render();
+ }
+ async function login(email,password){
+  const s=await request("/auth/v1/token?grant_type=password",{method:"POST",body:{email,password}});
+  keep({...s,expires_at:s.expires_at||Date.now()/1000+s.expires_in});
+  try{await checkOwner();await loadDraft()}catch(e){clear();throw e}
+  status="已登入；目前編輯的是私人草稿。";
+ }
+ async function logout(){
+  try{if(session)await request("/auth/v1/logout",{method:"POST",auth:true})}catch{}finally{clear();replaceData(blank);publicReady=false;try{await loadPublic()}catch{}}
+ }
+ async function saveDraft(data){
+  if(!owner)throw Error("請先登入管理員帳號");if(!safeData(data))throw Error("資料格式不符或包含尚未支援的圖片來源");
+  const updated_at=new Date().toISOString();
+  let rows;
+  if(version===null){rows=await request("/rest/v1/yh_site_content",{method:"POST",auth:true,headers:{Prefer:"return=representation"},body:{id:"draft",payload:data,updated_at}})}
+  else{rows=await request("/rest/v1/yh_site_content?id=eq.draft&updated_at=eq."+encodeURIComponent(version),{method:"PATCH",auth:true,headers:{Prefer:"return=representation"},body:{payload:data,updated_at}})}
+  if(!Array.isArray(rows)||rows.length!==1)throw Error("草稿已在另一裝置更新。請重新整理後再編輯。");
+  version=rows[0].updated_at;return true;
+ }
+ function loginView(){return '<section class="cloud-login"><h1>YH 管理員登入</h1><p>請使用在 Supabase 建立的管理員帳號。</p><form id="yhCloudLogin"><label>電子郵件<input type="email" name="email" autocomplete="username" required></label><label>密碼<input type="password" name="password" autocomplete="current-password" required></label><button class="admin-primary" '+(busy?'disabled':'')+'>登入</button></form><p role="status">'+esc(status)+'</p><a href="#cover">返回網站</a></section>'}
+ function waitView(){return '<section class="cloud-login"><h1>YH</h1><p>正在連線至資料庫…</p></section>'}
+ function closedView(){return '<section class="cloud-login"><h1>YH</h1><p>網站尚未公開。</p></section>'}
+ function controls(){return '<div class="cloud-strip"><span>私人草稿 · 尚未公開</span><label class="cloud-upload">匯入網站初始資料 JSON<input type="file" accept=".json,application/json" id="yhCloudImport"></label><button id="yhCloudLogout">登出</button></div><p role="status" class="admin-status">'+esc(status)+'</p>'}
+ async function submit(e){if(e.target.id!=="yhCloudLogin")return;e.preventDefault();if(busy)return;const f=new FormData(e.target),email=String(f.get("email")),password=String(f.get("password"));busy=true;status="登入中…";render();try{await login(email,password)}catch(err){status="登入失敗："+err.message}finally{busy=false;render()}}
+ async function change(e){if(e.target.id!=="yhCloudImport"||e.type!=="change"||!owner||busy)return;const f=e.target.files[0];if(!f)return;if(!confirm("將此 JSON 匯入私人草稿？現有草稿會被替換。"))return;busy=true;status="正在匯入…";render();try{const d=JSON.parse(await f.text());if(!safeData(d))throw Error("不是可用的 YH 資料檔");await saveDraft(d);replaceData(d);YHAdmin.reset();status="已匯入私人草稿。"}catch(err){status="匯入失敗："+err.message}finally{busy=false;render()}}
+ async function click(e){if(e.target.id!=="yhCloudLogout"||busy)return;busy=true;await logout();YHAdmin.reset();busy=false;status="已登出。";location.hash="admin";render()}
+ return {get ready(){return ready},get owner(){return owner},get publicReady(){return publicReady},get busy(){return busy},init,loginView,waitView,closedView,controls,saveDraft,submit,change,click};
+})();
+</script><script>/* YH cloud draft editor: owner verification and RLS-protected saves. */
+"use strict";
+const YHAdmin=(()=>{
+ const key="yh-site-editor-v1", orders="yh-commission-library-v1";
+ const base=window.YH_DATA, clone=x=>JSON.parse(JSON.stringify(x));
+ const read=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}};
+ const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
+ const valid=d=>d&&["cover","profiles","stories","timeline","daily","album","outfits","refs"].every(k=>Array.isArray(d[k]))&&["dantae","yeyoung","couple"].every(id=>d.profiles.some(p=>p.id===id&&Array.isArray(p.facts)&&Array.isArray(p.sections)))&&d.refGuide?.height&&d.refGuide?.characters?.dantae&&d.refGuide?.characters?.yeyoung&&d.refGuide?.styling?.dantae&&d.refGuide?.styling?.yeyoung&&d.wardrobes;
+ // Cloud staging does not read local draft data automatically.
+ let list=read(orders,[]);if(!Array.isArray(list))list=[];
+ let selection=null, draft=null, origin="", preview=false, notice="", owner=false, activeOrder=null, saving=false;
+ const labels={name:"英文名稱",chinese:"中文名稱",korean:"韓文名稱",title:"名稱／標題",image:"圖片",folderImage:"資料夾圖",tone:"配色",facts:"基本資料",intro:"角色簡述",sections:"詳細設定",items:"細項",body:"正文／身型參考",summary:"摘要",date:"日期",end:"結束日期",place:"地點",time:"時間",category:"分類",chapter:"對應主線章節 ID",artist:"繪師／設計者",artistUrl:"繪師連結",order:"排序（小在前）",note:"備註",ratio:"佔位比例",source:"來源",sourceUrl:"來源連結",credit:"署名",skin:"皮膚色",accessories:"配飾",portrait:"角色立繪",face:"五官參考",placeholder:"示意資料",folderLabel:"資料夾名稱",text:"文字"};
+ const groups=[["cover","封面","HOME"],["profiles","角色資料","FILES"],["stories","主線故事","STORY"],["timeline","時間線","STORY"],["daily","交往後日常","STORY"],["album","委託圖相簿","ALBUM"],["outfits","衣櫃","OUTFIT"],["wardrobes","衣櫃入口圖","OUTFIT"],["refchars","REF 角色設定","REF"],["refstyles","REF 服裝＋髮型","REF"]];
+ const title=g=>groups.find(x=>x[0]===g)?.[1]||"管理後台";
+ const e=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ const uid=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+"-"+Math.random().toString(36).slice(2);
+ const get=(o,p)=>p.reduce((a,k)=>a[k],o), set=(o,p,v)=>{get(o,p.slice(0,-1))[p.at(-1)]=v};
+ const pathstr=p=>e(JSON.stringify(p));
+ const imageSafe=v=>typeof v==="string"&&(/^(?:data:image\/(?:png|jpeg|webp|gif);base64,[A-Za-z0-9+/=]+|assets\/[\w .\-\u0080-\uffff/]+)$/i.test(v)||v==="");
+ const desc=(g,i,p,x)=>({g,i,p,label:x});
+ function records(g){
+  const d=window.YH_DATA;
+  if(g==="wardrobes")return ["dantae","yeyoung"].map((id,i)=>desc(g,i,["wardrobes",id],id==="dantae"?"柳丹泰":"韓奕煐"));
+  if(g==="refchars")return [desc(g,0,["refGuide","height"],"身高比較"),...["dantae","yeyoung"].map((id,i)=>desc(g,i+1,["refGuide","characters",id],id==="dantae"?"設定一｜柳丹泰":"設定二｜韓奕煐"))];
+  if(g==="refstyles"){let a=[];for(const id of ["dantae","yeyoung"])for(const kind of ["outfits","hair"])d.refGuide.styling[id][kind].forEach((x,i)=>a.push(desc(g,a.length,["refGuide","styling",id,kind,i],(id==="dantae"?"丹泰":"奕煐")+" · "+(kind==="hair"?"髮型":"服裝")+" · "+(x.title||"未命名"))));return a}
+  if(!Array.isArray(d[g]))return [];
+  return d[g].map((x,i)=>desc(g,i,[g,i],x.chinese||x.title||x.name||"未命名"));
+ }
+ function formField(v,p,g,k,label){
+  const l=e(label||labels[k]||k), a=' data-yh-field="'+pathstr(p)+'"';
+  if(k==="id")return '';
+  if(Array.isArray(v)){
+   if(k==="facts")return '<fieldset><legend>'+l+'</legend><div class="admin-fields">'+v.map((x,i)=>formField(x[1],[...p,i,1],g,"fact",x[0])).join("")+'</div></fieldset>';
+   if(k==="sections")return '<fieldset><legend>'+l+'</legend>'+v.map((x,i)=>'<details class="admin-section"><summary>'+e(x.title)+'</summary>'+formField(x.items,[...p,i,"items"],g,"items")+'</details>').join("")+'</fieldset>';
+   if(k==="items")return '<div class="admin-fields">'+v.map((x,i)=>formField(x[1],[...p,i,1],g,"detail",x[0])).join("")+'</div>';
+   return '';
+  }
+  if(v&&typeof v==="object")return '<fieldset><legend>'+l+'</legend><div class="admin-fields">'+Object.entries(v).map(([n,x])=>formField(x,[...p,n],g,n)).join("")+'</div></fieldset>';
+  if(k==="image"||k==="folderImage")return '<div class="admin-field admin-wide"><span>'+l+'</span><small>圖片雲端上傳功能尚未開放；保留現有圖片欄位。</small></div>';
+  if(false)return '<div class="admin-field admin-image-field"><span>'+l+'</span><div class="admin-image-preview" data-yh-image-preview="'+pathstr(p)+'">'+(imageSafe(v)&&v?'<img src="'+e(v)+'" alt="圖片預覽">':'<span>尚未放入圖片</span>')+'</div><label class="admin-upload">選擇本機圖片<input type="file" accept="image/png,image/jpeg,image/webp,image/gif" data-yh-upload="'+pathstr(p)+'"></label><button type="button" data-yh-clear="'+pathstr(p)+'">移除圖片</button><input aria-label="'+l+'路徑" placeholder="assets/圖片檔名.webp（選填）"'+a+' value="'+e(String(v).startsWith("data:")?"":v)+'"><small>原圖留在本機；單張上限 1 MB。</small></div>';
+  let choices=k==="tone"?["gold","purple","cream"]:k==="source"?["委託","免服","批發服設"]:k==="category"&&g==="album"?["柳丹泰","韓奕煐","雙人","其他"]:k==="category"&&g==="outfits"?["柳丹泰","韓奕煐"]:k==="category"&&g==="timeline"?["couple","dantae","yeyoung","hanhwan","other"]:null;
+  if(choices)return '<label class="admin-field"><span>'+l+'</span><select'+a+'>'+choices.map(x=>'<option '+(v===x?"selected":"")+' value="'+e(x)+'">'+e(({gold:"淡金",purple:"淡紫",cream:"奶油白",couple:"柳韓",dantae:"丹泰",yeyoung:"奕煐",hanhwan:"韓煥",other:"其他"})[x]||x)+'</option>').join("")+'</select></label>';
+  if(typeof v==="boolean")return '<label class="admin-check"><input type="checkbox"'+a+(v?" checked":"")+"> "+l+"</label>";
+  const multi=["intro","summary","body","note","accessories","detail"].includes(k)||String(v).includes("\n")||String(v).length>90;
+  return '<label class="admin-field'+(multi?' admin-wide':'')+'"><span>'+l+'</span>'+(multi?'<textarea rows="'+(k==="body"?12:4)+'"'+a+'>'+e(v)+'</textarea>':'<input type="'+(typeof v==="number"?"number":["date","end"].includes(k)?"date":"text")+'"'+a+' value="'+e(v)+'">')+'</label>';
+ }
+ function fields(){return '<div class="admin-fields">'+Object.entries(draft).map(([k,v])=>formField(v,[k],selection.g,k)).join("")+'</div>'}
+ function open(r,inPlace=false){selection=r;draft=clone(get(window.YH_DATA,r.p));origin=inPlace?hash():"";preview=false;notice="";render()}
+ function close(){selection=null;draft=null;origin="";preview=false;notice="";render()}
+ function editor(inPlace=false){
+  return '<section class="admin-editor"><div class="admin-editor-head"><h2>'+e(selection.label)+'</h2><button data-yh-action="cancel" type="button">關閉編輯</button></div>'+fields()+'<div class="admin-actions"><button class="admin-primary" data-yh-action="save" '+(saving?'disabled':'')+'>儲存修改</button>'+(inPlace?'<button data-yh-action="preview">套用暫時預覽</button>':'<button data-yh-action="front">到前台直接編輯</button>')+'<button data-yh-action="cancel">取消</button></div><p class="admin-status" role="status">'+e(notice||"儲存至 Supabase 私人草稿，不會公開。")+'</p></section>';
+ }
+ function route(r){const x=get(window.YH_DATA,r.p);switch(r.g){case "cover":return "cover";case "profiles":return "files/"+x.id;case "stories":case "daily":return "story/"+x.id;case "timeline":return x.body?"story/event/"+x.id+"/vertical/all":"story/timeline";case "album":return "album";case "outfits":return "outfit/"+(x.category==="柳丹泰"?"dantae":"yeyoung");case "wardrobes":return "outfit";case "refchars":return "ref/characters/"+(r.i===2?"two":"one");case "refstyles":return "ref/styling";default:return "files"}}
+ function frontRecords(r){const [page,sub,third]=r.split("/");if(page==="cover")return records("cover");if(page==="files")return records("profiles").filter(x=>!sub||get(window.YH_DATA,x.p).id===sub);if(page==="story"){const idx=records("stories").concat(records("daily")).filter(x=>get(window.YH_DATA,x.p).id===sub);return idx.length?idx:sub==="event"?records("timeline").filter(x=>get(window.YH_DATA,x.p).id===third):records(sub==="timeline"?"timeline":sub==="daily"?"daily":"stories")}if(page==="album")return records("album").filter(x=>!sub||sub==="all"||get(window.YH_DATA,x.p).category===decodeURIComponent(sub));if(page==="outfit")return records("wardrobes").concat(records("outfits"));if(page==="ref"&&sub!=="commission")return records(sub==="styling"?"refstyles":"refchars");return []}
+ function inline(r,html){if(!YHCloud.owner||!owner||r.startsWith("admin")||r.includes("commission/preview")||r.startsWith("commission-local"))return html;const rec=frontRecords(r);if(!rec.length)return html;const active=origin===r&&selection;return '<aside class="admin-inline"><div class="admin-inline-top"><span>私人草稿編輯模式</span><select aria-label="選擇此頁要編輯的資料" data-yh-inline-select><option value="">選擇要編輯的內容</option>'+rec.map((x,i)=>'<option value="'+i+'">'+e(x.label)+'</option>').join("")+'</select><a href="#admin">管理後台</a></div>'+(active?editor(true):"")+'</aside>'+html}
+ function before(r){if(YHCloud.owner&&preview&&selection&&origin===r){const p=selection.p,old=get(window.YH_DATA,p);set(window.YH_DATA,p,draft);return ()=>set(window.YH_DATA,p,old)}return ()=>{}}
+ function recordCards(g){const a=records(g);return '<div class="admin-list">'+a.map((r,i)=>{const x=get(window.YH_DATA,r.p),image=x.image||x.portrait?.image;return '<div class="admin-record"><button type="button" data-yh-open="'+i+'">'+(image&&imageSafe(image)?'<img src="'+e(image)+'" alt="">':'<span class="admin-record-icon">'+(g==="album"||g==="outfits"||g==="refstyles"?"▧":"▤")+'</span>')+'<span><strong>'+e(r.label)+'</strong><small>'+e(x.artist||x.credit||x.date||x.category||"")+'</small></span><span aria-hidden="true">›</span></button>'+ (["stories","timeline","daily","album","outfits","refstyles"].includes(g)?'<button class="admin-delete" data-yh-delete="'+i+'" aria-label="刪除 '+e(r.label)+'">刪除</button>':"")+'</div>'}).join("")+(a.length?"":'<p>尚無資料，請新增。</p>')+'</div>'}
+ function commissionList(){return '<div class="admin-actions"><a class="admin-primary" href="#ref/commission">編輯目前委託草稿</a><button data-yh-action="save-commission">將目前草稿儲存為新委託單</button></div><p class="admin-hint">本機委託單可複製、預覽及撤銷本機閱覽。尚未產生跨裝置分享連結。</p>'+(activeOrder?'<div class="admin-actions"><button data-yh-action="update-commission">更新已載入的委託單</button></div>':"")+'<div class="admin-list">'+list.map((x,i)=>'<section class="admin-order"><div><strong>'+e(x.name)+'</strong><small>'+e(x.revoked?"已撤銷本機閱覽":"本機閱覽有效")+'</small></div><div class="admin-actions"><button data-yh-order="load" data-index="'+i+'">載入編輯</button><button data-yh-order="copy" data-index="'+i+'">複製</button>'+(x.revoked?"":'<button data-yh-order="view" data-index="'+i+'">繪師預覽</button><button data-yh-order="revoke" data-index="'+i+'">撤銷</button>')+'</div></section>').join("")+'</div>'}
+ function page(g){if(!YHCloud.owner)return YHCloud.loginView();owner=true;const validGroup=groups.some(x=>x[0]===g);if(!validGroup)g="";
+ const nav='<nav class="admin-nav"><a href="#admin" '+(!g?'aria-current="page"':'')+'>總覽</a>'+groups.map(([id,n])=>'<a href="#admin/'+id+'" '+(id===g?'aria-current="page"':'')+'>'+n+'</a>').join("")+'</nav>';
+ const dashboard='<div class="admin-dashboard">'+groups.map(([id,n,en])=>'<a href="#admin/'+id+'"><small>'+en+'</small><strong>'+n+'</strong><span>'+(id==="commissions"?list.length:records(id).length)+' 項　→</span></a>').join("")+'</div><div class="admin-actions"><button data-yh-action="export">匯出網站資料 data.js</button><button data-yh-action="exit">結束私人草稿編輯模式</button></div>';
+ return '<article class="admin-page"><div class="admin-title"><div><h1>YH 管理後台</h1><p>雲端測試版 · 私人草稿</p></div><a href="#files">返回網站 ↗</a></div>'+YHCloud.controls()+'<div class="admin-layout">'+nav+'<div class="admin-main">'+(!g?dashboard:'<div class="admin-section-title"><h2>'+e(title(g))+'</h2>'+ (["stories","timeline","daily","album","outfits","refstyles"].includes(g)?'<button data-yh-action="add">＋ 新增</button>':"")+'</div>'+(g==="commissions"?commissionList():selection?.g===g&&!origin?editor():recordCards(g)))+'</div></div><p class="admin-status" role="status">'+e(notice)+'</p></article>';
+ }
+ function template(g){const id=uid();if(g==="album")return {id,title:"",category:"雙人",artist:"",artistUrl:"",date:"",image:"",ratio:"4/5",tone:"cream",order:100,note:"",placeholder:false};if(g==="outfits")return {id,title:"",category:"柳丹泰",source:"委託",artist:"",sourceUrl:"",image:"",tone:"gold",order:100,note:"",placeholder:false};if(g==="timeline")return {id,title:"",category:"couple",date:"2023-01-01",end:"",chapter:"",place:"",body:""};if(g==="refstyles")return {id,title:"",image:"",credit:"",sourceUrl:"",note:""};return {id,title:"",date:"",place:"",time:"",summary:"",body:""}}
+ function add(g){let p=[g];if(g==="refstyles"){const person=prompt("新增給誰？輸入 1 丹泰／2 奕煐","1");if(!["1","2"].includes(person))return;const kind=prompt("輸入 1 服裝／2 髮型","1");if(!["1","2"].includes(kind))return;p=["refGuide","styling",person==="1"?"dantae":"yeyoung",kind==="1"?"outfits":"hair"]}const a=get(window.YH_DATA,p);selection=desc(g,a.length,[...p,a.length],"新增"+title(g));draft=template(g);origin="";notice="";preview=false;render()}
+ async function save(){
+  if(saving||!YHCloud.owner)return;
+  const p=selection.p;const old=get(window.YH_DATA,p.slice(0,-1));const k=p.at(-1),current=old[k],isNew=Array.isArray(old)&&k===old.length;
+  if("date" in draft&&selection.g==="timeline"&&(!/^\d{4}-\d{2}-\d{2}$/.test(draft.date)||draft.end&&draft.end<draft.date)){notice="請填寫有效日期，結束日期不可早於開始日期。";render();return}
+  if("title" in draft&&["stories","daily","timeline"].includes(selection.g)&&!draft.title.trim()){notice="請輸入標題。";render();return}
+  old[k]=clone(draft);
+  saving=true;notice="儲存中…";render();try{await YHCloud.saveDraft(window.YH_DATA);preview=false;draft=clone(old[k]);notice="已儲存至雲端私人草稿。";}catch(err){if(isNew)old.pop();else old[k]=current;notice="儲存失敗："+err.message}finally{saving=false;render();}
+ }
+ function change(ev){
+  if(!YHCloud.owner||saving||YHCloud.busy)return;
+  const el=ev.target;
+  if(el.hasAttribute("data-yh-inline-select")){if(ev.type!=="change")return;const n=el.value;if(n!==""){const r=frontRecords(hash())[+n];if(r)open(r,true)}return}
+  if(el.hasAttribute("data-yh-field")&&draft){const p=JSON.parse(el.dataset.yhField);const old=get(draft,p);if(["image","folderImage"].includes(p.at(-1))&&!imageSafe(el.value)){el.setCustomValidity("請使用 assets/ 相對路徑或上傳圖片");return}el.setCustomValidity("");set(draft,p,el.type==="checkbox"?el.checked:typeof old==="number"?Number(el.value):el.value);return}
+  if(el.hasAttribute("data-yh-upload")&&draft){if(ev.type!=="change")return;const f=el.files[0];if(!f)return;if(!["image/png","image/jpeg","image/webp","image/gif"].includes(f.type)||f.size>1048576){notice="請選擇 1 MB 以下的 PNG、JPG、WebP 或 GIF。";render();return}const p=JSON.parse(el.dataset.yhUpload),target=draft,reader=new FileReader();reader.onload=()=>{if(draft!==target)return;set(draft,p,reader.result);notice="圖片已載入，請儲存修改。";render()};reader.onerror=()=>{notice="讀取圖片失敗。";render()};reader.readAsDataURL(f)}
+ }
+ function saveList(next){if(!write(orders,next)){notice="委託單儲存失敗，請檢查儲存空間。";render();return false}list=next;return true}
+ async function click(ev){
+  if(!YHCloud.owner||saving||YHCloud.busy)return;
+  const el=ev.target.closest("[data-yh-action],[data-yh-open],[data-yh-delete],[data-yh-clear],[data-yh-order]");if(!el)return;ev.preventDefault();if(el.dataset.yhOrder||["save-commission","update-commission"].includes(el.dataset.yhAction))return;
+  const g=hash().split("/")[1],action=el.dataset.yhAction;
+  if(el.hasAttribute("data-yh-open"))return open(records(g)[+el.dataset.yhOpen]);
+  if(el.hasAttribute("data-yh-clear")&&draft){set(draft,JSON.parse(el.dataset.yhClear),"");render();return}
+  if(el.hasAttribute("data-yh-delete")){const r=records(g)[+el.dataset.yhDelete];if(!r||!confirm("確定刪除「"+r.label+"」？"))return;const a=get(window.YH_DATA,r.p.slice(0,-1)),i=r.p.at(-1),removed=a.splice(i,1);saving=true;try{await YHCloud.saveDraft(window.YH_DATA);notice="已刪除。";selection=null}catch(err){a.splice(i,0,...removed);notice="刪除失敗："+err.message}finally{saving=false;render()}return}
+  if(el.dataset.yhOrder){const i=+el.dataset.index,x=list[i],a=clone(list);if(!x)return;switch(el.dataset.yhOrder){case "load":activeOrder=x.id;commissionDraft=clone(x.draft);commissionSave();go("ref/commission");return;case "copy":a.push({...clone(x),id:uid(),name:x.name+"（副本）",revoked:false});break;case "revoke":if(!confirm("撤銷這張本機委託單的閱覽？"))return;a[i].revoked=true;break;case "view":go("commission-local/"+x.id+"/one");return}saveList(a);render();return}
+  switch(action){case "save":return save();case "cancel":return close();case "preview":preview=true;notice="暫時預覽中；尚未儲存。";render();return;case "front":if(get(window.YH_DATA,selection.p)===undefined){notice="請先儲存新增資料";render();return}origin=route(selection);owner=true;go(origin);return;case "add":return add(g);case "exit":owner=false;selection=null;draft=null;origin="";preview=false;go("files");return;case "export":{const blob=new Blob(["window.YH_DATA = "+JSON.stringify(window.YH_DATA,null,2)+";\n"],{type:"text/javascript"});const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="data.js";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);return}case "update-commission":{const i=list.findIndex(x=>x.id===activeOrder);if(i<0)return;const a=clone(list);a[i].draft=clone(commissionDraft);if(saveList(a))notice="委託單已更新。";render();return}case "save-commission":{const name=prompt("委託單名稱","柳韓委託");if(!name?.trim())return;saveList([...list,{id:uid(),name:name.trim(),draft:clone(commissionDraft),revoked:false}]);render();return}}
+ }
+ function localView(parts){const x=list.find(x=>x.id===parts[1]);if(!x||x.revoked)return '<section class="admin-unavailable"><h1>委託資料無法閱覽</h1><p>此本機委託單不存在或已撤銷。</p><a href="#admin/commissions">返回委託單管理</a></section>';
+  const old=commissionDraft;commissionDraft=x.draft;try{return commissionViewer(parts[2]==="two"?"yeyoung":"dantae").replaceAll("#ref/commission/preview/","#commission-local/"+x.id+"/").replace('href="#ref/commission">返回編輯','href="#admin/commissions">返回管理')}finally{commissionDraft=old}}
+ function reset(){selection=null;draft=null;origin="";preview=false;notice="";owner=false;}
+ return {page,inline,before,change,click,localView,records,reset};
+})();
+</script><script>"use strict";
+const D=window.YH_DATA, $=s=>document.querySelector(s), content=$("#content"), tabs=$("#tabs"), win=$(".window");
+const names=["files","story","album","outfit","ref"];
+const esc=v=>String(v??"").replace(/[&<>"']/g,s=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[s]));
+const tone=v=>["gold","purple","cream"].includes(v)?v:"cream";
+const path=v=>esc(v);
+const hash=()=>location.hash.slice(1)||"cover";
+const link=(r)=>"#"+r;
+let trail=[hash()], cursor=0, moving=false;
+function go(r){if(hash()===r)return;location.hash=r;}
+function historyMove(delta){const next=cursor+delta;if(next<0||next>=trail.length)return;cursor=next;moving=true;location.hash=trail[cursor];}
+function art(item,cls=""){return '<div class="artframe '+tone(item.tone)+' '+cls+'">'+(item.image?'<img src="'+path(item.image)+'" alt="'+esc(item.title||item.name||item.chinese||"作品")+'">':'<div class="placeholder"><span class="photoicon" aria-hidden="true"></span><strong>'+esc(item.title||item.name||"IMAGE")+'</strong><small>IMAGE PLACEHOLDER</small></div>')+'</div>'}
+function folder(item,to,wide=false){return '<a class="folder '+tone(item.tone)+(wide?' wide':'')+'" href="'+link(to)+'">'+(item.folderImage?'<img class="folder-art" src="'+path(item.folderImage)+'" alt="">':'<span class="folder-drawing" aria-hidden="true"></span>')+'<strong>'+esc(item.folderLabel||item.name||item.title)+'</strong></a>'}
+function heading(title,back){return '<div class="page-title">'+(back?'<a class="back-link" href="#'+back+'">← 返回</a>':'')+'<h1>'+esc(title)+'</h1></div>'}
+function empty(msg="目前尚無資料。"){return '<div class="empty">'+esc(msg)+'</div>'}
+function chips(items,active,base){return '<div class="filters">'+items.map(([k,v])=>'<a class="chip '+(k===active?"active":"")+'" href="#'+base+'/'+encodeURIComponent(k)+'" '+(k===active?'aria-current="true"':'')+'>'+esc(v)+'</a>').join("")+'</div>'}
+function entry(s,to){return '<a class="entry" href="#'+to+'"><span class="meta">'+esc(s.date)+' · '+esc(s.place)+'</span><h2>'+esc(s.title)+'</h2><p>'+esc(s.summary)+'</p></a>'}
+function tile(item,type){return '<button class="tile" data-open="'+esc(type+":"+item.id)+'" style="--ratio:'+esc(/^\d+\/\d+$/.test(item.ratio||"")?item.ratio:"3/4")+'">'+art(item)+'<strong>'+esc(item.title)+'</strong><span class="meta">'+esc(type==="album"?"© "+item.artist:item.category)+'</span></button>'}
+function profileText(text){
+ return esc(text).replace(/(#[0-9a-fA-F]{6})(?![0-9a-fA-F])/g,(_,hex)=>'<span class="hex-value"><span class="color-swatch" aria-hidden="true" style="--swatch:'+hex+'"></span>'+hex+'</span>');
+}
+function profileSections(p){
+ return '<div class="file-accordion"><div class="file-section-controls" role="group" aria-label="全部設定欄位"><button type="button" data-file-toggle="open">全部展開 <span aria-hidden="true">＋</span></button><button type="button" data-file-toggle="close">全部收起 <span aria-hidden="true">−</span></button></div>'+p.sections.map(section=>'<details class="file-section"><summary><span>'+esc(section.title)+'</span><span class="expand-mark" aria-hidden="true"></span></summary><div class="file-section-body">'+section.items.map(([label,text])=>'<section class="file-detail"><h3>'+esc(label)+'</h3><p>'+profileText(text)+'</p></section>').join("")+'</div></details>').join("")+'</div>';
+}
+function profile(p){
+ const isCouple=p.id==="couple";
+ const dantae=D.profiles.find(x=>x.id==="dantae"),yeyoung=D.profiles.find(x=>x.id==="yeyoung");
+ const left=p.id!=="dantae"?'<a class="file-jump gold" href="#files/dantae"><span aria-hidden="true">←</span> '+esc(dantae.korean)+'</a>':'<span></span>';
+ const right=p.id!=="yeyoung"?'<a class="file-jump purple" href="#files/yeyoung">'+esc(yeyoung.korean)+' <span aria-hidden="true">→</span></a>':'<span></span>';
+ const facts=p.facts.map(([k,v])=>'<div class="manual-fact"><dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd></div>').join("");
+ const visual=isCouple?'<div class="couple-hero"><div class="couple-heading"><h1>'+esc(p.korean)+'</h1><p>'+esc(p.chinese)+'</p></div>'+art(p,"couple-art")+'</div>':'<div class="manual-spread"><div class="manual-portrait">'+art(p,"manual-art")+'</div><div class="manual-info"><div class="manual-name"><h1>'+esc(p.korean)+'</h1><p>'+esc(p.chinese)+' <span>'+esc(p.name)+'</span></p></div><section class="manual-basics"><h2>PROFILE <span>基本資料</span></h2><dl class="manual-facts">'+facts+'</dl></section></div></div>';
+ return '<article class="character-manual '+tone(p.tone)+'"><div class="manual-nav"><a class="back-link" href="#files">← FILES</a></div>'+visual+profileSections(p)+'<nav class="file-footer" aria-label="角色檔案切換">'+left+right+'</nav></article>';
+}
+
+const storyCats=[["all","ALL"],["couple","柳韓"],["dantae","丹泰"],["yeyoung","奕煐"],["hanhwan","韓煥"],["other","其他"]];
+const fmtDate=d=>String(d||"").replace(/-/g,".");
+function ageAt(date,birthday){
+ const d=String(date).replace(/\./g,"-"), b=String(birthday).replace(/\./g,"-");
+ if(d<b)return null;
+ return Number(d.slice(0,4))-Number(b.slice(0,4))-(d.slice(5)<b.slice(5)?1:0);
+}
+function ageLabel(date,end,birthday){
+ const a=ageAt(date,birthday),b=end?ageAt(end,birthday):a, f=v=>v===null?"未出生":v+" 歲";
+ return a===b?f(a):f(a)+" → "+f(b);
+}
+function ages(date,end){
+ const birth=id=>D.profiles.find(p=>p.id===id).facts.find(x=>x[0]==="生日")[1];
+ return '<div class="story-ages"><span class="age-dantae">丹泰 '+esc(ageLabel(date,end,birth("dantae")))+'</span><span class="age-yeyoung">奕煐 '+esc(ageLabel(date,end,birth("yeyoung")))+'</span></div>';
+}
+function storyInline(raw){
+ return String(raw).split(/(<[^>]+>)/g).map(t=>{
+  if(/^<\/?(?:b|i|u)>$/.test(t)||t==="</span>")return t;
+  if(/^<br\s*\/>$/.test(t))return "<br>";
+  const m=t.match(/^<span color="(gray|brown|purple|yellow|green)">$/);
+  if(m)return '<span class="story-ink-'+m[1]+'">';
+  return esc(t.replace(/\\([_\[\]\\])/g,"$1"));
+ }).join("");
+}
+function storyBody(raw){
+ let html="",toggle=false;
+ for(let part of String(raw||"").replace(/<toggle heading="h3">\s*([^\n]+)/g,"\n\n<yh-summary>$1</yh-summary>\n\n").replace(/<\/toggle>/g,"\n\n</toggle>\n\n").split(/\n\s*\n/)){
+  part=part.trim();if(!part||part==="<p />"){if(part)html+='<div class="story-space" aria-hidden="true"></div>';continue;}
+  if(part==="---"){html+="<hr>";continue;}
+  if(part.startsWith("<yh-summary>")){html+='<details class="story-extra"><summary>'+storyInline(part.replace(/<\/?yh-summary>/g,""))+'</summary><div>';toggle=true;continue;}
+  if(part==="</toggle>"){if(toggle)html+="</div></details>";toggle=false;continue;}
+  html+="<p>"+storyInline(part)+"</p>";
+ }
+ return html+(toggle?"</div></details>":"");
+}
+function storyRead(s,back){
+ const note=!!s.category;
+ return '<article class="story-reader"><a class="back-link" href="#'+back+'">← 返回'+(back.includes("timeline")?"時間線":"章節列表")+'</a><header class="reader-head">'+ages(s.date,s.end)+'<h1>'+esc(s.title)+'</h1><p class="meta">'+esc(fmtDate(s.date)+(s.end?" – "+fmtDate(s.end):"")+(s.place?" · "+s.place:"")+(s.time?" · "+s.time:""))+'</p>'+(note?'<p class="story-friend-credit">韓煥｜韓奕煐與朴道煥的友情故事（朴道煥為朋友的 OC）</p>':'')+(s.meta?'<div class="reader-metadata">'+esc(s.meta)+'</div>':'')+'</header><div class="story-text">'+(s.body?storyBody(s.body):empty("目前沒有故事正文。"))+'</div>'+(!note?'<nav class="reader-nav">'+chapterNav(s)+'</nav>':'')+'</article>';
+}
+function chapterNav(s){
+ const i=D.stories.indexOf(s);
+ return [D.stories[i-1],D.stories[i+1]].map((x,j)=>x?'<a href="#story/'+x.id+'">'+(j?"下一章 →":"← 上一章")+'<strong>'+esc(x.title)+'</strong></a>':'<span></span>').join("");
+}
+function storyChapterList(){
+ return '<div class="chapter-list">'+D.stories.map(s=>'<a class="chapter-item" href="#story/'+s.id+'"><span class="chapter-number">'+esc(s.title.match(/^EP\.\d+/)?.[0]||"")+'</span><div class="chapter-copy">'+ages(s.date)+'<h2>'+esc(s.title.replace(/^EP\.\d+\s*/,""))+'</h2><div class="meta">'+esc(fmtDate(s.date)+" · "+s.place)+'</div><p>'+esc(s.summary)+'</p></div><span class="chapter-arrow" aria-hidden="true">→</span></a>').join("")+'</div>';
+}
+function timelineRoute(view,cat){return "story/timeline/"+view+"/"+cat;}
+function eventTitle(e,view,cat){
+ const s=D.stories.find(x=>x.id===e.chapter), route=s?"story/"+s.id+"/"+view+"/"+cat:e.body?"story/event/"+e.id+"/"+view+"/"+cat:"";
+ const title=esc(e.title)+(s?' <span class="event-chapter">'+esc(s.title)+'</span>':"");
+ return route?'<a class="event-link" href="#'+route+'">'+title+' <span class="read-story">閱讀故事 →</span></a>':'<span>'+title+'</span>';
+}
+function eventDate(e){return fmtDate(e.date)+(e.end?" – "+fmtDate(e.end):"");}
+function eventCat(e){return storyCats.find(x=>x[0]===e.category)?.[1]||"其他";}
+function timelineVertical(events,view,cat){
+ let prev="";
+ return '<div class="vertical-timeline">'+events.map(e=>{
+ const year=e.date.slice(0,4), head=year!==prev?'<h2 class="timeline-year">'+year+'</h2>':"";prev=year;
+ return head+'<div class="timeline-event category-'+e.category+'"><span class="timeline-dot" aria-hidden="true"></span><div class="event-content">'+ages(e.date,e.end)+'<p class="event-date">'+esc(eventDate(e))+' <span class="event-tag">'+esc(eventCat(e))+'</span></p><h3>'+eventTitle(e,view,cat)+'</h3></div></div>';
+ }).join("")+'</div>';
+}
+function timelineHorizontal(events,view,cat){
+ const yearMin=Math.min(...events.map(e=>+e.date.slice(0,4))),yearMax=Math.max(...events.map(e=>+(e.end||e.date).slice(0,4))),units=yearMax-yearMin+1;
+ const start=Date.UTC(yearMin,0,1),finish=Date.UTC(yearMax+1,0,1),pos=d=>(Date.parse(d+"T00:00:00Z")-start)/(finish-start)*100;
+ const ticks=Array.from({length:units},(_,i)=>{const y=yearMin+i;return '<span class="track-tick" style="left:'+pos(y+"-01-01")+'%">'+y+'</span>'}).join("");
+ return '<p class="timeline-hint">左右滑動查看年份，長條表示日期區間。</p><div class="timeline-scroll" tabindex="0" aria-label="橫向時間線（可左右捲動）"><div class="track-sheet" style="--track-width:'+Math.max(480,units*92)+'px"><div class="track-row track-header"><div class="track-label">事件／年齡</div><div class="track-area">'+ticks+'</div></div>'+events.map(e=>{const a=pos(e.date),b=pos(e.end||e.date);return '<div class="track-row category-'+e.category+'"><div class="track-label">'+ages(e.date,e.end)+'<h3>'+eventTitle(e,view,cat)+'</h3><span class="meta">'+esc(eventDate(e))+'</span></div><div class="track-area">'+ticks.replace(/>\d+<\/span>/g,"></span>")+(b>a?'<span class="duration-bar" style="left:'+a+'%;width:'+(b-a)+'%"></span><span class="timeline-dot track-dot" style="left:'+b+'%"></span>':'')+'<span class="timeline-dot track-dot" style="left:'+a+'%"></span></div></div>'}).join("")+'</div></div>';
+}
+function storyPage(parts,sub){
+ const s=[...D.stories,...D.daily].find(x=>x.id===sub);
+ if(s)return storyRead(s,["horizontal","vertical"].includes(parts[2])?timelineRoute(parts[2],storyCats.some(x=>x[0]===parts[3])?parts[3]:"all"):"story/chapters");
+ if(sub==="event"){const e=D.timeline.find(x=>x.id===parts[2]&&x.body);if(e)return storyRead(e,timelineRoute(parts[3]==="horizontal"?"horizontal":"vertical",storyCats.some(x=>x[0]===parts[4])?parts[4]:"all"));}
+ const mode=["timeline","daily"].includes(sub)?sub:"chapters";
+ const nav='<nav class="story-tabs" aria-label="故事分類">'+[["chapters","主線章節"],["timeline","時間線"],["daily","交往後日常"]].map(([k,v])=>'<a href="#story/'+k+'" '+(mode===k?'aria-current="page"':'')+'>'+v+'</a>').join("")+'</nav>';
+ if(mode==="chapters")return heading("STORY")+nav+storyChapterList();
+ if(mode==="daily")return heading("STORY")+nav+(D.daily.length?D.daily.map(s=>entry(s,"story/"+s.id)).join(""):empty("交往後日常目前尚未收錄。"));
+ const view=parts[2]==="horizontal"?"horizontal":"vertical",cat=storyCats.some(x=>x[0]===parts[3])?parts[3]:"all";
+ const events=D.timeline.filter(e=>cat==="all"||e.category===cat);
+ const controls='<div class="timeline-controls"><div class="timeline-view" aria-label="時間線方向">'+[["vertical","直向"],["horizontal","橫向"]].map(([k,v])=>'<a href="#'+timelineRoute(k,cat)+'" '+(k===view?'aria-current="true"':'')+'>'+v+'</a>').join("")+'</div><nav class="timeline-cats" aria-label="時間線分類">'+storyCats.map(([k,v])=>'<a href="#'+timelineRoute(view,k)+'" '+(k===cat?'aria-current="true"':'')+'>'+v+'</a>').join("")+'</nav></div>';
+ return heading("STORY")+nav+controls+(cat==="hanhwan"?'<p class="timeline-hint">韓奕煐與朋友的 OC 朴道煥的友情故事。</p>':"")+(events.length?(view==="horizontal"?timelineHorizontal(events,view,cat):timelineVertical(events,view,cat)):empty());
+}
+
+const albumAll="all";
+const albumCharacters=[["all","ALL"],["柳丹泰","유"],["韓奕煐","한"],["雙人","유&한"],["其他","OTHER"]];
+function albumOrdered(){
+ return D.album.map((item,index)=>({item,index})).sort((a,b)=>{
+  const value=x=>typeof x.item.order==="number"&&Number.isFinite(x.item.order)?x.item.order:(x.index+1)*10;
+  return value(a)-value(b)||a.index-b.index;
+ }).map(x=>x.item);
+}
+function albumFilters(parts){
+ let character="all";
+ try{character=decodeURIComponent(parts[1]||"all")}catch{}
+ return {character:albumCharacters.some(([k])=>k===character)?character:albumAll};
+}
+function albumRoute(f){return f.character===albumAll?"album":"album/"+encodeURIComponent(f.character)}
+function albumShown(f){
+ return albumOrdered().filter(x=>f.character===albumAll||x.category===f.character);
+}
+function albumArtist(x){return x.artist||"未填寫"}
+function albumRatio(x){return /^\d+\/[1-9]\d*$/.test(x.ratio||"")&&Number(x.ratio.split("/")[0])>0?x.ratio:"4/5"}
+function albumCard(x){
+ return '<button type="button" class="album-tile" data-open="album:'+esc(x.id)+'" aria-label="'+esc(x.title+'，繪師 '+albumArtist(x))+'" style="--art-ratio:'+albumRatio(x)+'">'+
+ '<div class="album-frame '+tone(x.tone)+'">'+(x.image?'<img src="'+path(x.image)+'" alt="'+esc(x.title)+'" loading="lazy" decoding="async">':'<div class="album-placeholder"><span class="photoicon" aria-hidden="true"></span><span>IMAGE</span></div>')+'</div>'+
+ '<div class="album-caption"><span class="album-credit">© '+esc(albumArtist(x))+'</span></div></button>';
+}
+function albumPage(parts){
+ const f=albumFilters(parts),shown=albumShown(f);
+ return '<section class="album-page">'+heading("ALBUM")+
+ '<nav class="album-character" aria-label="角色分類">'+albumCharacters.map(([k,v])=>'<a href="#'+albumRoute({character:k})+'" '+(f.character===k?'aria-current="true"':'')+'>'+esc(v)+'</a>').join("")+'</nav>'+
+ '<div class="album-summary"><span>'+shown.length+' 張作品</span></div>'+
+ (shown.length?'<div class="album-masonry">'+shown.map(albumCard).join("")+'</div>':empty("這個分類目前沒有作品。"))+'</section>';
+}
+let albumModalList=[],albumModalIndex=-1;
+function albumModalShow(index){
+ if(index<0||index>=albumModalList.length)return;
+ albumModalIndex=index;
+ const x=albumModalList[index],artist=albumArtist(x),safeUrl=typeof x.artistUrl==="string"&&/^https?:\/\//i.test(x.artistUrl)?x.artistUrl:"";
+ const details=[["角色",x.category==="雙人"?"柳韓":x.category],["委託日期",x.date||"尚未填寫"]];
+ modal.classList.add("album-dialog");
+ $("#dialogTitle").textContent="ALBUM";
+ $("#modalBody").innerHTML='<div class="album-detail"><div class="album-detail-image '+tone(x.tone)+'" style="--art-ratio:'+albumRatio(x)+'"><div class="album-watermarked">'+
+ (x.image?'<img src="'+path(x.image)+'" alt="'+esc(x.title)+'">':'<div class="album-placeholder"><span class="photoicon" aria-hidden="true"></span><span>IMAGE</span><small>圖片待置入</small></div>')+
+ '</div></div><section class="album-detail-info"><h2>'+esc(x.title)+'</h2><div class="album-detail-credit">© '+(safeUrl?'<a href="'+esc(safeUrl)+'" target="_blank" rel="noopener noreferrer">'+esc(artist)+' ↗</a>':esc(artist))+'</div><dl class="album-detail-facts">'+details.map(([label,value])=>'<div><dt>'+esc(label)+'</dt><dd>'+esc(value||"尚未填寫")+'</dd></div>').join("")+'</dl>'+
+ (x.note?'<div class="album-detail-note"><h3>備註</h3><p>'+esc(x.note)+'</p></div>':'')+
+ '<div class="album-detail-nav"><button type="button" data-album-step="-1" aria-label="上一張" '+(index===0?'disabled':'')+'>←</button><span>'+String(index+1).padStart(2,"0")+' / '+String(albumModalList.length).padStart(2,"0")+'</span><button type="button" data-album-step="1" aria-label="下一張" '+(index===albumModalList.length-1?'disabled':'')+'>→</button></div></section></div>';
+}
+function albumOpen(id){
+ const parts=hash().split("/");
+ albumModalList=parts[0]==="album"?albumShown(albumFilters(parts)):albumOrdered();
+ let index=albumModalList.findIndex(x=>x.id===id);
+ if(index<0){albumModalList=albumOrdered();index=albumModalList.findIndex(x=>x.id===id);}
+ if(index<0)return;
+ albumModalShow(index);
+ if(!modal.open)modal.showModal();
+}
+
+const wardrobePeople=[{id:"dantae",name:"유단태",category:"柳丹泰",tone:"gold"},{id:"yeyoung",name:"한예영",category:"韓奕煐",tone:"purple"}];
+let outfitPair={dantae:"",yeyoung:""};
+function outfitPerson(id){return wardrobePeople.find(p=>p.id===id||p.category===id)}
+function outfitsFor(person){return D.outfits.filter(x=>x.category===person.category).map((x,i)=>({x,i})).sort((a,b)=>(Number.isFinite(a.x.order)?a.x.order:(a.i+1)*10)-(Number.isFinite(b.x.order)?b.x.order:(b.i+1)*10)||a.i-b.i).map(v=>v.x)}
+function outfitTitle(x){return String(x.title||"").trim()}
+function outfitSource(x){return x.source||"來源待填寫"}
+function outfitPairRoute(pair=outfitPair){return "outfit/compare/"+wardrobePeople.map(p=>encodeURIComponent(pair[p.id]||"")).join("/")}
+function outfitPicture(x,cls=""){
+ return '<div class="outfit-picture '+tone(x.tone)+' '+cls+'">'+(x.image?'<img src="'+path(x.image)+'" alt="'+esc(outfitTitle(x)||x.category+"服裝")+'" loading="lazy" decoding="async">':'<div class="outfit-placeholder"><span class="photoicon" aria-hidden="true"></span><span>IMAGE</span></div>')+'</div>';
+}
+function outfitCard(x){
+ return '<button type="button" class="outfit-card" data-open="outfit:'+esc(x.id)+'" aria-label="'+esc((outfitTitle(x)||x.category+"服裝")+"，來源："+outfitSource(x))+'">'+outfitPicture(x)+'<div class="outfit-caption">'+(outfitTitle(x)?'<strong>'+esc(outfitTitle(x))+'</strong>':'')+'<span class="outfit-source">'+esc(outfitSource(x))+'</span></div></button>';
+}
+function outfitHeader(title,compare=true){
+ return '<div class="outfit-header"><div class="page-title">'+(title!=="OUTFIT"?'<a class="back-link" href="#outfit">← OUTFIT</a>':'')+'<h1>'+esc(title)+'</h1></div>'+(compare?'<a class="outfit-compare-link" href="#'+outfitPairRoute()+'">服裝配對</a>':'')+'</div>';
+}
+function wardrobeEntry(p){
+ const icon=D.wardrobes?.[p.id]?.image||"";
+ return '<a class="wardrobe-entry '+p.tone+'" href="#outfit/'+p.id+'"><div class="wardrobe-art">'+(icon?'<img src="'+path(icon)+'" alt="">':'<div class="wardrobe-drawing" aria-hidden="true"><span class="wardrobe-top"></span><span class="wardrobe-door left"></span><span class="wardrobe-door right"></span><span class="wardrobe-base"></span></div>')+'</div><div class="wardrobe-label"><h2>'+p.name+'</h2><span>'+outfitsFor(p).length+' 件服裝</span></div></a>';
+}
+function outfitCompare(parts){
+ const selected={};
+ for(let i=0;i<wardrobePeople.length;i++){
+  const p=wardrobePeople[i],list=outfitsFor(p);
+  let wanted="";
+  try{wanted=decodeURIComponent(parts[i+2]||"")}catch{}
+  const x=list.find(x=>x.id===wanted)||list.find(x=>x.id===outfitPair[p.id])||list[0];
+  selected[p.id]=x;outfitPair[p.id]=x?.id||"";
+ }
+ return '<section class="outfit-page">'+outfitHeader("服裝配對",false)+'<div class="outfit-pair-grid">'+wardrobePeople.map(p=>{
+  const list=outfitsFor(p),x=selected[p.id];
+  return '<section class="outfit-pair-panel '+p.tone+'"><div class="outfit-pair-heading"><h2>'+p.name+'</h2><a href="#outfit/'+p.id+'">衣櫃</a></div>'+
+  (x?'<label class="outfit-pair-select"><span>選擇服裝</span><select data-outfit-pair="'+p.id+'" aria-label="'+p.category+'服裝">'+list.map((v,i)=>'<option value="'+esc(v.id)+'"'+(x.id===v.id?' selected':'')+'>'+esc(outfitTitle(v)||"第 "+(i+1)+" 件｜"+outfitSource(v))+'</option>').join("")+'</select></label>'+outfitCard(x):empty("尚無服裝"))+
+  '</section>';
+ }).join("")+'</div></section>';
+}
+function outfitPage(parts,sub){
+ if(sub==="compare")return outfitCompare(parts);
+ const p=outfitPerson(sub);
+ if(!p)return '<section class="outfit-page">'+outfitHeader("OUTFIT")+'<div class="wardrobe-entries">'+wardrobePeople.map(wardrobeEntry).join("")+'</div></section>';
+ const list=outfitsFor(p),other=wardrobePeople.find(v=>v.id!==p.id);
+ return '<section class="outfit-page">'+outfitHeader(p.name)+'<nav class="outfit-person-nav" aria-label="衣櫃切換">'+wardrobePeople.map(v=>'<a class="'+v.tone+'" href="#outfit/'+v.id+'" '+(v.id===p.id?'aria-current="page"':'')+'>'+v.name+'</a>').join("")+'</nav>'+(list.length?'<div class="outfit-grid">'+list.map(outfitCard).join("")+'</div>':empty("這個衣櫃尚未收錄服裝。"))+'</section>';
+}
+function outfitOpen(id){
+ const x=D.outfits.find(v=>v.id===id);if(!x)return;
+ const p=outfitPerson(x.category);
+ const title=outfitTitle(x),url=typeof x.sourceUrl==="string"&&/^https?:\/\//i.test(x.sourceUrl)?x.sourceUrl:"";
+ const pair={...outfitPair};if(p)pair[p.id]=x.id;
+ modal.classList.remove("album-dialog");modal.classList.add("outfit-dialog");
+ $("#dialogTitle").textContent="OUTFIT";
+ $("#modalBody").innerHTML='<div class="outfit-detail">'+outfitPicture(x,"detail-picture")+'<section class="outfit-detail-info">'+(title?'<h2>'+esc(title)+'</h2>':'')+
+ '<dl class="outfit-detail-facts"><div><dt>角色</dt><dd>'+esc(x.category)+'</dd></div><div><dt>來源</dt><dd>'+esc(outfitSource(x))+'</dd></div><div><dt>設計者署名</dt><dd>'+esc(x.artist||"尚未填寫")+'</dd></div>'+(url?'<div><dt>來源連結</dt><dd><a class="outfit-source-link" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">查看原始來源</a></dd></div>':'')+'</dl>'+
+ (x.note?'<div class="outfit-detail-note"><h3>備註</h3><p>'+esc(x.note)+'</p></div>':'')+(p?'<button type="button" class="outfit-compare-link" data-pair-route="'+esc(outfitPairRoute(pair))+'">使用這套服裝配對</button>':'')+'</section></div>';
+ if(!modal.open)modal.showModal();
+}
+
+let refKeepScroll=false,refImages={};
+const refPeople=[{id:"dantae",label:"設定一",tone:"gold"},{id:"yeyoung",label:"設定二",tone:"purple"}];
+function refProfile(id){return D.profiles.find(x=>x.id===id)}
+function refItem(p,section,labels){
+ const items=p.sections.find(x=>x.title===section)?.items||[];
+ return items.find(x=>labels.includes(x[0]))?.[1]||"待補充";
+}
+function refText(text){return profileText(text||"待補充")}
+function refImage(item,key,t="cream",ratio="4/3"){
+ item=item||{};refImages[key]=item;
+ return '<button type="button" class="ref-image '+tone(t)+'" style="--ref-ratio:'+ratio+'" data-open="refimage:'+esc(key)+'" aria-label="'+esc(item.title||"參考圖")+'">'+(item.image?'<img src="'+path(item.image)+'" alt="'+esc(item.title||"參考圖")+'" loading="lazy" decoding="async">':'<div class="ref-image-placeholder"><span class="photoicon" aria-hidden="true"></span><span>'+esc(item.title||"參考圖")+'</span><small>IMAGE PLACEHOLDER</small></div>')+'</button>';
+}
+function refCredit(item){
+ if(!item?.credit)return "";
+ const link=typeof item.sourceUrl==="string"&&/^https?:\/\//i.test(item.sourceUrl)?item.sourceUrl:"";
+ return '<div class="ref-credit">© '+(link?'<a href="'+esc(link)+'" target="_blank" rel="noopener noreferrer">'+esc(item.credit)+'</a>':esc(item.credit))+'</div>';
+}
+function refColor(label,text){
+ const colors=[...new Set((text||"").match(/#[a-fA-F0-9]{6}\b/g)||[])];
+ return '<div class="ref-color-card"><h4>'+esc(label)+'</h4>'+(colors.length?'<div class="ref-color-swatches">'+colors.map(c=>'<span><i style="--swatch:'+c+'"></i>'+esc(c)+'</span>').join("")+'</div>':'')+'<p>'+esc(text||"待補充")+'</p></div>';
+}
+function refField(label,text){return '<div class="ref-field"><h3>'+esc(label)+'</h3><p>'+refText(text)+'</p></div>'}
+function refVisual(label,text,item,key,t){
+ return '<div class="ref-visual-field"><div class="ref-field"><h3>'+esc(label)+'</h3><p>'+refText(text)+'</p></div><div>'+refImage(item,key,t,"4/3")+refCredit(item)+'</div></div>';
+}
+function refCharacterPanel(id){
+ const p=refProfile(id),r=D.refGuide.characters[id],t=tone(p.tone);
+ const hair=refItem(p,"外觀設定",["髮型/髮色"]).split("\n"),appearance=label=>refItem(p,"外觀設定",label);
+ return '<section class="ref-character-panel '+t+'"><div class="ref-profile"><div>'+refImage(r.portrait,id+"-portrait",t,"3/4")+refCredit(r.portrait)+'</div><div class="ref-profile-info"><h2>'+esc(p.korean)+'</h2><p class="ref-person-name">'+esc(p.chinese+" · "+p.name)+'</p><dl class="ref-profile-facts">'+p.facts.map(([k,v])=>'<div><dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd></div>').join("")+'</dl></div></div>'+
+ '<section class="ref-section"><h2>角色簡述</h2>'+refField("性格",p.intro)+refField("動物塑",refItem(p,"其他",["動物塑"]))+refField("代表色",appearance(["代表色"]))+'</section>'+
+ '<section class="ref-section"><h2>外觀設定</h2>'+refField("髮型",hair[0])+'<div class="ref-field"><h3>色彩</h3><div class="ref-color-grid">'+refColor("頭髮",hair.slice(1).join("\n")||"待補充")+refColor("皮膚",r.skin)+refColor("眼睛",appearance(["瞳色"]))+'</div></div>'+
+ refVisual("五官",appearance(["五官感覺"]),r.face,id+"-face",t)+refVisual("身型／身材",appearance(["身形","身形/身材"]),r.body,id+"-body",t)+'</section>'+
+ '<section class="ref-section"><h2>細節</h2>'+refField("配飾",r.accessories)+'</section></section>';
+}
+function refCharacterContent(id,base="ref/characters"){
+ const height=D.refGuide.height,values=refPeople.map(p=>({p:refProfile(p.id),text:refProfile(p.id).facts.find(([k])=>k==="身高")?.[1]||""}));
+ const diff=Math.abs(parseFloat(values[0].text)-parseFloat(values[1].text));
+ return '<section class="ref-height"><h2>身高比較</h2>'+refImage(height,"height","cream","16/9")+refCredit(height)+'<div class="ref-height-labels">'+values.map(x=>'<div class="'+tone(x.p.tone)+'"><span>'+esc(x.p.korean)+'</span><strong>'+esc(x.text)+'</strong></div>').join("")+(Number.isFinite(diff)?'<span class="ref-height-diff">身高差 '+diff+' cm</span>':'')+'</div></section>'+
+ '<div class="ref-setting-title"><h2>角色檔案</h2></div><nav class="ref-setting-tabs" aria-label="角色檔案">'+refPeople.map(x=>'<a class="'+x.tone+'" data-ref-switch href="#'+base+'/'+(x.id==="dantae"?"one":"two")+'" '+(x.id===id?'aria-current="page"':'')+'>'+x.label+'</a>').join("")+'</nav>'+refCharacterPanel(id);
+}
+function refCharacterPage(id){return '<article class="ref-guide">'+heading("角色資料","ref")+refCharacterContent(id)+'</article>';}
+function refStylingGroup(person,key,label,selected){
+ const items=selected??D.refGuide.styling[person.id]?.[key]??[];
+ return '<section class="ref-style-group"><h3>'+label+'</h3>'+(items.length?'<div class="ref-style-list">'+items.map((x,i)=>'<figure>'+refImage(x,person.id+"-"+key+"-"+(x.id||i),person.tone,key==="hair"?"4/3":"3/4")+(x.title?'<figcaption>'+esc(x.title)+'</figcaption>':'')+refCredit(x)+(x.note?'<p>'+esc(x.note)+'</p>':'')+'</figure>').join("")+'</div>':empty("尚未放入參考圖"))+'</section>';
+}
+function refStyling(){
+ return '<article class="ref-guide">'+heading("衣櫃＋髮型","ref")+'<div class="ref-style-columns">'+refPeople.map(person=>'<section class="ref-style-person '+person.tone+'"><h2>'+esc(refProfile(person.id).korean)+'</h2>'+refStylingGroup(person,"outfits","衣櫃")+refStylingGroup(person,"hair","髮型")+'</section>').join("")+'</div></article>';
+}
+function refPage(parts,sub){
+ refImages={};
+ if(sub==="styling")return refStyling();
+ if(sub==="commission")return heading("委託單","ref")+empty("雲端委託單功能尚未開放。");
+ if(sub==="characters"||["dantae","yeyoung","couple"].includes(sub))return refCharacterPage(sub==="yeyoung"||parts[2]==="two"?"yeyoung":"dantae");
+ return '<section class="ref-home">'+heading("REF")+'<div class="ref-entry-grid">'+D.refs.map(x=>'<a class="ref-entry '+tone(x.tone)+'" href="#ref/'+esc(x.id)+'"><span class="ref-entry-icon '+(x.id==="styling"?"ref-style-icon":"ref-person-icon")+'" aria-hidden="true"><i></i><i></i><i></i></span><h2>'+esc(x.title)+'</h2></a>').join("")+'</div></section>';
+}
+function refOpen(key){
+ const x=refImages[key];if(!x)return;
+ modal.classList.remove("album-dialog","outfit-dialog");modal.classList.add("ref-dialog");
+ $("#dialogTitle").textContent="REF";
+ const url=typeof x.sourceUrl==="string"&&/^https?:\/\//i.test(x.sourceUrl)?x.sourceUrl:"";
+ $("#modalBody").innerHTML='<div class="ref-full-image">'+(x.image?'<img src="'+path(x.image)+'" alt="'+esc(x.title||"參考圖")+'">':'<div class="ref-image-placeholder"><span class="photoicon" aria-hidden="true"></span><span>'+esc(x.title||"參考圖")+'</span><small>圖片待置入</small></div>')+'</div><div class="ref-full-caption">'+(x.title?'<h2>'+esc(x.title)+'</h2>':'')+refCredit(x)+(url?'<a class="ref-source-link" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">查看原始來源</a>':'')+(x.note?'<p>'+esc(x.note)+'</p>':'')+'</div>';
+ if(!modal.open)modal.showModal();
+}
+
+const commissionKey="yh-cloud-unused-commission-draft";
+function defaultCommission(){return {request:"",notes:"",album:true,selected:[]}}
+function commissionRead(){
+ try{const d=JSON.parse(localStorage.getItem(commissionKey)||"null");if(d&&typeof d==="object")return {request:typeof d.request==="string"?d.request:"",notes:typeof d.notes==="string"?d.notes:"",album:d.album!==false,selected:Array.isArray(d.selected)?d.selected.filter(x=>typeof x==="string"):[]}}catch{}
+ return defaultCommission();
+}
+let commissionDraft=commissionRead();
+function commissionSave(){try{localStorage.setItem(commissionKey,JSON.stringify(commissionDraft))}catch{}}
+function commissionMaterials(person,key){
+ return (D.refGuide.styling[person.id]?.[key]||[]).map((x,i)=>({...x,id:x.id||person.id+"-"+key+"-"+(i+1)}));
+}
+function commissionSelected(person,key){return commissionMaterials(person,key).filter(x=>commissionDraft.selected.includes(x.id))}
+function commissionCount(){return refPeople.reduce((n,p)=>n+commissionSelected(p,"outfits").length+commissionSelected(p,"hair").length,0)}
+function commissionChoice(x,person,key){
+ const checked=commissionDraft.selected.includes(x.id);
+ return '<label class="commission-choice '+person.tone+'"><input type="checkbox" data-commission-material="'+esc(x.id)+'" '+(checked?'checked':'')+'><span class="commission-choice-image" style="--ref-ratio:'+(key==="hair"?"4/3":"3/4")+'">'+(x.image?'<img src="'+path(x.image)+'" alt="'+esc(x.title||"參考圖")+'">':'<span class="ref-image-placeholder"><span class="photoicon" aria-hidden="true"></span><small>IMAGE</small></span>')+'</span><span class="commission-choice-title">'+esc(x.title||"參考圖")+(x.credit?'<small>© '+esc(x.credit)+'</small>':'')+'</span></label>';
+}
+function commissionChoices(person,key,label){
+ const items=commissionMaterials(person,key);
+ return '<section class="ref-style-group"><h3>'+label+'</h3>'+(items.length?'<div class="commission-choice-grid">'+items.map(x=>commissionChoice(x,person,key)).join("")+'</div>':empty("尚未放入參考圖"))+'</section>';
+}
+function commissionEditor(){
+ return '<article class="ref-guide commission-editor">'+heading("建立委託單","ref")+'<div class="commission-fixed"><strong>角色資料</strong><span>固定附上原本 REF 的設定一、設定二及身高比較。</span><a href="#ref/characters">查看 REF</a></div>'+
+ '<section class="commission-block"><h2>委託需求</h2><label class="commission-input"><span>本次需求</span><textarea data-commission-field="request" rows="5" maxlength="6000" placeholder="構圖、動作、表情、氛圍等">'+esc(commissionDraft.request)+'</textarea></label><label class="commission-input"><span>注意事項（選填）</span><textarea data-commission-field="notes" rows="3" maxlength="4000" placeholder="必須保留或避免的細節">'+esc(commissionDraft.notes)+'</textarea></label></section>'+
+ '<section class="commission-block"><div class="commission-block-head"><h2>選擇服裝＋髮型</h2><span id="commissionCount">已選 '+commissionCount()+' 項</span></div><div class="ref-style-columns">'+refPeople.map(p=>'<section class="ref-style-person '+p.tone+'"><h2>'+esc(refProfile(p.id).korean)+'</h2>'+commissionChoices(p,"outfits","衣櫃")+commissionChoices(p,"hair","髮型")+'</section>').join("")+'</div></section>'+
+ '<section class="commission-block"><h2>其他參考圖</h2><label class="commission-album"><input type="checkbox" data-commission-album '+(commissionDraft.album?'checked':'')+'> 附上 ALBUM 委託圖相簿入口</label></section>'+
+ '<div class="commission-action"><a class="outfit-compare-link" href="#ref/commission/preview/one">預覽繪師畫面</a><span>草稿儲存在此瀏覽器。正式分享連結需在部署並接上資料儲存服務後啟用。</span></div></article>';
+}
+function commissionViewer(id){
+ const any=commissionCount()>0;
+ return '<article class="ref-guide commission-viewer"><div class="commission-preview-bar"><span>繪師閱覽預覽</span><a class="back-link" href="#ref/commission">返回編輯</a></div>'+
+ '<h1 class="commission-view-title">委託資料</h1>'+
+ (commissionDraft.request||commissionDraft.notes?'<section class="commission-view-request"><h2>委託需求</h2>'+(commissionDraft.request?'<p>'+esc(commissionDraft.request)+'</p>':'')+(commissionDraft.notes?'<h3>注意事項</h3><p>'+esc(commissionDraft.notes)+'</p>':'')+'</section>':'')+
+ refCharacterContent(id,"ref/commission/preview")+
+ (any?'<section class="commission-selected"><h2>衣櫃＋髮型</h2><div class="ref-style-columns">'+refPeople.map(p=>{const clothes=commissionSelected(p,"outfits"),hair=commissionSelected(p,"hair");return clothes.length||hair.length?'<section class="ref-style-person '+p.tone+'"><h2>'+esc(refProfile(p.id).korean)+'</h2>'+(clothes.length?refStylingGroup(p,"outfits","衣櫃",clothes):"")+(hair.length?refStylingGroup(p,"hair","髮型",hair):"")+'</section>':'<div aria-hidden="true"></div>'}).join("")+'</div></section>':'')+
+ (commissionDraft.album?'<section class="commission-album-view"><h2>其他參考圖</h2><a class="outfit-compare-link" href="#album" target="_blank" rel="noopener">查看委託圖相簿 ALBUM</a></section>':'')+'</article>';
+}
+function commissionChange(e){
+ const el=e.target;
+ if(el.matches("[data-commission-field]"))commissionDraft[el.dataset.commissionField]=el.value;
+ else if(el.matches("[data-commission-material]")){const id=el.dataset.commissionMaterial;commissionDraft.selected=el.checked?[...new Set([...commissionDraft.selected,id])]:commissionDraft.selected.filter(x=>x!==id);const c=$("#commissionCount");if(c)c.textContent="已選 "+commissionCount()+" 項";}
+ else if(el.matches("[data-commission-album]"))commissionDraft.album=el.checked;
+ else return;
+ commissionSave();
+}
+
+function render(){
+ const oldScroll=content.scrollTop;
+ let raw=hash(), parts=raw.split("/"), page=parts[0], sub;
+ try{sub=decodeURIComponent(parts[1]||"")}catch{sub=""}
+ let html="";
+ win.classList.remove("collapsed");$("#minimize").textContent="−";
+ const artistPreview=page==="ref"&&sub==="commission"&&parts[2]==="preview"||page==="commission-local";
+ $("#adminEntry").hidden=artistPreview||!YHCloud.owner;
+ const restricted=!YHCloud.ready||(!YHCloud.owner&&!YHCloud.publicReady);
+ const restoreAdmin=YHAdmin.before(raw);
+ win.classList.toggle("commission-preview-window",artistPreview);
+ tabs.hidden=page==="cover"||artistPreview||restricted;$("#history").hidden=page==="cover"||artistPreview||restricted;$("#searchForm").hidden=restricted;
+ $("#back").disabled=cursor===0;$("#forward").disabled=cursor>=trail.length-1;
+ tabs.innerHTML=names.map(n=>'<a href="#'+n+'" '+(n===page?'aria-current="page"':'')+'>'+n.toUpperCase()+'</a>').join("");
+ if(!YHCloud.ready){html=YHCloud.waitView()}else if(page==="admin"){html=YHCloud.owner?YHAdmin.page(sub):YHCloud.loginView()}else if(!YHCloud.owner&&!YHCloud.publicReady){html=YHCloud.closedView()}else if(page==="commission-local"){html=heading("委託資料")+empty("尚未開放雲端委託單。")}else if(page==="cover"){
+  html='<div class="cover">'+D.cover.map(i=>art(i)).join("")+'<button class="start" id="start" aria-label="開始瀏覽">START <span aria-hidden="true">→</span></button></div>';
+ }else if(page==="files"){
+  const p=D.profiles.find(x=>x.id===sub);
+  html=p?profile(p):'<div class="folders">'+D.profiles.map((p,i)=>folder(p,"files/"+p.id,i===2)).join("")+'</div>';
+ }else if(page==="story"){
+  html=storyPage(parts,sub);
+ }else if(page==="album"){
+  html=albumPage(parts);
+ }else if(page==="outfit"){
+  html=outfitPage(parts,sub);
+ }else if(page==="ref"){
+  html=refPage(parts,sub);
+ }else if(page==="search"){
+  const q=sub.trim(), all=[...D.profiles.map(x=>({title:x.chinese,desc:x.name+" "+x.korean+" "+x.intro,keywords:JSON.stringify(x.sections)+" "+JSON.stringify(x.facts),to:"files/"+x.id})),...D.stories.map(x=>({title:x.title,desc:x.summary+" "+x.date+" "+x.place,to:"story/"+x.id})),...D.daily.map(x=>({title:x.title,desc:x.summary,to:"story/"+x.id})),...D.timeline.filter(x=>x.body||x.chapter).map(x=>({title:x.title,desc:fmtDate(x.date)+" "+eventCat(x),to:x.chapter?"story/"+x.chapter:"story/event/"+x.id+"/vertical/all"})),...D.refs.map(x=>({title:x.title,desc:x.text,to:"ref/"+x.id})),...D.album.map(x=>({title:x.title,desc:x.category+" "+x.artist,keywords:x.note||"",to:"album",open:"album:"+x.id})),...D.outfits.map(x=>({title:outfitTitle(x)||x.category+"服裝",desc:[x.category,x.source,x.artist,x.note].filter(Boolean).join(" "),to:"outfit",open:"outfit:"+x.id}))];
+  const results=q?all.filter(x=>(x.title+" "+x.desc+" "+(x.keywords||"")).toLowerCase().includes(q.toLowerCase())):[];
+  html=heading("搜尋結果")+'<p>'+esc(q)+' · '+results.length+' 筆</p>'+(results.length?'<div class="entries">'+results.map(x=>'<a class="entry" href="#'+x.to+'" '+(x.open?'data-open="'+esc(x.open)+'"':'')+'><h2>'+esc(x.title)+'</h2><p>'+esc(x.desc)+'</p></a>').join("")+'</div>':empty(q?"沒有符合的資料。":"請輸入關鍵字。"));
+ }else{html=heading("找不到頁面")+empty("請從上方選單返回。")}
+ restoreAdmin();
+ content.innerHTML=YHAdmin.inline(raw,html);content.scrollTop=refKeepScroll?oldScroll:0;refKeepScroll=false;content.classList.remove("fade");void content.offsetWidth;content.classList.add("fade");
+}
+addEventListener("hashchange",()=>{if(moving){moving=false}else{trail=trail.slice(0,cursor+1);trail.push(hash());cursor=trail.length-1}render()});
+$("#back").onclick=()=>historyMove(-1);$("#forward").onclick=()=>historyMove(1);
+$("#close").onclick=()=>{win.classList.remove("collapsed");go("cover")};
+$("#minimize").onclick=()=>{let v=win.classList.toggle("collapsed");$("#minimize").textContent=v?"+":"−";$("#minimize").setAttribute("aria-label",v?"展開視窗":"收合視窗")};
+$("#maximize").onclick=()=>{let v=win.classList.toggle("expanded");$("#maximize").textContent=v?"▣":"□";$("#maximize").setAttribute("aria-label",v?"還原視窗大小":"放大視窗")};
+$("#searchForm").onsubmit=e=>{e.preventDefault();go("search/"+encodeURIComponent($("#searchInput").value.trim()))};
+let modal=$("#modal");
+function openItem(key){const [type,id]=key.split(":");modal.classList.remove("ref-dialog");if(type==="album"){modal.classList.remove("outfit-dialog");albumOpen(id);return}if(type==="outfit")outfitOpen(id);if(type==="refimage")refOpen(id)}
+content.addEventListener("submit",YHCloud.submit);content.addEventListener("change",YHCloud.change);content.addEventListener("click",YHCloud.click);content.addEventListener("click",YHAdmin.click);content.addEventListener("input",YHAdmin.change);content.addEventListener("change",YHAdmin.change);
+content.addEventListener("input",commissionChange);content.addEventListener("change",commissionChange);
+content.addEventListener("change",e=>{const select=e.target.closest("[data-outfit-pair]");if(!select)return;outfitPair[select.dataset.outfitPair]=select.value;go(outfitPairRoute());});
+modal.addEventListener("click",e=>{const pair=e.target.closest("[data-pair-route]");if(pair){modal.close();go(pair.dataset.pairRoute)}});
+modal.addEventListener("click",e=>{const step=e.target.closest("[data-album-step]");if(step&&!step.disabled){albumModalShow(albumModalIndex+Number(step.dataset.albumStep));const next=modal.querySelector('[data-album-step="'+step.dataset.albumStep+'"]');if(next&&!next.disabled)next.focus();else $("#modalClose").focus();}});
+modal.addEventListener("keydown",e=>{if(!modal.classList.contains("album-dialog"))return;if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();albumModalShow(albumModalIndex+(e.key==="ArrowLeft"?-1:1));}});
+content.addEventListener("click",e=>{const refSwitch=e.target.closest("[data-ref-switch]");if(refSwitch&&refSwitch.getAttribute("href")!==location.hash){refKeepScroll=true;go(refSwitch.getAttribute("href").slice(1));e.preventDefault();return}const toggle=e.target.closest("[data-file-toggle]");if(toggle){const open=toggle.dataset.fileToggle==="open";toggle.closest(".file-accordion").querySelectorAll(".file-section").forEach(section=>{section.open=open});return}if(e.target.closest("#start"))go("files");const el=e.target.closest("[data-open]");if(el){e.preventDefault();openItem(el.dataset.open)}});
+$("#modalClose").onclick=()=>modal.close();modal.addEventListener("click",e=>{if(e.target===modal)modal.close()});
+let touch=null;content.addEventListener("touchstart",e=>{if(e.touches.length===1)touch=[e.touches[0].clientX,e.touches[0].clientY]},{passive:true});content.addEventListener("touchend",e=>{if(!touch)return;let dx=e.changedTouches[0].clientX-touch[0],dy=e.changedTouches[0].clientY-touch[1];touch=null;if(hash()==="cover"&&(dx< -65&&Math.abs(dx)>Math.abs(dy)||dy< -75&&Math.abs(dy)>Math.abs(dx)&&content.scrollHeight<=content.clientHeight+2))go("files");else if(Math.abs(dx)>80&&Math.abs(dx)>Math.abs(dy)*1.8&&names.includes(hash())){let i=names.indexOf(hash())+(dx<0?1:-1);if(names[i])go(names[i])}},{passive:true});
+let wheelAt=0;content.addEventListener("wheel",e=>{if(hash()==="cover"&&e.deltaY>40&&content.scrollTop+content.clientHeight>=content.scrollHeight-2){let now=Date.now();if(now-wheelAt<800){go("files");wheelAt=0}else wheelAt=now}},{passive:true});
+render();YHCloud.init();
+</script></body></html>
