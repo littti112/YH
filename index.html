@@ -1585,6 +1585,50 @@ dialog.album-dialog{border-color:#442216;background:#fffdf5;color:#442216;border
 .inbox-editor .admin-fields{margin-bottom:8px}
 @media(max-width:370px){.cocoa-editorial .magazine-profile .compact-pair-stats>div{padding:6px;gap:4px}.inbox-bubble{padding:8px 10px}}
 
+/* Warm days — social archive post card, cocoa ink and cream paper. */
+dialog.social-dialog{width:min(94vw,560px);max-height:90svh;border:1px solid #c5ada0;border-radius:13px;background:#fffdf9;color:#442216;box-shadow:0 7px 24px #44221616;--ink:#442216}
+.social-dialog .dialog-head{background:#fffdf9;color:#442216;border-bottom:1px solid #dfd5ce;padding:7px 13px}
+.social-dialog .dialog-head .icon{color:#442216;background:transparent;border-color:#c5ada0}
+.social-dialog #modalBody{padding:12px 14px 17px}
+.social-dialog .social-post{gap:11px;color:#442216}
+.social-dialog .social-post-head{border:0;padding:0 0 4px;gap:10px}
+.social-dialog .social-post-head .social-avatar{width:40px;height:40px;aspect-ratio:1;color:#442216;background:#feeb9c;font-size:17px;border:0}
+.social-dialog .social-post-head .social-avatar.purple{background:#cba1d4}
+.social-dialog .social-post-handle{font-size:15px;font-weight:750;color:#442216;text-decoration:none;overflow-wrap:anywhere;min-width:0}
+.social-dialog .social-head-dots{font-size:23px;font-weight:700;letter-spacing:2px;margin-left:auto;flex:none;line-height:1}
+.social-dialog .social-post-picture{display:flex;justify-content:center;align-items:center;width:100%;max-width:100%;border-radius:0;background:#f1ebe5}
+.social-dialog .social-post-picture img{display:block;width:100%;height:auto;max-height:min(62svh,550px);object-fit:contain}
+.social-dialog .social-icon-row{display:flex;align-items:center;gap:13px;color:#442216;min-height:27px}
+.social-dialog .social-icon-row>span,.social-dialog .social-icon-row>button{display:inline-flex;align-items:center;justify-content:center;flex:none}
+.social-dialog .social-icon-row>button{padding:0;background:transparent;border:0;color:inherit;min-height:32px;min-width:28px}
+.social-dialog .social-icon-row .social-icon-last{margin-left:auto}
+.social-dialog .social-line-icon{width:24px;height:24px}
+.social-dialog .social-likes{font-size:13px;color:#442216;font-weight:650}
+.social-dialog .social-caption,.social-dialog .social-comment p{font-size:14px;line-height:1.65;color:#442216;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.social-dialog .social-caption .social-post-handle{font-size:inherit}
+.social-dialog .social-translation{display:flex;flex-direction:column;align-items:flex-start;gap:3px;margin:0}
+.social-dialog .social-translation>div{color:#80695d;font-size:12px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;padding:0}
+.social-dialog .social-translation>div[hidden]{display:none!important}
+.social-dialog .social-translation>button{color:#78508b;font:650 12px/1.6 system-ui,sans-serif;background:none;border:0;padding:3px 0;text-align:left;min-height:26px}
+.social-dialog .social-translation>button[aria-expanded=true]:after{content:" −";font-weight:400}
+.social-dialog .social-credit,.social-dialog .meta{font-size:11px;color:#917b70}
+.social-dialog .social-comments{border-top:1px solid #dfd5ce;gap:12px;padding-top:12px}
+.social-dialog .social-comments h3{font-size:12px;color:#80695d}
+.social-dialog .social-thread+.social-thread{border-top:1px solid #eee6df;padding-top:12px}
+.social-dialog .social-comment-handle{color:#442216;text-decoration:none}
+.social-dialog .social-replies{margin:7px 0 0 12px;padding-left:11px;border-left:1px solid #d9c2df;display:grid;gap:9px}
+.social-dialog .social-replies .social-reply{margin:0;padding:0;border:0}
+.social-comment-editor .admin-comment-thread,.social-comment-editor .admin-comment-reply{min-width:0;border:1px solid #d8c9c0;border-radius:4px;padding:12px;margin:12px 0;background:#fffdf9}
+.social-comment-editor .admin-comment-reply{border-left:3px solid #cba1d4;margin:12px 0 0 10px;background:#faf6fb}
+.social-comment-editor .comment-field-grid{gap:8px}
+.social-comment-editor textarea{min-height:64px;height:75px}
+.social-comment-editor .comment-editor-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
+@media(max-width:370px){.social-dialog #modalBody{padding:10px}.social-dialog .social-post-head .social-avatar{width:34px;height:34px}.social-dialog .social-post-handle{font-size:14px}.social-dialog .social-caption,.social-dialog .social-comment p{font-size:13px}}
+/* Inbox uses the same account handles as the fictional IG profiles. */
+.inbox-contact strong{font-size:12px;line-height:1.5}
+.inbox-contact .inbox-handle{display:inline-block;max-width:100%;overflow-wrap:anywhere}
+.inbox-sender{overflow-wrap:anywhere}
+
 </style></head>
 <body><main class="desktop"><section class="window" aria-label="유한𖤐따뜻따뜻"><header class="toolbar magazine-masthead"><a class="brand" href="#cover" aria-label="유한 𖤐 따뜻따뜻">유한 <svg class="brand-star" aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M12 2.5 17.9 20.7 2.5 9.45 21.5 9.45 6.1 20.7Z"/></svg> 따뜻따뜻</a><span class="warm-date">03.21 ♡ 11.27</span></header><section id="warmMast" class="warm-mast" hidden><h1>Warm <span>days.</span></h1><p>유단태 &amp; 한예영</p></section><nav id="tabs" aria-label="分頁" hidden></nav><section id="content" class="content" aria-live="polite"></section></section><footer class="desktop-footer"><span>YH © 따뜻따뜻</span><a id="adminEntry" hidden href="#admin">管理後台</a><span>유단태 ♡ 한예영</span></footer></main><dialog id="modal" aria-labelledby="dialogTitle"><div class="dialog-head"><span id="dialogTitle">ALBUM</span><button id="modalClose" class="icon" aria-label="關閉圖片">×</button></div><div id="modalBody"></div></dialog><script>
 window.YH_DATA = {
@@ -2108,6 +2152,22 @@ function yhSocialDefaults(data){
 }
 yhSocialDefaults(window.YH_DATA);
 
+// Preserve older line-based comments; convert to editable threads on demand.
+function yhCommentThreads(post){
+ if(Array.isArray(post?.commentThreads))return post.commentThreads;
+ const threads=[];
+ for(const raw of String(post?.comments||"").split(/\n/)){
+  const line=raw.trim();if(!line)continue;
+  const reply=line.startsWith("↳"),str=reply?line.slice(1).trim():line,i=str.search(/[｜|]/);
+  const account=i>=0?str.slice(0,i).trim():"",msg=i>=0?str.slice(i+1).trim():str;
+  const translated=msg.match(/^([\s\S]*?)[｜|]翻譯[：:]([\s\S]*)$/);
+  const record={account,text:translated?translated[1].trim():msg,translation:translated?translated[2].trim():""};
+  if(reply&&threads.length)threads[threads.length-1].replies.push(record);
+  else threads.push({...record,replies:[]});
+ }
+ return threads;
+}
+
 </script>
 <script>
 /* YH cloud production: public client configuration only. No administrator secrets. */
@@ -2223,6 +2283,8 @@ const YHCloud=(()=>{
   if(d.homeQQ!==undefined&&(!Array.isArray(d.homeQQ)||d.homeQQ.length!==3||!["pair","dantae","yeyoung"].every(id=>d.homeQQ.some(a=>a?.id===id&&typeof a.image==="string"))))return false;
   if(d.socialAccounts!==undefined&&(!Array.isArray(d.socialAccounts)||d.socialAccounts.length!==2||!["dantae","yeyoung"].every(id=>d.socialAccounts.some(a=>a?.id===id&&typeof a.handle==="string"&&/^[A-Za-z0-9_.]{1,30}$/.test(a.handle)&&typeof a.image==="string"))))return false;
   if(d.socialPosts!==undefined&&(!Array.isArray(d.socialPosts)||d.socialPosts.some(p=>!p||typeof p.id!=="string"||!["dantae","yeyoung"].includes(p.category)||!["post","highlight"].includes(p.kind)||typeof p.image!=="string")))return false;
+  const commentValid=m=>m&&typeof m.account==="string"&&typeof m.text==="string"&&typeof m.translation==="string";
+  if(d.socialPosts?.some(p=>p.commentThreads!==undefined&&(!Array.isArray(p.commentThreads)||p.commentThreads.some(m=>!commentValid(m)||!Array.isArray(m.replies)||m.replies.some(x=>!commentValid(x))))))return false;
   if(d.inbox!==undefined&&(!Array.isArray(d.inbox)||d.inbox.some(t=>!t||typeof t.id!=="string"||!Array.isArray(t.messages)||t.messages.some(m=>!m||!["dantae","yeyoung"].includes(m.sender)||typeof m.text!=="string"||typeof m.translation!=="string"||typeof m.image!=="string"))))return false;
   // Reject embedded HTML as property keys and unsafe external image sources.
   const visit=o=>{if(!o||typeof o!=="object")return true;for(const [k,v] of Object.entries(o)){if(["__proto__","prototype","constructor"].includes(k))return false;if((k==="image"||k==="folderImage")&&(typeof v!=="string"||!mediaPath(v)&&!(/^(?:assets\/[\w .\-\u0080-\uffff/]+|)$/).test(v)))return false;if(k==="id"&&typeof v==="string"&&!/^[a-zA-Z0-9_-]+$/.test(v))return false;if(k==="category"&&typeof v==="string"&&!["couple","dantae","yeyoung","hanhwan","aoliu","other","柳丹泰","韓奕煐","雙人","其他"].includes(v))return false;if(!visit(v))return false}return true};
@@ -2457,8 +2519,16 @@ const YHAdmin=(()=>{
   const a=draft.messages;
   return '<fieldset class="admin-variants inbox-editor"><legend>聊天訊息</legend><p>依照發送順序排列。原文可填韓文或英文，中文翻譯選填，圖片亦可單獨傳送。</p>'+a.map((m,i)=>'<fieldset class="inbox-admin-message"><legend>訊息 '+(i+1)+'</legend><div class="admin-fields">'+formField(m.sender,["messages",i,"sender"],"inbox","sender")+formField(m.time,["messages",i,"time"],"inbox","time","訊息時間（選填）")+formField(m.text,["messages",i,"text"],"inbox","body","原文")+formField(m.translation,["messages",i,"translation"],"inbox","translation")+formField(m.image,["messages",i,"image"],"inbox","image","圖片（選填）")+'</div><div class="admin-variant-actions"><button type="button" data-inbox-move="'+i+'" data-direction="-1" '+(i===0?'disabled':'')+'>↑</button><button type="button" data-inbox-move="'+i+'" data-direction="1" '+(i===a.length-1?'disabled':'')+'>↓</button><button type="button" data-inbox-remove="'+i+'">移除訊息</button></div></fieldset>').join("")+'<button type="button" data-inbox-add>＋ 新增訊息</button></fieldset>';
  }
- function fields(){return '<div class="admin-fields">'+Object.entries(draft).filter(([k])=>k!=="variants"&&k!=="messages").map(([k,v])=>formField(v,[k],selection.g,k,hasVariants(selection.g)&&k==="image"?"主圖／封面":undefined)).join("")+'</div>'+(hasVariants(selection.g)?variantEditor():"")+(selection.g==="inbox"?inboxMessageEditor():"")}
- function open(r,inPlace=false){selection=r;draft=clone(get(window.YH_DATA,r.p));if(r.g==="socialPosts")draft.translation??="";if(r.g==="inbox")draft.messages??=[];if(hasVariants(r.g)&&!Array.isArray(draft.variants))draft.variants=[];origin=inPlace?hash():"";preview=false;notice="";render()}
+ function newComment(reply=false){const id=reply?draft.category:draft.category==="dantae"?"yeyoung":"dantae";const account=(window.YH_DATA.socialAccounts||[]).find(a=>a.id===id);return {account:account?.handle||"",text:"",translation:"",...(reply?{}:{replies:[]})};}
+ function commentFields(m,p){
+  return '<div class="admin-fields comment-field-grid"><label class="admin-field admin-wide"><span>留言帳號</span><input type="text" list="yh-comment-accounts" data-yh-field="'+pathstr([...p,"account"])+'" value="'+e(m.account)+'" placeholder="帳號名稱（可自訂）"></label>'+formField(m.text,[...p,"text"],"socialPosts","body","原文")+formField(m.translation,[...p,"translation"],"socialPosts","translation","中文翻譯（選填）")+'</div>';
+ }
+ function commentEditor(){
+  const a=draft.commentThreads||[];
+  return '<fieldset class="admin-variants social-comment-editor"><legend>留言與回覆</legend><p>每一則留言都有獨立原文及中文翻譯。點「新增回覆」即可在該留言下添加回覆；帳號可以選擇柳韓或自行輸入。</p><datalist id="yh-comment-accounts">'+(window.YH_DATA.socialAccounts||[]).map(x=>'<option value="'+e(x.handle)+'"></option>').join("")+'</datalist>'+a.map((m,i)=>'<fieldset class="admin-comment-thread"><legend>留言 '+(i+1)+'</legend>'+commentFields(m,["commentThreads",i])+'<div class="comment-editor-actions"><button type="button" data-comment-reply-add="'+i+'">＋ 新增回覆</button><button type="button" data-comment-remove="'+i+'">移除留言</button></div>'+(m.replies||[]).map((x,j)=>'<fieldset class="admin-comment-reply"><legend>回覆 '+(j+1)+'</legend>'+commentFields(x,["commentThreads",i,"replies",j])+'<button type="button" data-comment-reply-remove="'+i+'" data-reply-index="'+j+'">移除回覆</button></fieldset>').join("")+'</fieldset>').join("")+'<button type="button" data-comment-add>＋ 新增留言</button></fieldset>';
+ }
+ function fields(){return '<div class="admin-fields">'+Object.entries(draft).filter(([k])=>!["variants","messages","commentThreads"].includes(k)&&!(selection.g==="socialPosts"&&k==="comments")).map(([k,v])=>formField(v,[k],selection.g,k,hasVariants(selection.g)&&k==="image"?"主圖／封面":selection.g==="socialPosts"&&k==="body"?"貼文原文":undefined)).join("")+'</div>'+(hasVariants(selection.g)?variantEditor():"")+(selection.g==="inbox"?inboxMessageEditor():"")+(selection.g==="socialPosts"?commentEditor():"")}
+ function open(r,inPlace=false){selection=r;draft=clone(get(window.YH_DATA,r.p));if(r.g==="socialPosts"){draft.body??="";draft.translation??="";draft.commentThreads=clone(yhCommentThreads(draft));delete draft.comments;const entries=Object.entries(draft);draft=Object.fromEntries(entries.flatMap(([k,v])=>k==="translation"?[]:k==="body"?[[k,v],["translation",draft.translation]]:[[k,v]]));}if(r.g==="inbox")draft.messages??=[];if(hasVariants(r.g)&&!Array.isArray(draft.variants))draft.variants=[];origin=inPlace?hash():"";preview=false;notice="";render()}
  function close(){selection=null;draft=null;origin="";preview=false;notice="";render()}
  function editor(inPlace=false){
   return '<section class="admin-editor"><div class="admin-editor-head"><h2>'+e(selection.label)+'</h2><button data-yh-action="cancel" type="button">關閉編輯</button></div>'+fields()+'<div class="admin-actions"><button class="admin-primary" data-yh-action="save" '+(saving?'disabled':'')+'>儲存修改</button>'+(inPlace?'<button data-yh-action="preview">套用暫時預覽</button>':'<button data-yh-action="front">到前台直接編輯</button>')+'<button data-yh-action="cancel">取消</button></div><p class="admin-status" role="status">'+e(notice||"儲存至 Supabase 私人草稿，不會公開。")+'</p></section>';
@@ -2492,7 +2562,7 @@ const YHAdmin=(()=>{
  const dashboard='<div class="admin-dashboard">'+groups.map(([id,n,en])=>'<a href="#admin/'+id+'"><small>'+en+'</small><strong>'+n+'</strong><span>'+(id==="commissions"?YHCloud.orderCount:records(id).length)+' 項　→</span></a>').join("")+'</div><div class="admin-actions"><button data-yh-action="export">匯出網站資料 data.js</button><button data-yh-action="exit">結束私人草稿編輯模式</button></div>';
  return '<article class="admin-page"><div class="admin-title"><div><h1>YH 管理後台</h1><p>雲端管理 · 私人草稿</p></div><a href="#files">返回網站 ↗</a></div>'+YHCloud.controls()+'<div class="admin-layout">'+nav+'<div class="admin-main">'+(!g?dashboard:'<div class="admin-section-title"><h2>'+e(title(g))+'</h2>'+ (["stories","timeline","daily","album","outfits","refstyles","socialPosts","inbox"].includes(g)?'<button data-yh-action="add">＋ 新增</button>':"")+'</div>'+(g==="commissions"?commissionList():selection?.g===g&&!origin?editor():(g==="album"?batchForm():"")+recordCards(g)))+'</div></div><p class="admin-status" role="status">'+e(notice)+'</p></article>';
  }
- function template(g){const id=uid();if(g==="inbox")return {id,title:"",date:"",time:"",messages:[newMessage()],hidden:false};if(g==="socialPosts")return {id,category:"dantae",kind:"post",title:"",date:"",image:"",variants:[],artist:"",likes:"",body:"",translation:"",comments:"",order:100,hidden:false};if(g==="album")return {id,title:"",category:"雙人",artist:"",artistUrl:"",date:"",image:"",variants:[],ratio:"4/5",tone:"cream",order:100,note:"",placeholder:false,hidden:false};if(g==="outfits")return {id,title:"",category:"柳丹泰",source:"委託",artist:"",sourceUrl:"",image:"",tone:"gold",order:100,note:"",placeholder:false,hidden:false};if(g==="timeline")return {id,title:"",category:"couple",date:"2023-01-01",end:"",chapter:"",place:"",body:""};if(g==="refstyles")return {id,title:"",image:"",credit:"",sourceUrl:"",note:""};return {id,title:"",date:"",place:"",time:"",summary:"",body:""}}
+ function template(g){const id=uid();if(g==="inbox")return {id,title:"",date:"",time:"",messages:[newMessage()],hidden:false};if(g==="socialPosts")return {id,category:"dantae",kind:"post",title:"",date:"",image:"",variants:[],artist:"",likes:"",body:"",translation:"",commentThreads:[],order:100,hidden:false};if(g==="album")return {id,title:"",category:"雙人",artist:"",artistUrl:"",date:"",image:"",variants:[],ratio:"4/5",tone:"cream",order:100,note:"",placeholder:false,hidden:false};if(g==="outfits")return {id,title:"",category:"柳丹泰",source:"委託",artist:"",sourceUrl:"",image:"",tone:"gold",order:100,note:"",placeholder:false,hidden:false};if(g==="timeline")return {id,title:"",category:"couple",date:"2023-01-01",end:"",chapter:"",place:"",body:""};if(g==="refstyles")return {id,title:"",image:"",credit:"",sourceUrl:"",note:""};return {id,title:"",date:"",place:"",time:"",summary:"",body:""}}
  function add(g){let p=[g];if(g==="refstyles"){const person=prompt("新增給誰？輸入 1 丹泰／2 奕煐","1");if(!["1","2"].includes(person))return;const kind=prompt("輸入 1 服裝／2 髮型","1");if(!["1","2"].includes(kind))return;p=["refGuide","styling",person==="1"?"dantae":"yeyoung",kind==="1"?"outfits":"hair"]}const a=get(window.YH_DATA,p);selection=desc(g,a.length,[...p,a.length],"新增"+title(g));draft=template(g);origin="";notice="";preview=false;render()}
  async function save(){
   if(saving||!YHCloud.owner||YHCloud.busy)return;
@@ -2505,6 +2575,7 @@ const YHAdmin=(()=>{
    if(!/^[A-Za-z0-9_.]{1,30}$/.test(draft.handle)||window.YH_DATA.socialAccounts.some(a=>a.id!==draft.id&&a.handle.toLowerCase()===draft.handle.toLowerCase())){notice="請輸入不重複的帳號名稱（英數、句點或底線，最多30字）。";render();return}
   }
   if(selection.g==="socialPosts"&&!draft.image&&!String(draft.body||"").trim()){notice="請上傳主圖或輸入貼文內容。";render();return}
+  if(selection.g==="socialPosts"&&draft.commentThreads.some(m=>!String(m.text||"").trim()||m.replies.some(x=>!String(x.text||"").trim()))){notice="請輸入每則留言及回覆的原文，或移除空白留言。";render();return}
   if(selection.g==="inbox"&&(!draft.messages.length||draft.messages.some(m=>!String(m.text||"").trim()&&!m.image))){notice="請至少新增一則訊息，每則須有原文或圖片。";render();return}
   old[k]=clone(draft);
   saving=true;notice="儲存中…";render();try{await YHCloud.saveDraft(window.YH_DATA);preview=false;draft=clone(old[k]);notice="已儲存至雲端私人草稿。";}catch(err){if(isNew)old.pop();else old[k]=current;notice="儲存失敗："+err.message}finally{saving=false;render();}
@@ -2532,8 +2603,15 @@ const YHAdmin=(()=>{
  function saveList(next){if(!write(orders,next)){notice="委託單儲存失敗，請檢查儲存空間。";render();return false}list=next;return true}
  async function click(ev){
   if(!YHCloud.owner||saving||YHCloud.busy)return;
-  const el=ev.target.closest("[data-yh-action],[data-yh-open],[data-yh-delete],[data-yh-clear],[data-yh-github],[data-yh-order],[data-yh-variant-move],[data-yh-variant-cover],[data-yh-variant-remove],[data-inbox-add],[data-inbox-remove],[data-inbox-move]");if(!el)return;ev.preventDefault();if(el.dataset.yhOrder||["save-commission","update-commission"].includes(el.dataset.yhAction))return;
+  const el=ev.target.closest("[data-yh-action],[data-yh-open],[data-yh-delete],[data-yh-clear],[data-yh-github],[data-yh-order],[data-yh-variant-move],[data-yh-variant-cover],[data-yh-variant-remove],[data-inbox-add],[data-inbox-remove],[data-inbox-move],[data-comment-add],[data-comment-remove],[data-comment-reply-add],[data-comment-reply-remove]");if(!el)return;ev.preventDefault();if(el.dataset.yhOrder||["save-commission","update-commission"].includes(el.dataset.yhAction))return;
   const g=hash().split("/")[1],action=el.dataset.yhAction;
+  if(draft&&selection?.g==="socialPosts"){
+   const a=draft.commentThreads;
+   if(el.hasAttribute("data-comment-add")){a.push(newComment());render();return}
+   if(el.hasAttribute("data-comment-reply-add")){const m=a[Number(el.dataset.commentReplyAdd)];if(m)m.replies.push(newComment(true));render();return}
+   if(el.hasAttribute("data-comment-reply-remove")){const m=a[Number(el.dataset.commentReplyRemove)],j=Number(el.dataset.replyIndex);if(m?.replies[j])m.replies.splice(j,1);render();return}
+   if(el.hasAttribute("data-comment-remove")){const i=Number(el.dataset.commentRemove);if(a[i]&&(!a[i].replies.length||confirm("移除此留言及其所有回覆？")))a.splice(i,1);render();return}
+  }
   if(draft&&selection?.g==="inbox"){
    const a=draft.messages;
    if(el.hasAttribute("data-inbox-add")){const m=newMessage();if(a.at(-1)?.sender==="dantae")m.sender="yeyoung";a.push(m);render();return}
@@ -2817,9 +2895,9 @@ function inboxPage(preferred){
  const t=list.find(x=>x.id===inboxState.order[inboxState.index])||list[0];
  const people=["dantae","yeyoung"].map(socialAccount);
  const avatar=a=>{const person=D.profiles.find(p=>p.id===a.id);return socialAvatar({...a,image:a.image||person?.folderImage||person?.image||""});};
- return '<section class="inbox-page"><header class="inbox-title"><h2>Inbox.</h2>'+(t.title?'<p>'+esc(t.title)+'</p>':"")+'</header><div class="inbox-phone"><header class="inbox-contact"><div class="inbox-avatars">'+people.map(avatar).join("")+'</div><div><strong>'+people.map(a=>esc(a.name)).join(" &amp; ")+'</strong><small>Private conversation</small></div><span class="inbox-mail" aria-hidden="true"></span></header><div class="inbox-transcript">'+(t.date||t.time?'<p class="inbox-date">'+esc([fmtDate(t.date),t.time].filter(Boolean).join(" · "))+'</p>':"")+t.messages.map(m=>{
+ return '<section class="inbox-page"><header class="inbox-title"><h2>Inbox.</h2>'+(t.title?'<p>'+esc(t.title)+'</p>':"")+'</header><div class="inbox-phone"><header class="inbox-contact"><div class="inbox-avatars">'+people.map(avatar).join("")+'</div><div><strong>'+people.map(a=>'<span class="inbox-handle">@'+esc(a.handle)+'</span>').join(" &amp; ")+'</strong><small>Private conversation</small></div><span class="inbox-mail" aria-hidden="true"></span></header><div class="inbox-transcript">'+(t.date||t.time?'<p class="inbox-date">'+esc([fmtDate(t.date),t.time].filter(Boolean).join(" · "))+'</p>':"")+t.messages.map(m=>{
  const a=socialAccount(m.sender);if(!a)return "";
- return '<div class="inbox-message '+socialTone(a.id)+'">'+avatar(a)+'<div class="inbox-message-content"><span class="inbox-sender">'+esc(a.name)+(m.time?' <time>'+esc(m.time)+'</time>':"")+'</span><div class="inbox-bubble">'+(m.image?'<div class="inbox-attachment album-watermarked"><img draggable="false" src="'+path(m.image)+'" alt="聊天圖片"></div>':"")+(m.text?'<div class="inbox-original">'+esc(m.text)+'</div>':"")+(String(m.translation||"").trim()?'<div class="inbox-translation" lang="zh-Hant">'+esc(m.translation)+'</div>':"")+'</div></div></div>';
+ return '<div class="inbox-message '+socialTone(a.id)+'">'+avatar(a)+'<div class="inbox-message-content"><span class="inbox-sender">@'+esc(a.handle)+(m.time?' <time>'+esc(m.time)+'</time>':"")+'</span><div class="inbox-bubble">'+(m.image?'<div class="inbox-attachment album-watermarked"><img draggable="false" src="'+path(m.image)+'" alt="聊天圖片"></div>':"")+(m.text?'<div class="inbox-original">'+esc(m.text)+'</div>':"")+(String(m.translation||"").trim()?'<div class="inbox-translation" lang="zh-Hant">'+esc(m.translation)+'</div>':"")+'</div></div></div>';
  }).join("")+'</div><footer class="inbox-end">End of conversation</footer></div><div class="inbox-next-row"><span>'+String(inboxState.index+1).padStart(2,"0")+' / '+String(ids.length).padStart(2,"0")+'</span>'+(ids.length>1?'<button type="button" data-inbox-next>Next message <i class="warm-chevron" aria-hidden="true"></i></button>':"")+'</div></section>';
 }
 function inboxNext(){
@@ -3121,31 +3199,43 @@ function socialPage(id){
  '<div class="social-post-label"><span>貼文</span></div>'+(posts.length?'<div class="social-grid">'+posts.map(p=>socialGridTile(p)).join("")+'</div>':empty("目前尚無貼文。"))+'</article>';
 }
 function socialTranslation(text){
- return String(text||"").trim()?'<details class="social-translation"><summary>翻譯年糕</summary><div lang="zh-Hant">'+socialMention(text)+'</div></details>':"";
+ return String(text||"").trim()?'<div class="social-translation"><div lang="zh-Hant" hidden>'+socialMention(text)+'</div><button type="button" data-social-translate aria-expanded="false">翻譯年糕</button></div>':"";
 }
-function socialComments(text){
- const items=String(text||"").split(/\n/).map(s=>s.trim()).filter(Boolean);
- return items.length?'<section class="social-comments"><h3>留言</h3>'+items.map(line=>{
-  const reply=line.startsWith("↳"),str=reply?line.slice(1).trim():line,i=str.search(/[｜|]/),who=i>=0?str.slice(0,i).trim():"",msg=i>=0?str.slice(i+1).trim():str;
-  const translated=msg.match(/^([\s\S]*?)[｜|]翻譯[：:]([\s\S]*)$/);
-  return '<div class="social-comment '+(reply?"social-reply":"")+'"><p>'+(who?'<strong>'+socialMention(who)+'</strong> ':'')+socialMention(translated?translated[1].trim():msg)+'</p>'+socialTranslation(translated?.[2]?.trim())+'</div>';
- }).join("")+'</section>':'';
+function socialCommentAccount(handle){
+ const h=String(handle||"").trim().replace(/^@/,"");
+ const found=(D.socialAccounts||[]).find(a=>a.handle.toLowerCase()===h.toLowerCase())||YH_SOCIAL_DEFAULTS.find(a=>a.handle.toLowerCase()===h.toLowerCase());
+ if(found)return '<a class="social-comment-handle" href="#'+socialRoute(found.id)+'">'+esc(h)+'</a>';
+ return esc(h);
 }
+function socialCommentLine(m,reply=false){
+ return '<div class="social-comment '+(reply?"social-reply":"")+'"><p>'+(m.account?'<strong>'+socialCommentAccount(m.account)+'</strong> ':'')+socialMention(m.text)+'</p>'+socialTranslation(m.translation)+'</div>';
+}
+function socialComments(post){
+ const threads=yhCommentThreads(post);
+ return threads.length?'<section class="social-comments" id="socialComments"><h3>留言</h3>'+threads.map(m=>'<div class="social-thread">'+socialCommentLine(m)+(m.replies?.length?'<div class="social-replies">'+m.replies.map(x=>socialCommentLine(x,true)).join("")+'</div>':"")+'</div>').join("")+'</section>':"";
+}
+// Illustrative read-only interaction strip, consistent with the OC site's own palette.
+function socialIcon(name){
+ const paths={heart:'<path d="M20.8 8.6c0 4.5-8.8 10-8.8 10S3.2 13.1 3.2 8.6a4.7 4.7 0 0 1 8.8-2.1 4.7 4.7 0 0 1 8.8 2.1Z"/>',comment:'<path d="M20.5 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3 20.5l1.5-4.6a8.5 8.5 0 1 1 16-4.4Z"/>',send:'<path d="m3 10 18-7-7 18-3.1-7.9L3 10Zm7.9 3.1L21 3"/>',bookmark:'<path d="M6 4.5h12v15L12 15l-6 4.5Z"/>'};
+ return '<svg class="social-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(paths[name]||"")+'</svg>';
+}
+function socialPostHandle(a){return '<a class="social-post-handle" href="#'+socialRoute(a.id)+'">'+esc(a.handle)+'</a>';}
 let socialModalPost=null,socialModalVersion=0;
 function socialOpen(id,version=0){
  const p=(D.socialPosts||[]).find(x=>x.id===id&&(YHCloud.owner||!x.hidden));if(!p)return;
  const a=socialAccount(p.category);if(!a)return;
  const images=albumVersions(p).filter(x=>x.image),i=Math.max(0,Math.min(Math.max(0,images.length-1),version));socialModalPost=p;socialModalVersion=i;
  modal.classList.remove("album-dialog","outfit-dialog","ref-dialog");modal.classList.add("social-dialog");
- $("#dialogTitle").textContent="Social";
- $("#modalBody").innerHTML='<article class="social-post '+socialTone(a.id)+'"><header class="social-post-head">'+socialAvatar(a)+socialEntry(a.id)+'</header>'+
+ $("#dialogTitle").textContent="Instagram";
+ $("#modalBody").innerHTML='<article class="social-post '+socialTone(a.id)+'"><header class="social-post-head">'+socialAvatar(a)+socialPostHandle(a)+'<span class="social-head-dots" aria-hidden="true">···</span></header>'+
  (p.title?'<h2>'+esc(p.title)+'</h2>':'')+
  (images.length?'<div class="social-post-picture album-watermarked"><img draggable="false" src="'+path(images[i].image)+'" alt="'+esc(p.title||"貼文圖片")+'"></div>':'')+
  (images.length>1?'<div class="album-variant-tools"><button type="button" data-social-step="-1" aria-label="上一張" '+(i===0?"disabled":"")+'><i class="warm-chevron left" aria-hidden="true"></i></button><span>'+(i+1)+' / '+images.length+'</span><button type="button" data-social-step="1" aria-label="下一張" '+(i===images.length-1?"disabled":"")+'><i class="warm-chevron" aria-hidden="true"></i></button></div>':'')+
+ '<div class="social-icon-row"><span>'+socialIcon("heart")+'</span>'+(yhCommentThreads(p).length?'<button type="button" data-social-comments aria-label="查看留言">'+socialIcon("comment")+'</button>':'<span>'+socialIcon("comment")+'</span>')+'<span>'+socialIcon("send")+'</span><span class="social-icon-last">'+socialIcon("bookmark")+'</span></div>'+
+ (p.likes!==""&&p.likes!=null?'<p class="social-likes">'+esc(p.likes)+' 個讚</p>':'')+
+ (p.body?'<p class="social-caption"><strong>'+socialPostHandle(a)+'</strong> '+socialMention(p.body)+'</p>':'')+socialTranslation(p.translation)+
  (p.artist?'<p class="social-credit">© '+esc(p.artist)+'</p>':'')+
- (p.likes!==""&&p.likes!=null?'<p class="social-likes">♡ '+esc(p.likes)+' 個讚</p>':'')+
- (p.body?'<p class="social-caption">'+socialMention(p.body)+'</p>':'')+socialTranslation(p.translation)+
- (p.date?'<p class="meta">'+esc(fmtDate(p.date))+'</p>':'')+socialComments(p.comments)+'</article>';
+ (p.date?'<p class="meta">'+esc(fmtDate(p.date))+'</p>':'')+socialComments(p)+'</article>';
  if(!modal.open)modal.showModal();
 }
 
@@ -3237,6 +3327,9 @@ modal.addEventListener("touchend",e=>{if(!albumTouch)return;const dx=e.changedTo
 content.addEventListener("click",e=>{if(e.target.closest("[data-inbox-next]")){inboxNext();return}const refSwitch=e.target.closest("[data-ref-switch]");if(refSwitch&&refSwitch.getAttribute("href")!==location.hash){refKeepScroll=true;go(refSwitch.getAttribute("href").slice(1));e.preventDefault();return}const toggle=e.target.closest("[data-file-toggle]");if(toggle){const open=toggle.dataset.fileToggle==="open";toggle.closest(".file-accordion").querySelectorAll(".file-section").forEach(section=>{section.open=open});return}if(e.target.closest("#start"))go("files");const el=e.target.closest("[data-open]");if(el){e.preventDefault();openItem(el.dataset.open)}});
 modal.addEventListener("click",e=>{
  if(!modal.classList.contains("social-dialog"))return;
+ const translate=e.target.closest("[data-social-translate]");
+ if(translate){const body=translate.previousElementSibling,open=translate.getAttribute("aria-expanded")!=="true";body.hidden=!open;translate.setAttribute("aria-expanded",String(open));return;}
+ if(e.target.closest("[data-social-comments]")){modal.querySelector("#socialComments")?.scrollIntoView({block:"nearest",behavior:"smooth"});return;}
  const step=e.target.closest("[data-social-step]");if(step&&!step.disabled&&socialModalPost){socialOpen(socialModalPost.id,socialModalVersion+Number(step.dataset.socialStep));modal.querySelector("[data-social-step]:not(:disabled)")?.focus({preventScroll:true});}
  if(e.target.closest('a[href^="#files/social/"]'))modal.close();
 });
