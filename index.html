@@ -1194,7 +1194,7 @@ body{color:var(--ink);background:#fffcf7;background-image:radial-gradient(ellips
 .warm-runner{position:absolute;left:0;bottom:0;width:94px;height:94px;animation:warm-run 9s linear infinite;animation-delay:var(--runner-delay)}
 .warm-runner img{width:100%;height:100%;object-fit:contain;animation:warm-bounce .55s ease-in-out infinite alternate}
 .warm-qq-track.paused .warm-runner,.warm-qq-track.paused img{animation-play-state:paused}
-@keyframes warm-run{from{left:-100px}to{left:100%}}
+@keyframes warm-run{from{left:100%}to{left:-100px}}
 @keyframes warm-bounce{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-6px) rotate(2deg)}}
 .warm-qq-toggle{border:1px solid #cfc4ce;background:#fffcf7;border-radius:4px;padding:7px 10px;color:#62596b;font-size:11px}
 .warm-qq-empty{font-size:11px;color:#807585;margin:0}
@@ -1238,6 +1238,19 @@ body{color:var(--ink);background:#fffcf7;background-image:radial-gradient(ellips
  .warm-person{gap:7px}
 }
 @media(prefers-reduced-motion:reduce){.warm-runner,.warm-runner img{animation:none}.warm-runner{left:5%}.warm-runner:nth-child(2){left:55%}}
+
+/* Warm days 4.1 — discourage casual image saving without blocking image viewing. */
+#content img,#modalBody img{
+ -webkit-touch-callout:none;
+ -webkit-user-drag:none;
+ -webkit-user-select:none;
+ user-select:none;
+ pointer-events:none;
+}
+#content :has(> img),#modalBody :has(> img),
+#content :is(a,button):has(img),#modalBody :is(a,button):has(img){
+ -webkit-touch-callout:none;
+}
 
 </style></head>
 <body><main class="desktop"><section class="window" aria-label="유한𖤐따뜻따뜻"><header class="toolbar"><div class="history" id="history" hidden><button id="back" class="icon" aria-label="上一頁">←</button><button id="forward" class="icon" aria-label="下一頁">→</button></div><a class="brand" href="#cover" aria-label="유한 𖤐 따뜻따뜻">유한 <svg class="brand-star" aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M12 2.5 17.9 20.7 2.5 9.45 21.5 9.45 6.1 20.7Z"/></svg> 따뜻따뜻</a><span class="warm-date">03.21 ♡ 11.27</span><form id="searchForm" class="search"><svg class="magnify" aria-hidden="true" viewBox="0 0 22 22" fill="none"><circle cx="9.3" cy="9.3" r="6.1"/><path d="M13.7 13.7 19.4 19.4"/></svg><input id="searchInput" placeholder="搜尋檔案" aria-label="搜尋檔案" type="search"></form><div class="controls"><button class="icon" id="minimize" aria-label="收合視窗" title="收合視窗">−</button><button class="icon" id="maximize" aria-label="切換視窗大小" title="切換視窗大小">□</button><button class="icon" id="close" aria-label="返回封面" title="返回封面">×</button></div></header><section id="warmMast" class="warm-mast" hidden><h1>Warm <span>days.</span></h1><p>유단태 &amp; 한예영</p></section><nav id="tabs" aria-label="分頁" hidden></nav><section id="content" class="content" aria-live="polite"></section></section><footer class="desktop-footer"><span>YH © 따뜻따뜻</span><a id="adminEntry" hidden href="#admin">管理後台</a><span>유단태 ♡ 한예영</span></footer></main><dialog id="modal" aria-labelledby="dialogTitle"><div class="dialog-head"><span id="dialogTitle">ALBUM</span><button id="modalClose" class="icon" aria-label="關閉圖片">×</button></div><div id="modalBody"></div></dialog><script>
@@ -2205,8 +2218,8 @@ const link=(r)=>"#"+r;
 let trail=[hash()], cursor=0, moving=false;
 function go(r){if(hash()===r)return;location.hash=r;}
 function historyMove(delta){const next=cursor+delta;if(next<0||next>=trail.length)return;cursor=next;moving=true;location.hash=trail[cursor];}
-function art(item,cls=""){return '<div class="artframe '+tone(item.tone)+' '+cls+'">'+(item.image?'<img src="'+path(item.image)+'" alt="'+esc(item.title||item.name||item.chinese||"作品")+'">':'<div class="placeholder"><span class="photoicon" aria-hidden="true"></span><strong>'+esc(item.title||item.name||"IMAGE")+'</strong><small>IMAGE PLACEHOLDER</small></div>')+'</div>'}
-function folder(item,to,wide=false){return '<a class="folder '+tone(item.tone)+(wide?' wide':'')+'" href="'+link(to)+'">'+(item.folderImage?'<img class="folder-art" src="'+path(item.folderImage)+'" alt="">':'<svg class="folder-shape" aria-hidden="true" viewBox="0 0 100 76" fill="none" xmlns="http://www.w3.org/2000/svg"><path class="folder-shape-fill" d="M5 65V12Q5 6 11 6H35L44 17H89Q95 17 95 23V65Q95 71 89 71H11Q5 71 5 65Z"/><path class="folder-shape-seam" d="M5 27H95"/></svg>')+'<strong>'+esc(item.folderLabel||item.name||item.title)+'</strong></a>'}
+function art(item,cls=""){return '<div class="artframe '+tone(item.tone)+' '+cls+'">'+(item.image?'<img draggable="false" src="'+path(item.image)+'" alt="'+esc(item.title||item.name||item.chinese||"作品")+'">':'<div class="placeholder"><span class="photoicon" aria-hidden="true"></span><strong>'+esc(item.title||item.name||"IMAGE")+'</strong><small>IMAGE PLACEHOLDER</small></div>')+'</div>'}
+function folder(item,to,wide=false){return '<a class="folder '+tone(item.tone)+(wide?' wide':'')+'" href="'+link(to)+'">'+(item.folderImage?'<img draggable="false" class="folder-art" src="'+path(item.folderImage)+'" alt="">':'<svg class="folder-shape" aria-hidden="true" viewBox="0 0 100 76" fill="none" xmlns="http://www.w3.org/2000/svg"><path class="folder-shape-fill" d="M5 65V12Q5 6 11 6H35L44 17H89Q95 17 95 23V65Q95 71 89 71H11Q5 71 5 65Z"/><path class="folder-shape-seam" d="M5 27H95"/></svg>')+'<strong>'+esc(item.folderLabel||item.name||item.title)+'</strong></a>'}
 function heading(title,back){return '<div class="page-title">'+(back?'<a class="back-link" href="#'+back+'">← 返回</a>':'')+'<h1>'+esc(title)+'</h1></div>'}
 function empty(msg="目前尚無資料。"){return '<div class="empty">'+esc(msg)+'</div>'}
 function chips(items,active,base){return '<div class="filters">'+items.map(([k,v])=>'<a class="chip '+(k===active?"active":"")+'" href="#'+base+'/'+encodeURIComponent(k)+'" '+(k===active?'aria-current="true"':'')+'>'+esc(v)+'</a>').join("")+'</div>'}
@@ -2432,7 +2445,7 @@ function albumArtist(x){return x.artist||"未填寫"}
 function albumRatio(x){return /^\d+\/[1-9]\d*$/.test(x.ratio||"")&&Number(x.ratio.split("/")[0])>0?x.ratio:"4/5"}
 function albumCard(x){
  return '<button type="button" class="album-tile" data-open="album:'+esc(x.id)+'" aria-label="'+esc(x.title+'，繪師 '+albumArtist(x))+'" style="--art-ratio:'+albumRatio(x)+'">'+
- '<div class="album-mini-window"><div class="album-mini-bar" aria-hidden="true"><span class="album-mini-dots"><i></i><i></i><i></i></span><span class="album-mini-open"></span></div><div class="album-frame '+tone(x.tone)+'">'+(x.image?'<img src="'+path(x.image)+'" alt="'+esc(x.title)+'" loading="lazy" decoding="async">':'<div class="album-placeholder"><span class="photoicon" aria-hidden="true"></span><span>IMAGE</span></div>')+'</div></div>'+
+ '<div class="album-mini-window"><div class="album-mini-bar" aria-hidden="true"><span class="album-mini-dots"><i></i><i></i><i></i></span><span class="album-mini-open"></span></div><div class="album-frame '+tone(x.tone)+'">'+(x.image?'<img draggable="false" src="'+path(x.image)+'" alt="'+esc(x.title)+'" loading="lazy" decoding="async">':'<div class="album-placeholder"><span class="photoicon" aria-hidden="true"></span><span>IMAGE</span></div>')+'</div></div>'+
  '<div class="album-caption"><span class="album-credit">© '+esc(albumArtist(x))+'</span></div></button>';
 }
 function albumPage(parts){
@@ -2453,11 +2466,11 @@ function albumModalShow(index,version=0){
  albumVersionIndex=Math.max(0,Math.min(versions.length-1,version));
  const selected=versions[albumVersionIndex],label=i=>i===0?"主圖":"差分 "+i;
  const details=[[ "角色",x.category==="雙人"?"柳韓":x.category],["委託日期",x.date||"尚未填寫"]];
- const picker=versions.length>1?'<div class="album-variant-picker"><div class="album-variant-tools"><button type="button" data-album-variant-step="-1" aria-label="上一個差分" '+(albumVersionIndex===0?'disabled':'')+'>←</button><span>'+label(albumVersionIndex)+' · '+(albumVersionIndex+1)+' / '+versions.length+'</span><button type="button" data-album-variant-step="1" aria-label="下一個差分" '+(albumVersionIndex===versions.length-1?'disabled':'')+'>→</button></div><div class="album-variant-list" aria-label="圖片差分">'+versions.map((v,i)=>'<button type="button" data-album-variant="'+i+'" aria-current="'+(i===albumVersionIndex?'true':'false')+'" aria-label="'+label(i)+'"><span class="album-watermarked variant-thumb">'+(v.image?'<img src="'+path(v.image)+'" alt="" loading="lazy">':'<span>IMAGE</span>')+'</span><span>'+label(i)+'</span></button>').join("")+'</div></div>':'';
+ const picker=versions.length>1?'<div class="album-variant-picker"><div class="album-variant-tools"><button type="button" data-album-variant-step="-1" aria-label="上一個差分" '+(albumVersionIndex===0?'disabled':'')+'>←</button><span>'+label(albumVersionIndex)+' · '+(albumVersionIndex+1)+' / '+versions.length+'</span><button type="button" data-album-variant-step="1" aria-label="下一個差分" '+(albumVersionIndex===versions.length-1?'disabled':'')+'>→</button></div><div class="album-variant-list" aria-label="圖片差分">'+versions.map((v,i)=>'<button type="button" data-album-variant="'+i+'" aria-current="'+(i===albumVersionIndex?'true':'false')+'" aria-label="'+label(i)+'"><span class="album-watermarked variant-thumb">'+(v.image?'<img draggable="false" src="'+path(v.image)+'" alt="" loading="lazy">':'<span>IMAGE</span>')+'</span><span>'+label(i)+'</span></button>').join("")+'</div></div>':'';
  modal.classList.add("album-dialog");
  $("#dialogTitle").textContent="ALBUM";
  $("#modalBody").innerHTML='<div class="album-detail"><div class="album-detail-visual"><div class="album-detail-image '+tone(x.tone)+'" style="--art-ratio:'+albumRatio(x)+'"><div class="album-watermarked">'+
- (selected.image?'<img src="'+path(selected.image)+'" alt="'+esc((x.title||"委託圖")+" · "+label(albumVersionIndex))+'">':'<div class="album-placeholder"><span class="photoicon" aria-hidden="true"></span><span>IMAGE</span><small>圖片待置入</small></div>')+
+ (selected.image?'<img draggable="false" src="'+path(selected.image)+'" alt="'+esc((x.title||"委託圖")+" · "+label(albumVersionIndex))+'">':'<div class="album-placeholder"><span class="photoicon" aria-hidden="true"></span><span>IMAGE</span><small>圖片待置入</small></div>')+
  '</div></div>'+picker+'</div><section class="album-detail-info">'+(x.title?'<h2>'+esc(x.title)+'</h2>':'')+'<div class="album-detail-credit">© '+(safeUrl?'<a href="'+esc(safeUrl)+'" target="_blank" rel="noopener noreferrer">'+esc(artist)+' ↗</a>':esc(artist))+'</div><dl class="album-detail-facts">'+details.map(([label,value])=>'<div><dt>'+esc(label)+'</dt><dd>'+esc(value||"尚未填寫")+'</dd></div>').join("")+'</dl>'+
  (x.note?'<div class="album-detail-note"><h3>備註</h3><p>'+esc(x.note)+'</p></div>':'')+
  '<div class="album-detail-nav"><button type="button" data-album-step="-1" aria-label="上一件作品" '+(index===0?'disabled':'')+'>←</button><span>作品 '+(index+1)+' / '+albumModalList.length+'</span><button type="button" data-album-step="1" aria-label="下一件作品" '+(index===albumModalList.length-1?'disabled':'')+'>→</button></div></section></div>';
@@ -2481,7 +2494,7 @@ function outfitTitle(x){return String(x.title||"").trim()}
 function outfitSource(x){return x.source||"來源待填寫"}
 function outfitPairRoute(pair=outfitPair){return "outfit/compare/"+wardrobePeople.map(p=>encodeURIComponent(pair[p.id]||"")).join("/")}
 function outfitPicture(x,cls=""){
- return '<div class="outfit-picture '+tone(x.tone)+' '+cls+'">'+(x.image?'<img src="'+path(x.image)+'" alt="'+esc(outfitTitle(x)||x.category+"服裝")+'" loading="lazy" decoding="async">':'<div class="outfit-placeholder"><span class="photoicon" aria-hidden="true"></span><span>IMAGE</span></div>')+'</div>';
+ return '<div class="outfit-picture '+tone(x.tone)+' '+cls+'">'+(x.image?'<img draggable="false" src="'+path(x.image)+'" alt="'+esc(outfitTitle(x)||x.category+"服裝")+'" loading="lazy" decoding="async">':'<div class="outfit-placeholder"><span class="photoicon" aria-hidden="true"></span><span>IMAGE</span></div>')+'</div>';
 }
 function outfitCard(x){
  return '<button type="button" class="outfit-card" data-open="outfit:'+esc(x.id)+'" aria-label="'+esc((outfitTitle(x)||x.category+"服裝")+"，來源："+outfitSource(x))+'">'+outfitPicture(x)+'<div class="outfit-caption">'+(outfitTitle(x)?'<strong>'+esc(outfitTitle(x))+'</strong>':'')+'<span class="outfit-source">'+esc(outfitSource(x))+'</span></div></button>';
@@ -2491,7 +2504,7 @@ function outfitHeader(title,compare=true){
 }
 function wardrobeEntry(p){
  const icon=D.wardrobes?.[p.id]?.image||"";
- return '<a class="wardrobe-entry '+p.tone+'" href="#outfit/'+p.id+'"><div class="wardrobe-art">'+(icon?'<img src="'+path(icon)+'" alt="">':'<div class="wardrobe-drawing" aria-hidden="true"><span class="wardrobe-top"></span><span class="wardrobe-door left"></span><span class="wardrobe-door right"></span><span class="wardrobe-base"></span></div>')+'</div><div class="wardrobe-label"><h2>'+p.name+'</h2><span>'+outfitsFor(p).length+' 件服裝</span></div></a>';
+ return '<a class="wardrobe-entry '+p.tone+'" href="#outfit/'+p.id+'"><div class="wardrobe-art">'+(icon?'<img draggable="false" src="'+path(icon)+'" alt="">':'<div class="wardrobe-drawing" aria-hidden="true"><span class="wardrobe-top"></span><span class="wardrobe-door left"></span><span class="wardrobe-door right"></span><span class="wardrobe-base"></span></div>')+'</div><div class="wardrobe-label"><h2>'+p.name+'</h2><span>'+outfitsFor(p).length+' 件服裝</span></div></a>';
 }
 function outfitCompare(parts){
  const selected={};
@@ -2539,7 +2552,7 @@ function refItem(p,section,labels){
 function refText(text){return profileText(text||"待補充")}
 function refImage(item,key,t="cream",ratio="4/3"){
  item=item||{};refImages[key]=item;
- return '<button type="button" class="ref-image '+tone(t)+'" style="--ref-ratio:'+ratio+'" data-open="refimage:'+esc(key)+'" aria-label="'+esc(item.title||"參考圖")+'">'+(item.image?'<img src="'+path(item.image)+'" alt="'+esc(item.title||"參考圖")+'" loading="lazy" decoding="async">':'<div class="ref-image-placeholder"><span class="photoicon" aria-hidden="true"></span><span>'+esc(item.title||"參考圖")+'</span><small>IMAGE PLACEHOLDER</small></div>')+'</button>';
+ return '<button type="button" class="ref-image '+tone(t)+'" style="--ref-ratio:'+ratio+'" data-open="refimage:'+esc(key)+'" aria-label="'+esc(item.title||"參考圖")+'">'+(item.image?'<img draggable="false" src="'+path(item.image)+'" alt="'+esc(item.title||"參考圖")+'" loading="lazy" decoding="async">':'<div class="ref-image-placeholder"><span class="photoicon" aria-hidden="true"></span><span>'+esc(item.title||"參考圖")+'</span><small>IMAGE PLACEHOLDER</small></div>')+'</button>';
 }
 function refCredit(item){
  if(!item?.credit)return "";
@@ -2589,7 +2602,7 @@ function refOpen(key){
  modal.classList.remove("album-dialog","outfit-dialog");modal.classList.add("ref-dialog");
  $("#dialogTitle").textContent="REF";
  const url=typeof x.sourceUrl==="string"&&/^https?:\/\//i.test(x.sourceUrl)?x.sourceUrl:"";
- $("#modalBody").innerHTML='<div class="ref-full-image">'+(x.image?'<img src="'+path(x.image)+'" alt="'+esc(x.title||"參考圖")+'">':'<div class="ref-image-placeholder"><span class="photoicon" aria-hidden="true"></span><span>'+esc(x.title||"參考圖")+'</span><small>圖片待置入</small></div>')+'</div><div class="ref-full-caption">'+(x.title?'<h2>'+esc(x.title)+'</h2>':'')+refCredit(x)+(url?'<a class="ref-source-link" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">查看原始來源</a>':'')+(x.note?'<p>'+esc(x.note)+'</p>':'')+'</div>';
+ $("#modalBody").innerHTML='<div class="ref-full-image">'+(x.image?'<img draggable="false" src="'+path(x.image)+'" alt="'+esc(x.title||"參考圖")+'">':'<div class="ref-image-placeholder"><span class="photoicon" aria-hidden="true"></span><span>'+esc(x.title||"參考圖")+'</span><small>圖片待置入</small></div>')+'</div><div class="ref-full-caption">'+(x.title?'<h2>'+esc(x.title)+'</h2>':'')+refCredit(x)+(url?'<a class="ref-source-link" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">查看原始來源</a>':'')+(x.note?'<p>'+esc(x.note)+'</p>':'')+'</div>';
  if(!modal.open)modal.showModal();
 }
 
@@ -2608,7 +2621,7 @@ function commissionSelected(person,key){return commissionMaterials(person,key).f
 function commissionCount(){return refPeople.reduce((n,p)=>n+commissionSelected(p,"outfits").length+commissionSelected(p,"hair").length,0)}
 function commissionChoice(x,person,key){
  const checked=commissionDraft.selected.includes(x.id);
- return '<label class="commission-choice '+person.tone+'"><input type="checkbox" data-commission-material="'+esc(x.id)+'" '+(checked?'checked':'')+'><span class="commission-choice-image" style="--ref-ratio:'+(key==="hair"?"4/3":"3/4")+'">'+(x.image?'<img src="'+path(x.image)+'" alt="'+esc(x.title||"參考圖")+'">':'<span class="ref-image-placeholder"><span class="photoicon" aria-hidden="true"></span><small>IMAGE</small></span>')+'</span><span class="commission-choice-title">'+esc(x.title||"參考圖")+(x.credit?'<small>© '+esc(x.credit)+'</small>':'')+'</span></label>';
+ return '<label class="commission-choice '+person.tone+'"><input type="checkbox" data-commission-material="'+esc(x.id)+'" '+(checked?'checked':'')+'><span class="commission-choice-image" style="--ref-ratio:'+(key==="hair"?"4/3":"3/4")+'">'+(x.image?'<img draggable="false" src="'+path(x.image)+'" alt="'+esc(x.title||"參考圖")+'">':'<span class="ref-image-placeholder"><span class="photoicon" aria-hidden="true"></span><small>IMAGE</small></span>')+'</span><span class="commission-choice-title">'+esc(x.title||"參考圖")+(x.credit?'<small>© '+esc(x.credit)+'</small>':'')+'</span></label>';
 }
 function commissionChoices(person,key,label){
  const items=commissionMaterials(person,key);
@@ -2659,14 +2672,14 @@ function socialMention(raw){
  }).join("");
 }
 function socialAvatar(a){
- return '<span class="social-avatar '+socialTone(a.id)+'">'+(a.image?'<img src="'+path(a.image)+'" alt="">':'<span>'+esc((a.name||"").slice(0,1))+'</span>')+'</span>';
+ return '<span class="social-avatar '+socialTone(a.id)+'">'+(a.image?'<img draggable="false" src="'+path(a.image)+'" alt="">':'<span>'+esc((a.name||"").slice(0,1))+'</span>')+'</span>';
 }
 function socialPosts(id,kind){
  return (D.socialPosts||[]).filter(p=>p.category===id&&p.kind===kind&&(YHCloud.owner||!p.hidden)).sort((a,b)=>String(b.date||"").localeCompare(String(a.date||""))||Number(a.order||0)-Number(b.order||0));
 }
 function socialGridTile(p,highlight=false){
  return '<button type="button" class="'+(highlight?"social-highlight":"social-tile")+'" data-open="social:'+esc(p.id)+'" aria-label="'+esc(p.title||p.body||"貼文")+'">'+
- '<span class="social-tile-image album-watermarked">'+(p.image?'<img src="'+path(p.image)+'" alt="" loading="lazy">':'<span class="social-tile-text">'+esc(p.body||p.title||"")+'</span>')+(Array.isArray(p.variants)&&p.variants.length?'<span class="social-multi" aria-label="多張圖片">▣</span>':'')+'</span>'+
+ '<span class="social-tile-image album-watermarked">'+(p.image?'<img draggable="false" src="'+path(p.image)+'" alt="" loading="lazy">':'<span class="social-tile-text">'+esc(p.body||p.title||"")+'</span>')+(Array.isArray(p.variants)&&p.variants.length?'<span class="social-multi" aria-label="多張圖片">▣</span>':'')+'</span>'+
  (highlight?'<span>'+esc(p.title||"精選")+'</span>':p.artist?'<span class="social-credit">© '+esc(p.artist)+'</span>':'')+'</button>';
 }
 function socialPage(id){
@@ -2693,7 +2706,7 @@ function socialOpen(id,version=0){
  $("#dialogTitle").textContent="Social";
  $("#modalBody").innerHTML='<article class="social-post '+socialTone(a.id)+'"><header class="social-post-head">'+socialAvatar(a)+socialEntry(a.id)+'</header>'+
  (p.title?'<h2>'+esc(p.title)+'</h2>':'')+
- (images.length?'<div class="social-post-picture album-watermarked"><img src="'+path(images[i].image)+'" alt="'+esc(p.title||"貼文圖片")+'"></div>':'')+
+ (images.length?'<div class="social-post-picture album-watermarked"><img draggable="false" src="'+path(images[i].image)+'" alt="'+esc(p.title||"貼文圖片")+'"></div>':'')+
  (images.length>1?'<div class="album-variant-tools"><button type="button" data-social-step="-1" aria-label="上一張" '+(i===0?"disabled":"")+'>←</button><span>'+(i+1)+' / '+images.length+'</span><button type="button" data-social-step="1" aria-label="下一張" '+(i===images.length-1?"disabled":"")+'>→</button></div>':'')+
  (p.artist?'<p class="social-credit">© '+esc(p.artist)+'</p>':'')+
  (p.likes!==""&&p.likes!=null?'<p class="social-likes">♡ '+esc(p.likes)+' 個讚</p>':'')+
@@ -2709,8 +2722,8 @@ function homeView(){
  const qq=D.homeQQ||[], pair=qq.find(x=>x.id==="pair"&&x.image), singles=qq.filter(x=>x.id!=="pair"&&x.image);
  const runners=singles.length===2?singles:pair?[pair]:singles;
  return '<div class="warm-home-body"><div class="warm-hero"><figure class="warm-photo">'+art({...hero,title:"雙人封面稿件"})+'<figcaption>YU DANTAE × HAN YEYOUNG</figcaption></figure><a class="warm-paw-badge" href="#files/couple" aria-label="雙人檔案 유&한"><span class="warm-paw" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></span><span>YH ♡</span></a><div class="warm-note"><strong>With you,<br>always.</strong><p>유단태 ♡ 한예영</p></div></div>'+
- '<div class="warm-qq-row">'+(runners.length?'<div class="warm-qq-track '+(qqPaused?"paused":"")+'">'+runners.map((r,i)=>'<div class="warm-runner" style="--runner-delay:'+(i*-2.2)+'s"><img src="'+path(r.image)+'" alt="'+esc(r.title)+'"></div>').join("")+'</div><button type="button" class="warm-qq-toggle" aria-pressed="'+qqPaused+'">'+(qqPaused?"繼續":"暫停")+'</button>':YHCloud.owner?'<p class="warm-qq-empty">QQ 人尚未設定，可於後台上傳。</p>':"")+'</div>'+
- '<div class="warm-people">'+people.map(p=>'<section class="warm-person '+tone(p.tone)+'"><a class="warm-avatar" href="#files/'+p.id+'" aria-label="'+esc(p.korean)+'">'+((p.folderImage||p.image)?'<img src="'+path(p.folderImage||p.image)+'" alt="">':'<span class="photoicon" aria-hidden="true"></span>')+'</a><div><a class="warm-person-name" href="#files/'+p.id+'">'+esc(p.korean)+'</a>'+socialEntry(p.id)+'</div></section>').join("")+'</div></div>';
+ '<div class="warm-qq-row">'+(runners.length?'<div class="warm-qq-track '+(qqPaused?"paused":"")+'">'+runners.map((r,i)=>'<div class="warm-runner" style="--runner-delay:'+(i*-2.2)+'s"><img draggable="false" src="'+path(r.image)+'" alt="'+esc(r.title)+'"></div>').join("")+'</div><button type="button" class="warm-qq-toggle" aria-pressed="'+qqPaused+'">'+(qqPaused?"繼續":"暫停")+'</button>':YHCloud.owner?'<p class="warm-qq-empty">QQ 人尚未設定，可於後台上傳。</p>':"")+'</div>'+
+ '<div class="warm-people">'+people.map(p=>'<section class="warm-person '+tone(p.tone)+'"><a class="warm-avatar" href="#files/'+p.id+'" aria-label="'+esc(p.korean)+'">'+((p.folderImage||p.image)?'<img draggable="false" src="'+path(p.folderImage||p.image)+'" alt="">':'<span class="photoicon" aria-hidden="true"></span>')+'</a><div><a class="warm-person-name" href="#files/'+p.id+'">'+esc(p.korean)+'</a>'+socialEntry(p.id)+'</div></section>').join("")+'</div></div>';
 }
 function render(){
  const oldScroll=content.scrollTop;
@@ -2801,6 +2814,18 @@ modal.addEventListener("touchend",e=>{if(!socialTouch||!socialModalPost)return;c
 $("#modalClose").onclick=()=>modal.close();modal.addEventListener("click",e=>{if(e.target===modal)modal.close()});
 let touch=null;content.addEventListener("touchstart",e=>{if(e.touches.length===1)touch=[e.touches[0].clientX,e.touches[0].clientY]},{passive:true});content.addEventListener("touchend",e=>{if(!touch)return;let dx=e.changedTouches[0].clientX-touch[0],dy=e.changedTouches[0].clientY-touch[1];touch=null;if(Math.abs(dx)>80&&Math.abs(dx)>Math.abs(dy)*1.8&&names.includes(hash())){let i=names.indexOf(hash())+(dx<0?1:-1);if(names[i])go(names[i])}},{passive:true});
 content.addEventListener("click",e=>{const b=e.target.closest(".warm-qq-toggle");if(!b)return;qqPaused=!qqPaused;b.setAttribute("aria-pressed",String(qqPaused));b.textContent=qqPaused?"繼續":"暫停";content.querySelector(".warm-qq-track")?.classList.toggle("paused",qqPaused)});
+// Only intercept image-related saving gestures; normal text, scrolling and taps stay available.
+function isProtectedImageTarget(target){
+ if(!(target instanceof Element)||!target.closest("#content,#modalBody"))return false;
+ if(target.closest("img")||target.querySelector(":scope > img"))return true;
+ const control=target.closest("a,button");
+ return !!(control&&control.querySelector("img"));
+}
+for(const event of ["contextmenu","dragstart"]){
+ document.addEventListener(event,e=>{
+  if(isProtectedImageTarget(e.target))e.preventDefault();
+ },true);
+}
 render();YHCloud.init();
 
 </script></body></html>
