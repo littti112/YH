@@ -1107,6 +1107,18 @@ dialog.social-dialog{width:min(86vw,560px);max-height:86svh;border-radius:10px;o
 .social-tile-image.album-watermarked:has(img){display:grid;place-items:center;aspect-ratio:1;width:100%;height:auto;max-width:100%;overflow:hidden;border-radius:6px}
 .social-highlight .social-tile-image.album-watermarked:has(img){width:59px;height:59px;border-radius:50%}
 
+/* YH 3.0 — viewport-driven media loading and optional public GitHub asset input. */
+img[data-yh-pending]{background:#f8f5f9;animation:none}
+.album-frame:has(img[data-yh-pending]){aspect-ratio:var(--art-ratio,4/5)}
+.album-frame img[data-yh-pending]{width:100%;height:100%;object-fit:contain}
+.manual-art img[data-yh-pending],.wardrobe-art img[data-yh-pending],.ref-image img[data-yh-pending]{width:100%;height:auto;aspect-ratio:4/5}
+img[data-yh-pending="failed"]{opacity:.65}
+.admin-github-image{font-size:12px;line-height:1.5}
+.admin-github-image summary{cursor:pointer;color:#766481;padding:5px 0}
+.admin-github-image label{display:grid;gap:4px;margin:6px 0}
+.admin-github-image input{width:100%;min-width:0;padding:7px;border:1px solid #ded6e3;border-radius:5px;font:inherit}
+.admin-github-image small{display:block;margin-bottom:6px;line-height:1.4;color:#786e7b}
+
 </style></head>
 <body><main class="desktop"><section class="window" aria-label="유한𖤐따뜻따뜻"><header class="toolbar"><div class="history" id="history" hidden><button id="back" class="icon" aria-label="上一頁">←</button><button id="forward" class="icon" aria-label="下一頁">→</button></div><a class="brand" href="#cover" aria-label="유한 𖤐 따뜻따뜻">유한 <svg class="brand-star" aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M12 2.5 17.9 20.7 2.5 9.45 21.5 9.45 6.1 20.7Z"/></svg> 따뜻따뜻</a><form id="searchForm" class="search"><svg class="magnify" aria-hidden="true" viewBox="0 0 22 22" fill="none"><circle cx="9.3" cy="9.3" r="6.1"/><path d="M13.7 13.7 19.4 19.4"/></svg><input id="searchInput" placeholder="搜尋檔案" aria-label="搜尋檔案" type="search"></form><div class="controls"><button class="icon" id="minimize" aria-label="收合視窗" title="收合視窗">−</button><button class="icon" id="maximize" aria-label="切換視窗大小" title="切換視窗大小">□</button><button class="icon" id="close" aria-label="返回封面" title="返回封面">×</button></div></header><nav id="tabs" aria-label="分頁" hidden></nav><section id="content" class="content" aria-live="polite"></section></section><footer class="desktop-footer"><span>YH © 따뜻따뜻</span><a id="adminEntry" hidden href="#admin">管理後台</a><span>유단태 ♡ 한예영</span></footer></main><dialog id="modal" aria-labelledby="dialogTitle"><div class="dialog-head"><span id="dialogTitle">ALBUM</span><button id="modalClose" class="icon" aria-label="關閉圖片">×</button></div><div id="modalBody"></div></dialog><script>
 window.YH_DATA = {
@@ -1641,16 +1653,88 @@ const YHCloud=(()=>{
  const images=new Map();
  const mediaPath=v=>typeof v==="string"&&/^yh-private\/[a-f0-9-]+\.(?:png|jpg|webp|gif)$/.test(v);
  function collect(o,found=new Set()){if(o&&typeof o==="object")for(const [k,v] of Object.entries(o)){if(["image","folderImage"].includes(k)&&mediaPath(v))found.add(v);else if(typeof v==="object")collect(v,found)}return found}
- function imageURL(v){return mediaPath(v)?(images.get(v)?.url||""):v}
- async function hydrate(data,auth=false){
-  const paths=[...collect(data)].filter(v=>!images.has(v)||images.get(v).until<Date.now()+60000);
-  for(let i=0;i<paths.length;i+=50){
-   const chunk=paths.slice(i,i+50);
+ // Only resolve object URLs for images rendered on the current page.
+ const pendingArt="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%274%27%20height%3D%275%27%3E%3Cpath%20fill%3D%27%23f8f5f9%27%20d%3D%27M0%200H4V5H0Z%27%2F%3E%3C%2Fsvg%3E#";
+ const cacheKey=(v,auth)=> (auth?"owner:":"public:")+v;
+ const pageAuth=()=>owner&&!location.hash.startsWith("#share/");
+ const cached=(v,auth)=>{const item=images.get(cacheKey(v,auth));return item&&item.until>Date.now()+60000?item.url:""};
+ let mediaEpoch=0, mediaTimer=0, mediaRunning=false;
+ const mediaQueue=new Map(),observed=new WeakSet();
+ function imageURL(v){return mediaPath(v)?(cached(v,pageAuth())||pendingArt+v):v}
+ async function signPaths(paths,auth=false){
+  const epoch=mediaEpoch,unique=[...new Set(paths)].filter(v=>mediaPath(v)&&!cached(v,auth));
+  for(let i=0;i<unique.length;i+=50){
+   const chunk=unique.slice(i,i+50),wanted=new Set(chunk);
+   if(epoch!==mediaEpoch||auth&&!owner)return;
    try{
     const rows=await request("/storage/v1/object/sign/yh-private",{method:"POST",auth,body:{paths:chunk.map(v=>v.slice(11)),expiresIn:3600}});
-    for(const row of rows||[]){let u=row.signedURL||row.signedUrl;if(!u)continue;const url=u.startsWith("https://")?u:PROJECT+"/storage/v1"+(u.startsWith("/")?u:"/"+u);if(url.startsWith(PROJECT+"/"))images.set("yh-private/"+row.path,{url,until:Date.now()+3500000});}
+    if(epoch!==mediaEpoch||auth&&!owner)return;
+    for(const row of rows||[]){
+     const path="yh-private/"+row.path;let u=row.signedURL||row.signedUrl;
+     if(!wanted.has(path)||typeof u!=="string"||!u)continue;
+     const url=u.startsWith("https://")?u:PROJECT+"/storage/v1"+(u.startsWith("/")?u:"/"+u);
+     if(url.startsWith(PROJECT+"/"))images.set(cacheKey(path,auth),{url,until:Date.now()+3500000});
+    }
    }catch(e){console.warn("YH media access",e.message)}
   }
+ }
+ async function hydrate(data,auth=false){await signPaths([...collect(data)],auth)}
+ function pendingRef(img){
+  const src=img.getAttribute("src")||"";
+  if(!src.startsWith(pendingArt))return "";
+  const ref=src.slice(pendingArt.length);return mediaPath(ref)?ref:"";
+ }
+ function resolveImage(img,ref,auth){
+  if(!img.isConnected||pendingRef(img)!==ref||pageAuth()!==auth)return;
+  const url=cached(ref,auth);
+  if(url){img.removeAttribute("data-yh-pending");img.src=url;}
+  else{img.setAttribute("data-yh-pending","failed");img.title="圖片暫時無法載入，重新整理後再試";img.alt=img.alt||"圖片暫時無法載入";}
+ }
+ function enqueueMedia(img){
+  const ref=pendingRef(img);if(!ref||!img.isConnected)return;
+  const auth=pageAuth();
+  if(cached(ref,auth)){resolveImage(img,ref,auth);return}
+  const key=cacheKey(ref,auth);
+  let entry=mediaQueue.get(key);
+  if(!entry){entry={ref,auth,nodes:new Set()};mediaQueue.set(key,entry)}
+  entry.nodes.add(img);
+  if(!mediaTimer&&!mediaRunning)mediaTimer=setTimeout(flushMedia,0);
+ }
+ async function flushMedia(){
+  mediaTimer=0;if(mediaRunning)return;mediaRunning=true;
+  try{
+   while(mediaQueue.size){
+    const epoch=mediaEpoch,items=[...mediaQueue.values()];mediaQueue.clear();
+    const live=items.filter(x=>x.auth===pageAuth()&&[...x.nodes].some(img=>img.isConnected&&pendingRef(img)===x.ref));
+    const auth=pageAuth();await signPaths(live.map(x=>x.ref),auth);
+    if(epoch!==mediaEpoch)continue;
+    for(const x of live)for(const img of x.nodes)resolveImage(img,x.ref,x.auth);
+   }
+  }finally{mediaRunning=false;if(mediaQueue.size&&!mediaTimer)mediaTimer=setTimeout(flushMedia,0)}
+ }
+ // Native lazy-loading is retained. For uncached images, wait until near the
+ // viewport before requesting a signed URL; non-lazy cover/profile art is eager.
+ const lazyObserver=typeof IntersectionObserver!=="undefined"?new IntersectionObserver(entries=>{
+  for(const e of entries)if(e.isIntersecting){lazyObserver.unobserve(e.target);enqueueMedia(e.target)}
+ },{rootMargin:"240px 0px"}):null;
+ function scanImage(img){
+  if(observed.has(img)||!pendingRef(img))return;observed.add(img);
+  img.setAttribute("data-yh-pending","loading");img.decoding="async";
+  if(img.getAttribute("loading")==="lazy"&&lazyObserver)lazyObserver.observe(img);
+  else enqueueMedia(img);
+ }
+ function scanMedia(node){
+  if(node.nodeType!==1)return;
+  if(node.matches("img"))scanImage(node);
+  node.querySelectorAll("img").forEach(scanImage);
+ }
+ if(typeof MutationObserver!=="undefined"){
+  const mediaObserver=new MutationObserver(records=>{
+   for(const r of records){for(const node of r.addedNodes)scanMedia(node);
+    if(lazyObserver)for(const node of r.removedNodes)if(node.nodeType===1){if(node.matches("img"))lazyObserver.unobserve(node);node.querySelectorAll("img").forEach(img=>lazyObserver.unobserve(img))}
+   }
+  });
+  mediaObserver.observe(document.body,{childList:true,subtree:true});scanMedia(document.body);
  }
  async function upload(file){
   if(!owner)throw Error("請先登入");
@@ -1672,7 +1756,7 @@ const YHCloud=(()=>{
   return visit(d);
  }
  function keep(s){session=s;try{sessionStorage.setItem(SESSION,JSON.stringify(s))}catch{}}
- function clear(){session=null;owner=false;version=null;orders=[];activeOrder=null;published=null;images.clear();shared=null;sharedToken="";try{sessionStorage.removeItem(SESSION)}catch{}}
+ function clear(){session=null;owner=false;version=null;orders=[];activeOrder=null;published=null;images.clear();mediaEpoch++;mediaQueue.clear();if(mediaTimer){clearTimeout(mediaTimer);mediaTimer=0}shared=null;sharedToken="";try{sessionStorage.removeItem(SESSION)}catch{}}
  async function request(path,{method="GET",body,auth=false,headers={}}={}){
   if(auth)await token();
   const h={apikey:KEY,"Content-Type":"application/json",...headers};if(auth)h.Authorization="Bearer "+session.access_token;
@@ -1694,12 +1778,12 @@ const YHCloud=(()=>{
  async function loadPublic(){
   const rows=await request("/rest/v1/yh_site_content?id=eq.public&select=payload");
   publicReady=!!rows?.[0]&&safeData(rows[0].payload);
-  published=publicReady?rows[0].payload:null;replaceData(published||blank);await hydrate(window.YH_DATA);
+  published=publicReady?rows[0].payload:null;replaceData(published||blank);
  }
  async function loadDraft(){
   const rows=await request("/rest/v1/yh_site_content?id=eq.draft&select=payload,updated_at",{auth:true});
   const row=rows?.[0];if(row&&!safeData(row.payload))throw Error("草稿格式不符，請勿覆寫");
-  version=row?.updated_at||null;replaceData(row?row.payload:blank);await hydrate(window.YH_DATA,true);await loadOrders();
+  version=row?.updated_at||null;replaceData(row?row.payload:blank);await loadOrders();
  }
  async function init(){
   try{const raw=sessionStorage.getItem(SESSION);session=raw?JSON.parse(raw):null}catch{}
@@ -1776,7 +1860,7 @@ const YHCloud=(()=>{
  }
  function closedShare(){return '<section class="cloud-login"><h1>委託資料無法閱覽</h1><p>此連結不存在、已撤銷或暫時無法連線。</p><a href="#cover">返回網站</a></section>'}
  async function refreshShare(t){
-  try{const x=await request("/rest/v1/rpc/yh_read_commission",{method:"POST",body:{p_token:t}});if(sharedToken!==t)return;shared=x&&safeData(x.data)&&x.draft&&Array.isArray(x.draft.selected)?x:null;if(shared)await hydrate(shared.data)}
+  try{const x=await request("/rest/v1/rpc/yh_read_commission",{method:"POST",body:{p_token:t}});if(sharedToken!==t)return;shared=x&&safeData(x.data)&&x.draft&&Array.isArray(x.draft.selected)?x:null}
   catch{if(sharedToken===t)shared=null}
   finally{if(sharedToken===t){sharedLoading=false;if(hash().startsWith("share/"+t))render()}}
  }
@@ -1805,7 +1889,7 @@ const YHCloud=(()=>{
   try{const pack=JSON.parse(await f.text()),d=onlyStory?applyStoryUpdate(window.YH_DATA,pack):pack;
    if(!safeData(d))throw Error("不是可用的 YH 資料檔");
    if(!onlyStory){d.album=d.album.filter(x=>!x.placeholder||x.image);d.outfits=d.outfits.filter(x=>!x.placeholder||x.image);}
-   yhSocialDefaults(d);await saveDraft(d);replaceData(d);await hydrate(d,true);YHAdmin.reset();status=onlyStory?"主線故事與章節時間線已更新至私人草稿，其他資料保留。":"已匯入私人草稿。";
+   yhSocialDefaults(d);await saveDraft(d);replaceData(d);YHAdmin.reset();status=onlyStory?"主線故事與章節時間線已更新至私人草稿，其他資料保留。":"已匯入私人草稿。";
   }catch(err){status="匯入失敗："+err.message}finally{busy=false;render()}
  }
  async function click(e){
@@ -1827,7 +1911,7 @@ const YHCloud=(()=>{
   }catch(err){status="操作失敗："+err.message;alert(status)}finally{busy=false;render()}
  }
  setInterval(()=>{if(hash().startsWith("share/")&&sharedToken)refreshShare(sharedToken)},30000);
- setInterval(()=>{if(ready&&!hash().startsWith("share/"))hydrate(window.YH_DATA,owner)},300000);
+ // No all-site image prefetch timer: navigation and viewport determine load.
  addEventListener("hashchange",()=>{if(!hash().startsWith("share/")){sharedToken="";shared=null;sharedLoading=false}});
  return {get ready(){return ready},get owner(){return owner},get publicReady(){return publicReady},get busy(){return busy},get orderCount(){return orders.length},init,loginView,waitView,closedView,controls,saveDraft,submit,change,click,imageURL,upload,sharedView,orderList};
 })();
@@ -1872,7 +1956,7 @@ const YHAdmin=(()=>{
    return '';
   }
   if(v&&typeof v==="object")return '<fieldset><legend>'+l+'</legend><div class="admin-fields">'+Object.entries(v).map(([n,x])=>formField(x,[...p,n],g,n)).join("")+'</div></fieldset>';
-  if(k==="image"||k==="folderImage")return '<div class="admin-field admin-image-field"><span>'+l+'</span><div class="admin-image-preview">'+(v?'<img src="'+e(YHCloud.imageURL(v))+'" alt="圖片預覽">':'<span>尚未放入圖片</span>')+'</div><label class="admin-upload">選擇圖片<input type="file" accept="image/png,image/jpeg,image/webp,image/gif" data-yh-upload="'+pathstr(p)+'"></label><button type="button" data-yh-clear="'+pathstr(p)+'">移除圖片</button><small>單張上限 20 MB；上傳後請按儲存修改。</small></div>';
+  if(k==="image"||k==="folderImage")return '<div class="admin-field admin-image-field"><span>'+l+'</span><div class="admin-image-preview">'+(v?'<img src="'+e(YHCloud.imageURL(v))+'" alt="圖片預覽">':'<span>尚未放入圖片</span>')+'</div><label class="admin-upload">選擇圖片<input type="file" accept="image/png,image/jpeg,image/webp,image/gif" data-yh-upload="'+pathstr(p)+'"></label><button type="button" data-yh-clear="'+pathstr(p)+'">移除圖片</button><small>單張上限 20 MB；上傳後請按儲存修改。</small><details class="admin-github-image"><summary>使用 GitHub 公開圖片</summary><label>圖片路徑<input type="text" data-yh-github-path placeholder="assets/cover.jpg" value="'+e(typeof v==="string"&&v.startsWith("assets/")?v:"")+'"></label><small>僅限已上傳到 YH 專案 assets/ 資料夾的公開圖片。原檔會公開可見。</small><button type="button" data-yh-github="'+pathstr(p)+'">套用此路徑</button></details></div>';
   let choices=k==="tone"?["gold","purple","cream"]:k==="source"?["委託","免服","批發服設"]:k==="category"&&g==="album"?["柳丹泰","韓奕煐","雙人","其他"]:k==="category"&&g==="outfits"?["柳丹泰","韓奕煐"]:k==="category"&&g==="timeline"?["couple","dantae","yeyoung","hanhwan","aoliu","other"]:k==="category"&&g==="socialPosts"?["dantae","yeyoung"]:k==="kind"&&g==="socialPosts"?["post","highlight"]:null;
   if(choices)return '<label class="admin-field"><span>'+l+'</span><select'+a+'>'+choices.map(x=>'<option '+(v===x?"selected":"")+' value="'+e(x)+'">'+e(({gold:"淡金",purple:"淡紫",cream:"奶油白",couple:"柳韓",dantae:"丹泰",yeyoung:"奕煐",hanhwan:"韓煥",aoliu:"奧柳",other:"其他",post:"貼文",highlight:"精選動態"})[x]||x)+'</option>').join("")+'</select></label>';
   if(typeof v==="boolean")return '<label class="admin-check"><input type="checkbox"'+a+(v?" checked":"")+"> "+l+"</label>";
@@ -1940,6 +2024,7 @@ const YHAdmin=(()=>{
  async function change(ev){
   if(!YHCloud.owner||saving||YHCloud.busy)return;
   const el=ev.target;
+  if(el.hasAttribute("data-yh-github-path")){el.setCustomValidity("");return}
   if(el.hasAttribute("data-yh-inline-select")){if(ev.type!=="change")return;const n=el.value;if(n!==""){const r=frontRecords(hash())[+n];if(r)open(r,true)}return}
   if(el.hasAttribute("data-yh-field")&&draft){const p=JSON.parse(el.dataset.yhField);const old=get(draft,p);if(["image","folderImage"].includes(p.at(-1))&&!imageSafe(el.value)){el.setCustomValidity("請使用 assets/ 相對路徑或上傳圖片");return}el.setCustomValidity("");set(draft,p,el.type==="checkbox"?el.checked:typeof old==="number"?Number(el.value):el.value);return}
   if(el.hasAttribute("data-yh-variants-upload")&&draft&&hasVariants(selection?.g)){
@@ -1959,7 +2044,7 @@ const YHAdmin=(()=>{
  function saveList(next){if(!write(orders,next)){notice="委託單儲存失敗，請檢查儲存空間。";render();return false}list=next;return true}
  async function click(ev){
   if(!YHCloud.owner||saving||YHCloud.busy)return;
-  const el=ev.target.closest("[data-yh-action],[data-yh-open],[data-yh-delete],[data-yh-clear],[data-yh-order],[data-yh-variant-move],[data-yh-variant-cover],[data-yh-variant-remove]");if(!el)return;ev.preventDefault();if(el.dataset.yhOrder||["save-commission","update-commission"].includes(el.dataset.yhAction))return;
+  const el=ev.target.closest("[data-yh-action],[data-yh-open],[data-yh-delete],[data-yh-clear],[data-yh-github],[data-yh-order],[data-yh-variant-move],[data-yh-variant-cover],[data-yh-variant-remove]");if(!el)return;ev.preventDefault();if(el.dataset.yhOrder||["save-commission","update-commission"].includes(el.dataset.yhAction))return;
   const g=hash().split("/")[1],action=el.dataset.yhAction;
   if(draft&&hasVariants(selection?.g)&&Array.isArray(draft.variants)){
    const a=draft.variants;
@@ -1968,6 +2053,11 @@ const YHAdmin=(()=>{
    if(el.hasAttribute("data-yh-variant-cover")){const i=Number(el.dataset.yhVariantCover);if(a[i]){const prior=draft.image;draft.image=a[i].image;if("placeholder" in draft)draft.placeholder=false;if(prior)a[i]={image:prior};else a.splice(i,1)}render();return}
   }
   if(el.hasAttribute("data-yh-open"))return open(records(g)[+el.dataset.yhOpen]);
+  if(el.hasAttribute("data-yh-github")&&draft){
+   const input=el.closest(".admin-image-field").querySelector("[data-yh-github-path]"),value=input.value.trim();
+   if(!/^assets\/(?:[A-Za-z0-9_\-]+\/)*[A-Za-z0-9_\-]+\.(?:png|jpe?g|webp|gif)$/i.test(value)){input.setCustomValidity("請使用 assets/圖片檔名，例如 assets/cover.jpg（英數、底線或連字號）");input.reportValidity();return}
+   set(draft,JSON.parse(el.dataset.yhGithub),value);if("placeholder" in draft)draft.placeholder=false;notice="已套用 GitHub 公開圖片路徑，請確認圖片預覽後儲存修改。";render();return
+  }
   if(el.hasAttribute("data-yh-clear")&&draft){set(draft,JSON.parse(el.dataset.yhClear),"");render();return}
   if(el.hasAttribute("data-yh-delete")){const r=records(g)[+el.dataset.yhDelete];if(!r||!confirm("確定刪除「"+r.label+"」？"))return;const a=get(window.YH_DATA,r.p.slice(0,-1)),i=r.p.at(-1),removed=a.splice(i,1);saving=true;try{await YHCloud.saveDraft(window.YH_DATA);notice="已刪除。";selection=null}catch(err){a.splice(i,0,...removed);notice="刪除失敗："+err.message}finally{saving=false;render()}return}
   if(el.dataset.yhOrder){const i=+el.dataset.index,x=list[i],a=clone(list);if(!x)return;switch(el.dataset.yhOrder){case "load":activeOrder=x.id;commissionDraft=clone(x.draft);commissionSave();go("ref/commission");return;case "copy":a.push({...clone(x),id:uid(),name:x.name+"（副本）",revoked:false});break;case "revoke":if(!confirm("撤銷這張本機委託單的閱覽？"))return;a[i].revoked=true;break;case "view":go("commission-local/"+x.id+"/one");return}saveList(a);render();return}
