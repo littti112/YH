@@ -1,5 +1,6 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f7f3e9"><title>YH · 柳韓檔案館</title><style>:root{--ink:#454550;--paper:#fff;--cream:#f7f3e9;--gold:#f4e6b5;--purple:#e1d9f2;--stroke:1px;--line:var(--stroke) solid var(--ink);--inner-radius:2px;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;color:var(--ink);background:var(--cream);font-size:16px}*{box-sizing:border-box}body{margin:0;background-image:radial-gradient(#d9d0bf 1px,transparent 1px);background-size:20px 20px}button,input{font:inherit;color:inherit}button,a{ -webkit-tap-highlight-color:transparent}button{cursor:pointer}a{color:inherit;text-decoration:none}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #7966a2;outline-offset:3px}button:disabled{opacity:.35;cursor:default}[hidden]{display:none!important}.desktop{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:clamp(14px,5vw,64px) clamp(12px,5vw,60px);gap:17px}.window{width:min(100%,1080px);min-width:0;background:white;border:var(--line);border-radius:17px;box-shadow:7px 7px 0 var(--ink);overflow:hidden;transition:width .2s}.window.expanded{width:100%}.toolbar{display:flex;gap:12px;align-items:center;background:var(--cream);border-bottom:var(--line);padding:14px 18px;min-height:68px}.brand{font-size:clamp(14px,2.1vw,22px);font-weight:800;white-space:nowrap;letter-spacing:-.06em}.brand-star{display:inline-block;width:1.02em;height:1.02em;vertical-align:-.12em;overflow:visible;flex:none}.brand-star path,.magnify circle,.magnify path{stroke:currentColor;stroke-width:var(--stroke);stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}.history,.controls{display:flex;gap:5px;align-items:center}.icon{height:32px;min-width:32px;border:var(--line);background:white;border-radius:var(--inner-radius);font-size:22px;line-height:1;padding:0 5px;font-weight:700}.history .icon{border:0;background:transparent;font-size:25px}.icon:hover:not(:disabled){background:var(--gold)}.search{flex:1;min-width:70px;display:flex;align-items:center;gap:9px;border:var(--line);border-radius:var(--inner-radius);background:white;padding:5px 9px;margin:0}.search input{border:0;background:transparent;width:100%;min-width:0;outline:none;font-size:14px}.magnify{display:block;width:17px;height:17px;flex:none;overflow:visible}.desktop-footer{display:flex;justify-content:space-between;width:min(100%,1080px);font-size:12px;color:#6f6971;gap:10px}.content{padding:clamp(15px,3vw,36px);min-height:460px;max-height:72svh;overflow:auto;scrollbar-color:#b7aec4 #faf8f3}.cover{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,3vw,32px);position:relative;padding:4px 7px 58px;align-items:start;min-height:0}.cover .artframe:nth-child(2){margin-top:clamp(25px,5vw,65px)}.artframe{border:var(--line);overflow:hidden;position:relative;background:var(--tone,var(--cream));min-width:0}.artframe img{width:100%;height:100%;display:block;object-fit:contain}.cover .artframe{aspect-ratio:4/5;max-height:48svh;border-radius:var(--inner-radius)}.gold{--tone:var(--gold)}.purple{--tone:var(--purple)}.cream{--tone:var(--cream)}.placeholder{height:100%;min-height:100px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:12px;color:var(--ink);background:repeating-linear-gradient(135deg,transparent,transparent 22px,#ffffff45 22px,#ffffff45 23px)}.placeholder .photoicon{width:56px;height:45px;border:var(--stroke) solid currentColor;border-radius:6px;position:relative;opacity:.6;overflow:hidden}.photoicon:before{content:"";position:absolute;width:9px;height:9px;border:var(--stroke) solid currentColor;border-radius:50%;top:7px;left:8px}.photoicon:after{content:"";position:absolute;width:35px;height:35px;transform:rotate(45deg);border:var(--stroke) solid currentColor;left:16px;top:23px}.placeholder strong{font-size:clamp(13px,1.9vw,19px);letter-spacing:.07em}.placeholder small{font-size:12px;opacity:.7}.start{position:absolute;bottom:0;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:15px;border:var(--line);border-radius:var(--inner-radius);padding:10px 24px;font-weight:800;letter-spacing:.14em;background:white;box-shadow:3px 3px 0 var(--ink)}.start:hover{background:var(--gold);transform:translate(-50%,-2px)}#tabs{display:flex;border-bottom:var(--line);padding:0 20px;gap:8px}#tabs a{flex:1;text-align:center;padding:20px 0 16px;position:relative;font-weight:850;font-size:clamp(13px,2.5vw,26px);letter-spacing:.06em}#tabs a[aria-current=page]:after{content:"";position:absolute;bottom:-2px;left:10%;width:80%;height:2px;border-radius:0;background:var(--ink)}#tabs a:hover{background:var(--cream)}.folders{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2.5vw,28px)}.folder{border:var(--line);border-radius:6px;background:var(--tone);padding:clamp(15px,3vw,34px);min-height:clamp(140px,25vw,290px);display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:20px;text-align:left;box-shadow:3px 4px 0 var(--ink);transition:transform .15s}.folder:hover{transform:translate(-2px,-3px);box-shadow:5px 7px 0 var(--ink)}.folder strong{font-size:clamp(17px,3.1vw,35px);font-weight:900;letter-spacing:-.035em;line-height:1.05}.folder.wide{grid-column:1/-1;min-height:0;flex-direction:row;justify-content:flex-start;align-items:center;gap:clamp(12px,4vw,40px);padding-block:18px}.folder-art{width:clamp(65px,13vw,145px);height:auto;aspect-ratio:1.35;object-fit:contain}.folder.wide .folder-art{width:clamp(58px,9vw,100px)}.folder-drawing{display:block;position:relative;width:clamp(65px,13vw,145px);aspect-ratio:1.4;border:var(--line);border-radius:12px;background:white;margin-top:15px}.folder-drawing:before{content:"";position:absolute;width:40%;height:15px;left:-2px;top:-16px;border:var(--line);border-bottom:0;border-radius:8px 8px 0 0;background:white}.folder-drawing:after{content:"♡";position:absolute;inset:18% 25%;border:var(--line);background:var(--tone);border-radius:5px;display:grid;place-items:center;font-size:clamp(18px,4vw,40px)}.wide .folder-drawing{width:clamp(58px,9vw,100px)}.wide .folder-drawing:after{content:none}.page-title{display:flex;gap:12px;align-items:center;margin:0 0 20px}.page-title h1{font-size:clamp(22px,4vw,36px);margin:0;line-height:1.2}.back-link{display:inline-block;border:var(--line);border-radius:var(--inner-radius);padding:6px 10px;font-weight:700;background:white}.profile{display:grid;grid-template-columns: minmax(0,2fr) minmax(0,3fr);gap:25px}.profile .artframe{aspect-ratio:3/4;border-radius:var(--inner-radius)}.profile h2{font-size:25px;margin:0 0 5px}.profile p,.article p{line-height:1.85;white-space:pre-line;overflow-wrap:anywhere}.facts{display:grid;grid-template-columns:auto 1fr;gap:10px 20px;padding:16px;border:var(--line);border-radius:var(--inner-radius);background:var(--tone)}.facts dt{font-weight:700}.facts dd{margin:0}.subsection{margin-top:24px;border-top:1px solid #d5d0d6;padding-top:16px}.subsection h3{font-size:17px;margin:0}.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}.chip{padding:7px 13px;border:var(--line);border-radius:var(--inner-radius);background:white}.chip.active{background:var(--gold);font-weight:700}.entries{display:grid;gap:12px}.entry{display:block;border:var(--line);border-radius:var(--inner-radius);background:var(--cream);padding:17px}.entry:hover{background:var(--purple)}.entry h2{margin:4px 0;font-size:21px}.entry p{margin:5px 0;line-height:1.6}.meta{font-size:13px;color:#716b74}.timeline{border-left:var(--line);margin-left:10px;padding-left:20px}.timeline .entry{position:relative}.timeline .entry:before{content:"";width:11px;height:11px;border:var(--line);background:var(--gold);border-radius:50%;position:absolute;left:-29px;top:20px}.masonry{columns:3 180px;column-gap:16px}.tile{display:block;width:100%;break-inside:avoid;margin:0 0 17px;text-align:left;border:0;padding:0;background:transparent}.tile .artframe{border-radius:var(--inner-radius);aspect-ratio:var(--ratio,4/5)}.tile .artframe:has(img){aspect-ratio:auto}.tile .artframe img{height:auto}.tile strong{display:block;margin:7px 0 2px}.outfits{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px}.outfits .tile{margin:0}.empty{padding:28px;border:var(--stroke) dashed #ada4b1;border-radius:var(--inner-radius);text-align:center;line-height:1.8}.article{max-width:760px;margin:0 auto}.article h1{font-size:30px}.article .artframe{aspect-ratio:3/4;max-width:360px;margin:16px auto}.collapsed .content,.collapsed #tabs{display:none!important}dialog{width:min(90vw,680px);max-height:86svh;border:var(--line);padding:0;border-radius:12px;box-shadow:6px 6px 0 var(--ink);color:var(--ink);background:white}dialog::backdrop{background:#45455080}.dialog-head{display:flex;justify-content:space-between;align-items:center;background:var(--cream);border-bottom:var(--line);padding:10px 16px;font-weight:bold}#modalBody{padding:18px}#modalBody .artframe{height:min(50vh,440px);border-radius:var(--inner-radius)}.fade{animation:appear .23s ease-out}@keyframes appear{from{opacity:.4;transform:translateY(5px)}to{opacity:1;transform:none}}@media(max-width:600px){.desktop{padding:14px 10px 24px;justify-content:center}.window{border-radius:12px;box-shadow:4px 4px 0 var(--ink)}.toolbar{gap:6px;padding:9px 8px;flex-wrap:wrap;min-height:0}.brand{flex:1;font-size:17px}.search{order:5;flex-basis:100%}.icon{height:29px;min-width:29px;font-size:19px}.history{gap:1px}.history .icon{min-width:25px;padding:0;font-size:22px}.controls{gap:3px}#tabs{padding:0 5px;gap:0}#tabs a{font-size:clamp(11px,3.4vw,17px);padding:16px 0 12px}.content{max-height:76svh;min-height:0;padding:14px}.cover{padding:4px 0 62px;gap:10px}.cover .artframe{aspect-ratio:3/4;max-height:none}.cover .artframe:nth-child(2){margin-top:24px}.folder{min-height:175px;padding:16px 12px;gap:20px}.folder strong{font-size:clamp(16px,4.6vw,23px)}.folder.wide{min-height:86px}.folders{gap:14px}.profile{grid-template-columns:1fr;gap:17px}.profile .artframe{max-height:310px}.masonry{columns:2 110px;column-gap:12px}.outfits{grid-template-columns:1fr 1fr}.desktop-footer{font-size:11px}.placeholder .photoicon{width:39px;height:32px}.photoicon:after{width:26px;height:26px;left:12px;top:17px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff"><meta name="referrer" content="no-referrer"><title>YH · 柳韓檔案館</title><style>
+:root{--ink:#454550;--paper:#fff;--cream:#f7f3e9;--gold:#f4e6b5;--purple:#e1d9f2;--stroke:1px;--line:var(--stroke) solid var(--ink);--inner-radius:2px;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;color:var(--ink);background:var(--cream);font-size:16px}*{box-sizing:border-box}body{margin:0;background-image:radial-gradient(#d9d0bf 1px,transparent 1px);background-size:20px 20px}button,input{font:inherit;color:inherit}button,a{ -webkit-tap-highlight-color:transparent}button{cursor:pointer}a{color:inherit;text-decoration:none}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #7966a2;outline-offset:3px}button:disabled{opacity:.35;cursor:default}[hidden]{display:none!important}.desktop{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:clamp(14px,5vw,64px) clamp(12px,5vw,60px);gap:17px}.window{width:min(100%,1080px);min-width:0;background:white;border:var(--line);border-radius:17px;box-shadow:7px 7px 0 var(--ink);overflow:hidden;transition:width .2s}.window.expanded{width:100%}.toolbar{display:flex;gap:12px;align-items:center;background:var(--cream);border-bottom:var(--line);padding:14px 18px;min-height:68px}.brand{font-size:clamp(14px,2.1vw,22px);font-weight:800;white-space:nowrap;letter-spacing:-.06em}.brand-star{display:inline-block;width:1.02em;height:1.02em;vertical-align:-.12em;overflow:visible;flex:none}.brand-star path,.magnify circle,.magnify path{stroke:currentColor;stroke-width:var(--stroke);stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}.history,.controls{display:flex;gap:5px;align-items:center}.icon{height:32px;min-width:32px;border:var(--line);background:white;border-radius:var(--inner-radius);font-size:22px;line-height:1;padding:0 5px;font-weight:700}.history .icon{border:0;background:transparent;font-size:25px}.icon:hover:not(:disabled){background:var(--gold)}.search{flex:1;min-width:70px;display:flex;align-items:center;gap:9px;border:var(--line);border-radius:var(--inner-radius);background:white;padding:5px 9px;margin:0}.search input{border:0;background:transparent;width:100%;min-width:0;outline:none;font-size:14px}.magnify{display:block;width:17px;height:17px;flex:none;overflow:visible}.desktop-footer{display:flex;justify-content:space-between;width:min(100%,1080px);font-size:12px;color:#6f6971;gap:10px}.content{padding:clamp(15px,3vw,36px);min-height:460px;max-height:72svh;overflow:auto;scrollbar-color:#b7aec4 #faf8f3}.cover{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,3vw,32px);position:relative;padding:4px 7px 58px;align-items:start;min-height:0}.cover .artframe:nth-child(2){margin-top:clamp(25px,5vw,65px)}.artframe{border:var(--line);overflow:hidden;position:relative;background:var(--tone,var(--cream));min-width:0}.artframe img{width:100%;height:100%;display:block;object-fit:contain}.cover .artframe{aspect-ratio:4/5;max-height:48svh;border-radius:var(--inner-radius)}.gold{--tone:var(--gold)}.purple{--tone:var(--purple)}.cream{--tone:var(--cream)}.placeholder{height:100%;min-height:100px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:12px;color:var(--ink);background:repeating-linear-gradient(135deg,transparent,transparent 22px,#ffffff45 22px,#ffffff45 23px)}.placeholder .photoicon{width:56px;height:45px;border:var(--stroke) solid currentColor;border-radius:6px;position:relative;opacity:.6;overflow:hidden}.photoicon:before{content:"";position:absolute;width:9px;height:9px;border:var(--stroke) solid currentColor;border-radius:50%;top:7px;left:8px}.photoicon:after{content:"";position:absolute;width:35px;height:35px;transform:rotate(45deg);border:var(--stroke) solid currentColor;left:16px;top:23px}.placeholder strong{font-size:clamp(13px,1.9vw,19px);letter-spacing:.07em}.placeholder small{font-size:12px;opacity:.7}.start{position:absolute;bottom:0;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:15px;border:var(--line);border-radius:var(--inner-radius);padding:10px 24px;font-weight:800;letter-spacing:.14em;background:white;box-shadow:3px 3px 0 var(--ink)}.start:hover{background:var(--gold);transform:translate(-50%,-2px)}#tabs{display:flex;border-bottom:var(--line);padding:0 20px;gap:8px}#tabs a{flex:1;text-align:center;padding:20px 0 16px;position:relative;font-weight:850;font-size:clamp(13px,2.5vw,26px);letter-spacing:.06em}#tabs a[aria-current=page]:after{content:"";position:absolute;bottom:-2px;left:10%;width:80%;height:2px;border-radius:0;background:var(--ink)}#tabs a:hover{background:var(--cream)}.folders{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2.5vw,28px)}.folder{border:var(--line);border-radius:6px;background:var(--tone);padding:clamp(15px,3vw,34px);min-height:clamp(140px,25vw,290px);display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:20px;text-align:left;box-shadow:3px 4px 0 var(--ink);transition:transform .15s}.folder:hover{transform:translate(-2px,-3px);box-shadow:5px 7px 0 var(--ink)}.folder strong{font-size:clamp(17px,3.1vw,35px);font-weight:900;letter-spacing:-.035em;line-height:1.05}.folder.wide{grid-column:1/-1;min-height:0;flex-direction:row;justify-content:flex-start;align-items:center;gap:clamp(12px,4vw,40px);padding-block:18px}.folder-art{width:clamp(65px,13vw,145px);height:auto;aspect-ratio:1.35;object-fit:contain}.folder.wide .folder-art{width:clamp(58px,9vw,100px)}.folder-drawing{display:block;position:relative;width:clamp(65px,13vw,145px);aspect-ratio:1.4;border:var(--line);border-radius:12px;background:white;margin-top:15px}.folder-drawing:before{content:"";position:absolute;width:40%;height:15px;left:-2px;top:-16px;border:var(--line);border-bottom:0;border-radius:8px 8px 0 0;background:white}.folder-drawing:after{content:"♡";position:absolute;inset:18% 25%;border:var(--line);background:var(--tone);border-radius:5px;display:grid;place-items:center;font-size:clamp(18px,4vw,40px)}.wide .folder-drawing{width:clamp(58px,9vw,100px)}.wide .folder-drawing:after{content:none}.page-title{display:flex;gap:12px;align-items:center;margin:0 0 20px}.page-title h1{font-size:clamp(22px,4vw,36px);margin:0;line-height:1.2}.back-link{display:inline-block;border:var(--line);border-radius:var(--inner-radius);padding:6px 10px;font-weight:700;background:white}.profile{display:grid;grid-template-columns: minmax(0,2fr) minmax(0,3fr);gap:25px}.profile .artframe{aspect-ratio:3/4;border-radius:var(--inner-radius)}.profile h2{font-size:25px;margin:0 0 5px}.profile p,.article p{line-height:1.85;white-space:pre-line;overflow-wrap:anywhere}.facts{display:grid;grid-template-columns:auto 1fr;gap:10px 20px;padding:16px;border:var(--line);border-radius:var(--inner-radius);background:var(--tone)}.facts dt{font-weight:700}.facts dd{margin:0}.subsection{margin-top:24px;border-top:1px solid #d5d0d6;padding-top:16px}.subsection h3{font-size:17px;margin:0}.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}.chip{padding:7px 13px;border:var(--line);border-radius:var(--inner-radius);background:white}.chip.active{background:var(--gold);font-weight:700}.entries{display:grid;gap:12px}.entry{display:block;border:var(--line);border-radius:var(--inner-radius);background:var(--cream);padding:17px}.entry:hover{background:var(--purple)}.entry h2{margin:4px 0;font-size:21px}.entry p{margin:5px 0;line-height:1.6}.meta{font-size:13px;color:#716b74}.timeline{border-left:var(--line);margin-left:10px;padding-left:20px}.timeline .entry{position:relative}.timeline .entry:before{content:"";width:11px;height:11px;border:var(--line);background:var(--gold);border-radius:50%;position:absolute;left:-29px;top:20px}.masonry{columns:3 180px;column-gap:16px}.tile{display:block;width:100%;break-inside:avoid;margin:0 0 17px;text-align:left;border:0;padding:0;background:transparent}.tile .artframe{border-radius:var(--inner-radius);aspect-ratio:var(--ratio,4/5)}.tile .artframe:has(img){aspect-ratio:auto}.tile .artframe img{height:auto}.tile strong{display:block;margin:7px 0 2px}.outfits{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px}.outfits .tile{margin:0}.empty{padding:28px;border:var(--stroke) dashed #ada4b1;border-radius:var(--inner-radius);text-align:center;line-height:1.8}.article{max-width:760px;margin:0 auto}.article h1{font-size:30px}.article .artframe{aspect-ratio:3/4;max-width:360px;margin:16px auto}.collapsed .content,.collapsed #tabs{display:none!important}dialog{width:min(90vw,680px);max-height:86svh;border:var(--line);padding:0;border-radius:12px;box-shadow:6px 6px 0 var(--ink);color:var(--ink);background:white}dialog::backdrop{background:#45455080}.dialog-head{display:flex;justify-content:space-between;align-items:center;background:var(--cream);border-bottom:var(--line);padding:10px 16px;font-weight:bold}#modalBody{padding:18px}#modalBody .artframe{height:min(50vh,440px);border-radius:var(--inner-radius)}.fade{animation:appear .23s ease-out}@keyframes appear{from{opacity:.4;transform:translateY(5px)}to{opacity:1;transform:none}}@media(max-width:600px){.desktop{padding:14px 10px 24px;justify-content:center}.window{border-radius:12px;box-shadow:4px 4px 0 var(--ink)}.toolbar{gap:6px;padding:9px 8px;flex-wrap:wrap;min-height:0}.brand{flex:1;font-size:17px}.search{order:5;flex-basis:100%}.icon{height:29px;min-width:29px;font-size:19px}.history{gap:1px}.history .icon{min-width:25px;padding:0;font-size:22px}.controls{gap:3px}#tabs{padding:0 5px;gap:0}#tabs a{font-size:clamp(11px,3.4vw,17px);padding:16px 0 12px}.content{max-height:76svh;min-height:0;padding:14px}.cover{padding:4px 0 62px;gap:10px}.cover .artframe{aspect-ratio:3/4;max-height:none}.cover .artframe:nth-child(2){margin-top:24px}.folder{min-height:175px;padding:16px 12px;gap:20px}.folder strong{font-size:clamp(16px,4.6vw,23px)}.folder.wide{min-height:86px}.folders{gap:14px}.profile{grid-template-columns:1fr;gap:17px}.profile .artframe{max-height:310px}.masonry{columns:2 110px;column-gap:12px}.outfits{grid-template-columns:1fr 1fr}.desktop-footer{font-size:11px}.placeholder .photoicon{width:39px;height:32px}.photoicon:after{width:26px;height:26px;left:12px;top:17px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 /* v0.1 revision: white desktop, reduced shadow, character handbook */
 :root{background:#fff;--window-shadow:3px 3px 0 rgba(69,69,80,.23)}
@@ -443,8 +444,10 @@ dialog.ref-dialog{width:min(92vw,760px);border-radius:8px;box-shadow:3px 4px 0 #
 .album-watermarked{position:relative;display:inline-block;max-width:100%;min-width:0;overflow:hidden;vertical-align:middle;}
 .album-watermarked:has(.album-placeholder){width:100%;}
 @media(max-width:720px){.album-frame::after{background-size:140.8px 96px;}.album-watermarked::after{background-size:176px 120px;}}
+
 </style></head>
-<body><main class="desktop"><section class="window" aria-label="YH 柳韓檔案館"><header class="toolbar"><div class="history" id="history" hidden><button id="back" class="icon" aria-label="上一頁">←</button><button id="forward" class="icon" aria-label="下一頁">→</button></div><a class="brand" href="#cover" aria-label="유한 𖤐 따뜻따뜻">유한 <svg class="brand-star" aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M12 2.5 17.9 20.7 2.5 9.45 21.5 9.45 6.1 20.7Z"/></svg> 따뜻따뜻</a><form id="searchForm" class="search"><svg class="magnify" aria-hidden="true" viewBox="0 0 22 22" fill="none"><circle cx="9.3" cy="9.3" r="6.1"/><path d="M13.7 13.7 19.4 19.4"/></svg><input id="searchInput" placeholder="搜尋檔案" aria-label="搜尋檔案" type="search"></form><div class="controls"><button class="icon" id="minimize" aria-label="收合視窗" title="收合視窗">−</button><button class="icon" id="maximize" aria-label="切換視窗大小" title="切換視窗大小">□</button><button class="icon" id="close" aria-label="返回封面" title="返回封面">×</button></div></header><nav id="tabs" aria-label="分頁" hidden></nav><section id="content" class="content" aria-live="polite"></section></section><footer class="desktop-footer"><span>YH © 따뜻따뜻</span><a id="adminEntry" hidden href="#admin">管理後台</a><span>유단태 ♡ 한예영</span></footer></main><dialog id="modal" aria-labelledby="dialogTitle"><div class="dialog-head"><span id="dialogTitle">ALBUM</span><button id="modalClose" class="icon" aria-label="關閉圖片">×</button></div><div id="modalBody"></div></dialog><script>window.YH_DATA = {
+<body><main class="desktop"><section class="window" aria-label="YH 柳韓檔案館"><header class="toolbar"><div class="history" id="history" hidden><button id="back" class="icon" aria-label="上一頁">←</button><button id="forward" class="icon" aria-label="下一頁">→</button></div><a class="brand" href="#cover" aria-label="유한 𖤐 따뜻따뜻">유한 <svg class="brand-star" aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M12 2.5 17.9 20.7 2.5 9.45 21.5 9.45 6.1 20.7Z"/></svg> 따뜻따뜻</a><form id="searchForm" class="search"><svg class="magnify" aria-hidden="true" viewBox="0 0 22 22" fill="none"><circle cx="9.3" cy="9.3" r="6.1"/><path d="M13.7 13.7 19.4 19.4"/></svg><input id="searchInput" placeholder="搜尋檔案" aria-label="搜尋檔案" type="search"></form><div class="controls"><button class="icon" id="minimize" aria-label="收合視窗" title="收合視窗">−</button><button class="icon" id="maximize" aria-label="切換視窗大小" title="切換視窗大小">□</button><button class="icon" id="close" aria-label="返回封面" title="返回封面">×</button></div></header><nav id="tabs" aria-label="分頁" hidden></nav><section id="content" class="content" aria-live="polite"></section></section><footer class="desktop-footer"><span>YH © 따뜻따뜻</span><a id="adminEntry" hidden href="#admin">管理後台</a><span>유단태 ♡ 한예영</span></footer></main><dialog id="modal" aria-labelledby="dialogTitle"><div class="dialog-head"><span id="dialogTitle">ALBUM</span><button id="modalClose" class="icon" aria-label="關閉圖片">×</button></div><div id="modalBody"></div></dialog><script>
+window.YH_DATA = {
   "cover": [
     {
       "name": "",
@@ -947,7 +950,9 @@ dialog.ref-dialog{width:min(92vw,760px);border-radius:8px;box-shadow:3px 4px 0 #
     }
   ]
 };
-</script><script>/* YH cloud staging: public client configuration only. No administrator secrets. */
+
+</script><script>
+/* YH cloud production: public client configuration only. No administrator secrets. */
 "use strict";
 const YHCloud=(()=>{
  const PROJECT="https://oujvyehosbqidomgzbsw.supabase.co";
@@ -957,16 +962,40 @@ const YHCloud=(()=>{
  const clone=x=>JSON.parse(JSON.stringify(x));
  const blank=clone(window.YH_DATA);
  let session=null,owner=false,ready=false,publicReady=false,version=null,busy=false,status="",refreshing=null;
+ let orders=[], shared=null, sharedToken="", sharedLoading=false, activeOrder=null, published=null;
+ const images=new Map();
+ const mediaPath=v=>typeof v==="string"&&/^yh-private\/[a-f0-9-]+\.(?:png|jpg|webp|gif)$/.test(v);
+ function collect(o,found=new Set()){if(o&&typeof o==="object")for(const [k,v] of Object.entries(o)){if(["image","folderImage"].includes(k)&&mediaPath(v))found.add(v);else if(typeof v==="object")collect(v,found)}return found}
+ function imageURL(v){return mediaPath(v)?(images.get(v)?.url||""):v}
+ async function hydrate(data,auth=false){
+  const paths=[...collect(data)].filter(v=>!images.has(v)||images.get(v).until<Date.now()+60000);
+  for(let i=0;i<paths.length;i+=50){
+   const chunk=paths.slice(i,i+50);
+   try{
+    const rows=await request("/storage/v1/object/sign/yh-private",{method:"POST",auth,body:{paths:chunk.map(v=>v.slice(11)),expiresIn:3600}});
+    for(const row of rows||[]){let u=row.signedURL||row.signedUrl;if(!u)continue;const url=u.startsWith("https://")?u:PROJECT+"/storage/v1"+(u.startsWith("/")?u:"/"+u);if(url.startsWith(PROJECT+"/"))images.set("yh-private/"+row.path,{url,until:Date.now()+3500000});}
+   }catch(e){console.warn("YH media access",e.message)}
+  }
+ }
+ async function upload(file){
+  if(!owner)throw Error("請先登入");
+  const ext={"image/png":"png","image/jpeg":"jpg","image/webp":"webp","image/gif":"gif"}[file.type];
+  if(!ext||file.size>20*1024*1024||!file.size)throw Error("請選擇 20 MB 以下的 PNG、JPG、WebP 或 GIF。");
+  const filename=crypto.randomUUID()+"."+ext, ref="yh-private/"+filename;
+  const r=await fetch(PROJECT+"/storage/v1/object/"+ref,{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+await token(),"Content-Type":file.type,"x-upsert":"false"},body:file});
+  if(!r.ok)throw Error("圖片上傳失敗（HTTP "+r.status+"）");
+  await hydrate({image:ref},true);return ref;
+ }
  const esc=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  function replaceData(data){for(const k of Object.keys(window.YH_DATA))delete window.YH_DATA[k];Object.assign(window.YH_DATA,clone(data))}
  function safeData(d){
   if(!d||!["cover","profiles","stories","timeline","daily","album","outfits","refs"].every(k=>Array.isArray(d[k]))||!["dantae","yeyoung","couple"].every(id=>d.profiles.some(p=>p.id===id&&Array.isArray(p.facts)&&Array.isArray(p.sections)))||!d.refGuide?.height||!d.refGuide?.characters?.dantae||!d.refGuide?.characters?.yeyoung||!d.refGuide?.styling?.dantae||!d.refGuide?.styling?.yeyoung||!d.wardrobes)return false;
   // Reject embedded HTML as property keys and unsafe external image sources.
-  const visit=o=>{if(!o||typeof o!=="object")return true;for(const [k,v] of Object.entries(o)){if(["__proto__","prototype","constructor"].includes(k))return false;if((k==="image"||k==="folderImage")&&(typeof v!=="string"||!(/^(?:assets\/[\w .\-\u0080-\uffff/]+|)$/).test(v)))return false;if(k==="id"&&typeof v==="string"&&!/^[a-zA-Z0-9_-]+$/.test(v))return false;if(k==="category"&&typeof v==="string"&&!["couple","dantae","yeyoung","hanhwan","other","柳丹泰","韓奕煐","雙人","其他"].includes(v))return false;if(!visit(v))return false}return true};
+  const visit=o=>{if(!o||typeof o!=="object")return true;for(const [k,v] of Object.entries(o)){if(["__proto__","prototype","constructor"].includes(k))return false;if((k==="image"||k==="folderImage")&&(typeof v!=="string"||!mediaPath(v)&&!(/^(?:assets\/[\w .\-\u0080-\uffff/]+|)$/).test(v)))return false;if(k==="id"&&typeof v==="string"&&!/^[a-zA-Z0-9_-]+$/.test(v))return false;if(k==="category"&&typeof v==="string"&&!["couple","dantae","yeyoung","hanhwan","other","柳丹泰","韓奕煐","雙人","其他"].includes(v))return false;if(!visit(v))return false}return true};
   return visit(d);
  }
  function keep(s){session=s;try{sessionStorage.setItem(SESSION,JSON.stringify(s))}catch{}}
- function clear(){session=null;owner=false;version=null;try{sessionStorage.removeItem(SESSION)}catch{}}
+ function clear(){session=null;owner=false;version=null;orders=[];activeOrder=null;published=null;images.clear();shared=null;sharedToken="";try{sessionStorage.removeItem(SESSION)}catch{}}
  async function request(path,{method="GET",body,auth=false,headers={}}={}){
   if(auth)await token();
   const h={apikey:KEY,"Content-Type":"application/json",...headers};if(auth)h.Authorization="Bearer "+session.access_token;
@@ -985,11 +1014,15 @@ const YHCloud=(()=>{
   const user=await request("/auth/v1/user",{auth:true});
   if(user.id!==OWNER){clear();throw Error("此帳號不是 YH 管理員");}owner=true;
  }
- async function loadPublic(){publicReady=false;replaceData(blank);}
+ async function loadPublic(){
+  const rows=await request("/rest/v1/yh_site_content?id=eq.public&select=payload");
+  publicReady=!!rows?.[0]&&safeData(rows[0].payload);
+  published=publicReady?rows[0].payload:null;replaceData(published||blank);await hydrate(window.YH_DATA);
+ }
  async function loadDraft(){
   const rows=await request("/rest/v1/yh_site_content?id=eq.draft&select=payload,updated_at",{auth:true});
   const row=rows?.[0];if(row&&!safeData(row.payload))throw Error("草稿格式不符，請勿覆寫");
-  version=row?.updated_at||null;replaceData(row?row.payload:blank);
+  version=row?.updated_at||null;replaceData(row?row.payload:blank);await hydrate(window.YH_DATA,true);await loadOrders();
  }
  async function init(){
   try{const raw=sessionStorage.getItem(SESSION);session=raw?JSON.parse(raw):null}catch{}
@@ -1015,16 +1048,93 @@ const YHCloud=(()=>{
   if(!Array.isArray(rows)||rows.length!==1)throw Error("草稿已在另一裝置更新。請重新整理後再編輯。");
   version=rows[0].updated_at;return true;
  }
+ async function loadOrders(){orders=await request("/rest/v1/yh_commissions?select=*&order=created_at.desc",{auth:true})||[]}
+ async function publish(){
+  if(!owner)throw Error("請先登入");
+  const d=clone(window.YH_DATA);
+  d.album=d.album.filter(x=>!x.placeholder&&!x.hidden&&x.image);
+  d.outfits=d.outfits.filter(x=>!x.placeholder&&!x.hidden&&x.image);
+  d.publishedImages=[...collect(d)];
+  await request("/rest/v1/yh_site_content?on_conflict=id",{method:"POST",auth:true,headers:{Prefer:"resolution=merge-duplicates,return=minimal"},body:{id:"public",payload:d,updated_at:new Date().toISOString()}});
+  published=d;
+ }
+ async function unpublish(){await request("/rest/v1/yh_site_content?id=eq.public",{method:"DELETE",auth:true});published=null}
+ const link=t=>location.href.split("#")[0]+"#share/"+t+"/one";
+ async function copyLink(t){const u=link(t);try{await navigator.clipboard.writeText(u);alert("已複製委託連結")}catch{prompt("複製這個委託連結",u)}}
+ async function makeOrder(){
+  const rows=await request("/rest/v1/yh_site_content?id=eq.public&select=payload");
+  const d=rows?.[0]?.payload;
+  if(!d||!safeData(d))throw Error("先發布網站，才能建立繪師連結。");
+  const selection=clone(commissionDraft),copy=clone(blank);
+  copy.profiles=d.profiles.map(p=>({...p,sections:p.sections.filter(s=>["外觀設定","其他"].includes(s.title)).map(s=>({...s,items:s.items.filter(([k])=>["髮型/髮色","代表色","瞳色","五官感覺","身形","身形/身材","動物塑"].includes(k))}))}));copy.refGuide=clone(d.refGuide);
+  const matched=new Set();
+  for(const person of ["dantae","yeyoung"])for(const key of ["outfits","hair"]){
+   copy.refGuide.styling[person][key]=copy.refGuide.styling[person][key].map((x,i)=>({...x,id:x.id||person+"-"+key+"-"+(i+1)})).filter(x=>selection.selected.includes(x.id)&&x.image);
+   for(const x of copy.refGuide.styling[person][key])matched.add(x.id);
+  }
+  if(selection.selected.some(x=>!matched.has(x)))throw Error("有勾選的素材尚未發布，或沒有圖片。請先發布再試一次。");
+  copy.cover=[];copy.album=[];copy.outfits=[];copy.stories=[];copy.timeline=[];copy.daily=[];copy.refs=[];
+  const order=orders.find(x=>x.id===activeOrder&&!x.revoked);
+  const name=prompt("委託單名稱（僅自己可見）",order?.name||"柳韓委託");
+  if(!name?.trim())return;
+  if(!confirm(order?"更新原連結的繪師資料？":"建立持有連結即可閱覽的委託單？"))return;
+  const payload={data:copy,draft:selection},body={name:name.trim(),payload,shared:true,updated_at:new Date().toISOString()};
+  const result=await request("/rest/v1/yh_commissions"+(order?"?id=eq."+order.id:""),{method:order?"PATCH":"POST",auth:true,headers:{Prefer:"return=representation"},body});
+  if(!result?.[0])throw Error("委託單未儲存");
+  activeOrder=result[0].id;await loadOrders();await copyLink(result[0].token);go("admin/commissions");
+ }
+ function sharedView(parts){
+  const t=parts[1]||"";
+  if(!/^[a-f0-9-]{36}$/i.test(t))return closedShare();
+  if(sharedToken!==t){
+   sharedToken=t;shared=null;sharedLoading=true;
+   refreshShare(t);
+  }
+  if(sharedLoading)return waitView();
+  if(!shared)return closedShare();
+  const old=clone(window.YH_DATA),oldDraft=commissionDraft;
+  try{replaceData(shared.data);commissionDraft=shared.draft;refImages={};return commissionViewer(parts[2]==="two"?"yeyoung":"dantae").replace(/<div class="commission-preview-bar">.*?<\/div>/,"").replaceAll("#ref/commission/preview/","#share/"+t+"/")}
+  finally{replaceData(old);commissionDraft=oldDraft;}
+ }
+ function closedShare(){return '<section class="cloud-login"><h1>委託資料無法閱覽</h1><p>此連結不存在、已撤銷或暫時無法連線。</p><a href="#cover">返回網站</a></section>'}
+ async function refreshShare(t){
+  try{const x=await request("/rest/v1/rpc/yh_read_commission",{method:"POST",body:{p_token:t}});if(sharedToken!==t)return;shared=x&&safeData(x.data)&&x.draft&&Array.isArray(x.draft.selected)?x:null;if(shared)await hydrate(shared.data)}
+  catch{if(sharedToken===t)shared=null}
+  finally{if(sharedToken===t){sharedLoading=false;if(hash().startsWith("share/"+t))render()}}
+ }
+ function orderList(){return '<div class="admin-actions"><button data-order-action="new">＋ 新委託單</button></div><div class="admin-list">'+orders.map(x=>'<section class="admin-order"><strong>'+esc(x.name)+'</strong><small>'+(x.revoked?"已撤銷":"連結有效")+'</small><div class="admin-actions"><button data-order-action="load" data-order-id="'+esc(x.id)+'">載入編輯</button>'+(x.revoked?"":'<button data-order-action="copy" data-order-id="'+esc(x.id)+'">複製連結</button><a href="'+esc(link(x.token))+'" target="_blank" rel="noopener">開啟</a><button data-order-action="revoke" data-order-id="'+esc(x.id)+'">撤銷</button>')+'</div></section>').join("")+'</div>'}
  function loginView(){return '<section class="cloud-login"><h1>YH 管理員登入</h1><p>請使用在 Supabase 建立的管理員帳號。</p><form id="yhCloudLogin"><label>電子郵件<input type="email" name="email" autocomplete="username" required></label><label>密碼<input type="password" name="password" autocomplete="current-password" required></label><button class="admin-primary" '+(busy?'disabled':'')+'>登入</button></form><p role="status">'+esc(status)+'</p><a href="#cover">返回網站</a></section>'}
  function waitView(){return '<section class="cloud-login"><h1>YH</h1><p>正在連線至資料庫…</p></section>'}
  function closedView(){return '<section class="cloud-login"><h1>YH</h1><p>網站尚未公開。</p></section>'}
- function controls(){return '<div class="cloud-strip"><span>私人草稿 · 尚未公開</span><label class="cloud-upload">匯入網站初始資料 JSON<input type="file" accept=".json,application/json" id="yhCloudImport"></label><button id="yhCloudLogout">登出</button></div><p role="status" class="admin-status">'+esc(status)+'</p>'}
+ function controls(){return '<div class="cloud-strip"><span>目前編輯私人草稿</span><label class="cloud-upload">匯入網站初始資料 JSON<input type="file" accept=".json,application/json" id="yhCloudImport"></label><button id="yhPublish">發布網站</button><button id="yhUnpublish">停止公開</button><button id="yhCloudLogout">登出</button></div><p role="status" class="admin-status">'+esc(status)+'</p>'}
  async function submit(e){if(e.target.id!=="yhCloudLogin")return;e.preventDefault();if(busy)return;const f=new FormData(e.target),email=String(f.get("email")),password=String(f.get("password"));busy=true;status="登入中…";render();try{await login(email,password)}catch(err){status="登入失敗："+err.message}finally{busy=false;render()}}
- async function change(e){if(e.target.id!=="yhCloudImport"||e.type!=="change"||!owner||busy)return;const f=e.target.files[0];if(!f)return;if(!confirm("將此 JSON 匯入私人草稿？現有草稿會被替換。"))return;busy=true;status="正在匯入…";render();try{const d=JSON.parse(await f.text());if(!safeData(d))throw Error("不是可用的 YH 資料檔");await saveDraft(d);replaceData(d);YHAdmin.reset();status="已匯入私人草稿。"}catch(err){status="匯入失敗："+err.message}finally{busy=false;render()}}
- async function click(e){if(e.target.id!=="yhCloudLogout"||busy)return;busy=true;await logout();YHAdmin.reset();busy=false;status="已登出。";location.hash="admin";render()}
- return {get ready(){return ready},get owner(){return owner},get publicReady(){return publicReady},get busy(){return busy},init,loginView,waitView,closedView,controls,saveDraft,submit,change,click};
+ async function change(e){if(e.target.id!=="yhCloudImport"||e.type!=="change"||!owner||busy||YHAdmin.saving)return;const f=e.target.files[0];if(!f)return;if(!confirm("將此 JSON 匯入私人草稿？現有草稿會被替換。"))return;busy=true;status="正在匯入…";render();try{const d=JSON.parse(await f.text());if(!safeData(d))throw Error("不是可用的 YH 資料檔");d.album=d.album.filter(x=>!x.placeholder||x.image);d.outfits=d.outfits.filter(x=>!x.placeholder||x.image);await saveDraft(d);replaceData(d);await hydrate(d,true);YHAdmin.reset();status="已匯入私人草稿。"}catch(err){status="匯入失敗："+err.message}finally{busy=false;render()}}
+ async function click(e){
+  const el=e.target.closest("#yhCloudLogout,#yhPublish,#yhUnpublish,#yhCreateOrder,[data-order-action]");
+  if(!el||busy||!owner||YHAdmin.saving)return;
+  const action=el.dataset.orderAction,x=orders.find(o=>o.id===el.dataset.orderId);
+  if(action==="new"||action==="load"){activeOrder=action==="load"&&!x?.revoked?x.id:null;commissionDraft=action==="load"&&x?clone(x.payload.draft):defaultCommission();go("ref/commission");return}
+  if(action==="copy"&&x){await copyLink(x.token);return}
+  if(el.id==="yhPublish"&&!confirm("公開目前已儲存的網站草稿與圖片？公開內容任何人皆可看見。"))return;
+  if(el.id==="yhUnpublish"&&!confirm("停止公開網站？已分享的委託單仍需個別撤銷。"))return;
+  if(action==="revoke"&&!confirm("撤銷此委託連結？"))return;
+  busy=true;
+  try{
+   if(el.id==="yhCloudLogout"){await logout();commissionDraft=defaultCommission();YHAdmin.reset();status="已登出。";location.hash="admin"}
+   if(el.id==="yhPublish"){await publish();status="網站已發布。"}
+   if(el.id==="yhUnpublish"){await unpublish();status="網站已停止公開。"}
+   if(el.id==="yhCreateOrder")await makeOrder();
+   if(action==="revoke"&&x){await request("/rest/v1/yh_commissions?id=eq."+x.id,{method:"PATCH",auth:true,body:{revoked:true,updated_at:new Date().toISOString()}});if(activeOrder===x.id)activeOrder=null;await loadOrders();status="委託連結已撤銷。"}
+  }catch(err){status="操作失敗："+err.message;alert(status)}finally{busy=false;render()}
+ }
+ setInterval(()=>{if(hash().startsWith("share/")&&sharedToken)refreshShare(sharedToken)},30000);
+ setInterval(()=>{if(ready&&!hash().startsWith("share/"))hydrate(window.YH_DATA,owner)},300000);
+ addEventListener("hashchange",()=>{if(!hash().startsWith("share/")){sharedToken="";shared=null;sharedLoading=false}});
+ return {get ready(){return ready},get owner(){return owner},get publicReady(){return publicReady},get busy(){return busy},get orderCount(){return orders.length},init,loginView,waitView,closedView,controls,saveDraft,submit,change,click,imageURL,upload,sharedView,orderList};
 })();
-</script><script>/* YH cloud draft editor: owner verification and RLS-protected saves. */
+
+</script><script>
+/* YH cloud draft editor: owner verification and RLS-protected saves. */
 "use strict";
 const YHAdmin=(()=>{
  const key="yh-site-editor-v1", orders="yh-commission-library-v1";
@@ -1035,8 +1145,8 @@ const YHAdmin=(()=>{
  // Cloud staging does not read local draft data automatically.
  let list=read(orders,[]);if(!Array.isArray(list))list=[];
  let selection=null, draft=null, origin="", preview=false, notice="", owner=false, activeOrder=null, saving=false;
- const labels={name:"英文名稱",chinese:"中文名稱",korean:"韓文名稱",title:"名稱／標題",image:"圖片",folderImage:"資料夾圖",tone:"配色",facts:"基本資料",intro:"角色簡述",sections:"詳細設定",items:"細項",body:"正文／身型參考",summary:"摘要",date:"日期",end:"結束日期",place:"地點",time:"時間",category:"分類",chapter:"對應主線章節 ID",artist:"繪師／設計者",artistUrl:"繪師連結",order:"排序（小在前）",note:"備註",ratio:"佔位比例",source:"來源",sourceUrl:"來源連結",credit:"署名",skin:"皮膚色",accessories:"配飾",portrait:"角色立繪",face:"五官參考",placeholder:"示意資料",folderLabel:"資料夾名稱",text:"文字"};
- const groups=[["cover","封面","HOME"],["profiles","角色資料","FILES"],["stories","主線故事","STORY"],["timeline","時間線","STORY"],["daily","交往後日常","STORY"],["album","委託圖相簿","ALBUM"],["outfits","衣櫃","OUTFIT"],["wardrobes","衣櫃入口圖","OUTFIT"],["refchars","REF 角色設定","REF"],["refstyles","REF 服裝＋髮型","REF"]];
+ const labels={name:"英文名稱",chinese:"中文名稱",korean:"韓文名稱",title:"名稱／標題",image:"圖片",folderImage:"資料夾圖",tone:"配色",facts:"基本資料",intro:"角色簡述",sections:"詳細設定",items:"細項",body:"正文／身型參考",summary:"摘要",date:"日期",end:"結束日期",place:"地點",time:"時間",category:"分類",chapter:"對應主線章節 ID",artist:"繪師／設計者",artistUrl:"繪師連結",order:"排序（小在前）",note:"備註",ratio:"佔位比例",source:"來源",sourceUrl:"來源連結",credit:"署名",skin:"皮膚色",accessories:"配飾",portrait:"角色立繪",face:"五官參考",placeholder:"示意資料",hidden:"不公開",folderLabel:"資料夾名稱",text:"文字"};
+ const groups=[["cover","封面","HOME"],["profiles","角色資料","FILES"],["stories","主線故事","STORY"],["timeline","時間線","STORY"],["daily","交往後日常","STORY"],["album","委託圖相簿","ALBUM"],["outfits","衣櫃","OUTFIT"],["wardrobes","衣櫃入口圖","OUTFIT"],["refchars","REF 角色設定","REF"],["refstyles","REF 服裝＋髮型","REF"],["commissions","委託連結","REF"]];
  const title=g=>groups.find(x=>x[0]===g)?.[1]||"管理後台";
  const e=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  const uid=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+"-"+Math.random().toString(36).slice(2);
@@ -1062,8 +1172,7 @@ const YHAdmin=(()=>{
    return '';
   }
   if(v&&typeof v==="object")return '<fieldset><legend>'+l+'</legend><div class="admin-fields">'+Object.entries(v).map(([n,x])=>formField(x,[...p,n],g,n)).join("")+'</div></fieldset>';
-  if(k==="image"||k==="folderImage")return '<div class="admin-field admin-wide"><span>'+l+'</span><small>圖片雲端上傳功能尚未開放；保留現有圖片欄位。</small></div>';
-  if(false)return '<div class="admin-field admin-image-field"><span>'+l+'</span><div class="admin-image-preview" data-yh-image-preview="'+pathstr(p)+'">'+(imageSafe(v)&&v?'<img src="'+e(v)+'" alt="圖片預覽">':'<span>尚未放入圖片</span>')+'</div><label class="admin-upload">選擇本機圖片<input type="file" accept="image/png,image/jpeg,image/webp,image/gif" data-yh-upload="'+pathstr(p)+'"></label><button type="button" data-yh-clear="'+pathstr(p)+'">移除圖片</button><input aria-label="'+l+'路徑" placeholder="assets/圖片檔名.webp（選填）"'+a+' value="'+e(String(v).startsWith("data:")?"":v)+'"><small>原圖留在本機；單張上限 1 MB。</small></div>';
+  if(k==="image"||k==="folderImage")return '<div class="admin-field admin-image-field"><span>'+l+'</span><div class="admin-image-preview">'+(v?'<img src="'+e(YHCloud.imageURL(v))+'" alt="圖片預覽">':'<span>尚未放入圖片</span>')+'</div><label class="admin-upload">選擇圖片<input type="file" accept="image/png,image/jpeg,image/webp,image/gif" data-yh-upload="'+pathstr(p)+'"></label><button type="button" data-yh-clear="'+pathstr(p)+'">移除圖片</button><small>單張上限 20 MB；上傳後請按儲存修改。</small></div>';
   let choices=k==="tone"?["gold","purple","cream"]:k==="source"?["委託","免服","批發服設"]:k==="category"&&g==="album"?["柳丹泰","韓奕煐","雙人","其他"]:k==="category"&&g==="outfits"?["柳丹泰","韓奕煐"]:k==="category"&&g==="timeline"?["couple","dantae","yeyoung","hanhwan","other"]:null;
   if(choices)return '<label class="admin-field"><span>'+l+'</span><select'+a+'>'+choices.map(x=>'<option '+(v===x?"selected":"")+' value="'+e(x)+'">'+e(({gold:"淡金",purple:"淡紫",cream:"奶油白",couple:"柳韓",dantae:"丹泰",yeyoung:"奕煐",hanhwan:"韓煥",other:"其他"})[x]||x)+'</option>').join("")+'</select></label>';
   if(typeof v==="boolean")return '<label class="admin-check"><input type="checkbox"'+a+(v?" checked":"")+"> "+l+"</label>";
@@ -1080,29 +1189,46 @@ const YHAdmin=(()=>{
  function frontRecords(r){const [page,sub,third]=r.split("/");if(page==="cover")return records("cover");if(page==="files")return records("profiles").filter(x=>!sub||get(window.YH_DATA,x.p).id===sub);if(page==="story"){const idx=records("stories").concat(records("daily")).filter(x=>get(window.YH_DATA,x.p).id===sub);return idx.length?idx:sub==="event"?records("timeline").filter(x=>get(window.YH_DATA,x.p).id===third):records(sub==="timeline"?"timeline":sub==="daily"?"daily":"stories")}if(page==="album")return records("album").filter(x=>!sub||sub==="all"||get(window.YH_DATA,x.p).category===decodeURIComponent(sub));if(page==="outfit")return records("wardrobes").concat(records("outfits"));if(page==="ref"&&sub!=="commission")return records(sub==="styling"?"refstyles":"refchars");return []}
  function inline(r,html){if(!YHCloud.owner||!owner||r.startsWith("admin")||r.includes("commission/preview")||r.startsWith("commission-local"))return html;const rec=frontRecords(r);if(!rec.length)return html;const active=origin===r&&selection;return '<aside class="admin-inline"><div class="admin-inline-top"><span>私人草稿編輯模式</span><select aria-label="選擇此頁要編輯的資料" data-yh-inline-select><option value="">選擇要編輯的內容</option>'+rec.map((x,i)=>'<option value="'+i+'">'+e(x.label)+'</option>').join("")+'</select><a href="#admin">管理後台</a></div>'+(active?editor(true):"")+'</aside>'+html}
  function before(r){if(YHCloud.owner&&preview&&selection&&origin===r){const p=selection.p,old=get(window.YH_DATA,p);set(window.YH_DATA,p,draft);return ()=>set(window.YH_DATA,p,old)}return ()=>{}}
- function recordCards(g){const a=records(g);return '<div class="admin-list">'+a.map((r,i)=>{const x=get(window.YH_DATA,r.p),image=x.image||x.portrait?.image;return '<div class="admin-record"><button type="button" data-yh-open="'+i+'">'+(image&&imageSafe(image)?'<img src="'+e(image)+'" alt="">':'<span class="admin-record-icon">'+(g==="album"||g==="outfits"||g==="refstyles"?"▧":"▤")+'</span>')+'<span><strong>'+e(r.label)+'</strong><small>'+e(x.artist||x.credit||x.date||x.category||"")+'</small></span><span aria-hidden="true">›</span></button>'+ (["stories","timeline","daily","album","outfits","refstyles"].includes(g)?'<button class="admin-delete" data-yh-delete="'+i+'" aria-label="刪除 '+e(r.label)+'">刪除</button>':"")+'</div>'}).join("")+(a.length?"":'<p>尚無資料，請新增。</p>')+'</div>'}
- function commissionList(){return '<div class="admin-actions"><a class="admin-primary" href="#ref/commission">編輯目前委託草稿</a><button data-yh-action="save-commission">將目前草稿儲存為新委託單</button></div><p class="admin-hint">本機委託單可複製、預覽及撤銷本機閱覽。尚未產生跨裝置分享連結。</p>'+(activeOrder?'<div class="admin-actions"><button data-yh-action="update-commission">更新已載入的委託單</button></div>':"")+'<div class="admin-list">'+list.map((x,i)=>'<section class="admin-order"><div><strong>'+e(x.name)+'</strong><small>'+e(x.revoked?"已撤銷本機閱覽":"本機閱覽有效")+'</small></div><div class="admin-actions"><button data-yh-order="load" data-index="'+i+'">載入編輯</button><button data-yh-order="copy" data-index="'+i+'">複製</button>'+(x.revoked?"":'<button data-yh-order="view" data-index="'+i+'">繪師預覽</button><button data-yh-order="revoke" data-index="'+i+'">撤銷</button>')+'</div></section>').join("")+'</div>'}
+ function recordCards(g){const a=records(g);return '<div class="admin-list">'+a.map((r,i)=>{const x=get(window.YH_DATA,r.p),image=x.image||x.portrait?.image;return '<div class="admin-record"><button type="button" data-yh-open="'+i+'">'+(image?'<img src="'+e(YHCloud.imageURL(image))+'" alt="">':'<span class="admin-record-icon">'+(g==="album"||g==="outfits"||g==="refstyles"?"▧":"▤")+'</span>')+'<span><strong>'+e(r.label)+'</strong><small>'+e(x.artist||x.credit||x.date||x.category||"")+'</small></span><span aria-hidden="true">›</span></button>'+ (["stories","timeline","daily","album","outfits","refstyles"].includes(g)?'<button class="admin-delete" data-yh-delete="'+i+'" aria-label="刪除 '+e(r.label)+'">刪除</button>':"")+'</div>'}).join("")+(a.length?"":'<p>尚無資料，請新增。</p>')+'</div>'}
+ function commissionList(){return YHCloud.orderList()}
+ function batchForm(){return '<form id="yhBatch" class="admin-editor"><h2>批次新增委託圖</h2><div class="admin-fields"><label class="admin-field">分類<select name="category"><option>雙人</option><option>柳丹泰</option><option>韓奕煐</option><option>其他</option></select></label><label class="admin-field">繪師署名<input name="artist" required></label><label class="admin-field">繪師連結（選填）<input name="artistUrl" type="url"></label><label class="admin-field admin-wide">選擇多張圖片<input name="images" type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple required></label></div><button class="admin-primary" '+(saving?'disabled':'')+'>上傳及儲存至私人草稿</button><p class="admin-status">'+e(notice)+'</p></form>'}
+ async function batch(ev){
+  if(ev.target.id!=="yhBatch")return;ev.preventDefault();if(saving||!YHCloud.owner||YHCloud.busy)return;
+  const f=new FormData(ev.target),files=f.getAll("images").filter(x=>x.size),items=[],fails=[];
+  if(!files.length)return;
+  saving=true;
+  const data=window.YH_DATA,old=data.album.slice();
+  try{
+   for(const file of files){
+    notice="正在上傳 "+(items.length+fails.length+1)+" / "+files.length;render();
+    try{const ref=await YHCloud.upload(file);items.push({...template("album"),category:String(f.get("category")),artist:String(f.get("artist")),artistUrl:String(f.get("artistUrl")),image:ref,order:Math.max(0,...old.map(x=>Number(x.order)||0))+items.length+1})}catch(err){fails.push(file.name+": "+err.message)}
+   }
+   if(items.length){data.album.push(...items);await YHCloud.saveDraft(data)}
+   notice="已新增 "+items.length+" 張。"+(fails.length?"失敗 "+fails.length+" 張："+fails.join("；"):"");
+  }catch(err){data.album=old;notice="儲存失敗："+err.message}finally{saving=false;render()}
+ }
  function page(g){if(!YHCloud.owner)return YHCloud.loginView();owner=true;const validGroup=groups.some(x=>x[0]===g);if(!validGroup)g="";
  const nav='<nav class="admin-nav"><a href="#admin" '+(!g?'aria-current="page"':'')+'>總覽</a>'+groups.map(([id,n])=>'<a href="#admin/'+id+'" '+(id===g?'aria-current="page"':'')+'>'+n+'</a>').join("")+'</nav>';
- const dashboard='<div class="admin-dashboard">'+groups.map(([id,n,en])=>'<a href="#admin/'+id+'"><small>'+en+'</small><strong>'+n+'</strong><span>'+(id==="commissions"?list.length:records(id).length)+' 項　→</span></a>').join("")+'</div><div class="admin-actions"><button data-yh-action="export">匯出網站資料 data.js</button><button data-yh-action="exit">結束私人草稿編輯模式</button></div>';
- return '<article class="admin-page"><div class="admin-title"><div><h1>YH 管理後台</h1><p>雲端測試版 · 私人草稿</p></div><a href="#files">返回網站 ↗</a></div>'+YHCloud.controls()+'<div class="admin-layout">'+nav+'<div class="admin-main">'+(!g?dashboard:'<div class="admin-section-title"><h2>'+e(title(g))+'</h2>'+ (["stories","timeline","daily","album","outfits","refstyles"].includes(g)?'<button data-yh-action="add">＋ 新增</button>':"")+'</div>'+(g==="commissions"?commissionList():selection?.g===g&&!origin?editor():recordCards(g)))+'</div></div><p class="admin-status" role="status">'+e(notice)+'</p></article>';
+ const dashboard='<div class="admin-dashboard">'+groups.map(([id,n,en])=>'<a href="#admin/'+id+'"><small>'+en+'</small><strong>'+n+'</strong><span>'+(id==="commissions"?YHCloud.orderCount:records(id).length)+' 項　→</span></a>').join("")+'</div><div class="admin-actions"><button data-yh-action="export">匯出網站資料 data.js</button><button data-yh-action="exit">結束私人草稿編輯模式</button></div>';
+ return '<article class="admin-page"><div class="admin-title"><div><h1>YH 管理後台</h1><p>雲端管理 · 私人草稿</p></div><a href="#files">返回網站 ↗</a></div>'+YHCloud.controls()+'<div class="admin-layout">'+nav+'<div class="admin-main">'+(!g?dashboard:'<div class="admin-section-title"><h2>'+e(title(g))+'</h2>'+ (["stories","timeline","daily","album","outfits","refstyles"].includes(g)?'<button data-yh-action="add">＋ 新增</button>':"")+'</div>'+(g==="commissions"?commissionList():selection?.g===g&&!origin?editor():(g==="album"?batchForm():"")+recordCards(g)))+'</div></div><p class="admin-status" role="status">'+e(notice)+'</p></article>';
  }
- function template(g){const id=uid();if(g==="album")return {id,title:"",category:"雙人",artist:"",artistUrl:"",date:"",image:"",ratio:"4/5",tone:"cream",order:100,note:"",placeholder:false};if(g==="outfits")return {id,title:"",category:"柳丹泰",source:"委託",artist:"",sourceUrl:"",image:"",tone:"gold",order:100,note:"",placeholder:false};if(g==="timeline")return {id,title:"",category:"couple",date:"2023-01-01",end:"",chapter:"",place:"",body:""};if(g==="refstyles")return {id,title:"",image:"",credit:"",sourceUrl:"",note:""};return {id,title:"",date:"",place:"",time:"",summary:"",body:""}}
+ function template(g){const id=uid();if(g==="album")return {id,title:"",category:"雙人",artist:"",artistUrl:"",date:"",image:"",ratio:"4/5",tone:"cream",order:100,note:"",placeholder:false,hidden:false};if(g==="outfits")return {id,title:"",category:"柳丹泰",source:"委託",artist:"",sourceUrl:"",image:"",tone:"gold",order:100,note:"",placeholder:false,hidden:false};if(g==="timeline")return {id,title:"",category:"couple",date:"2023-01-01",end:"",chapter:"",place:"",body:""};if(g==="refstyles")return {id,title:"",image:"",credit:"",sourceUrl:"",note:""};return {id,title:"",date:"",place:"",time:"",summary:"",body:""}}
  function add(g){let p=[g];if(g==="refstyles"){const person=prompt("新增給誰？輸入 1 丹泰／2 奕煐","1");if(!["1","2"].includes(person))return;const kind=prompt("輸入 1 服裝／2 髮型","1");if(!["1","2"].includes(kind))return;p=["refGuide","styling",person==="1"?"dantae":"yeyoung",kind==="1"?"outfits":"hair"]}const a=get(window.YH_DATA,p);selection=desc(g,a.length,[...p,a.length],"新增"+title(g));draft=template(g);origin="";notice="";preview=false;render()}
  async function save(){
-  if(saving||!YHCloud.owner)return;
+  if(saving||!YHCloud.owner||YHCloud.busy)return;
   const p=selection.p;const old=get(window.YH_DATA,p.slice(0,-1));const k=p.at(-1),current=old[k],isNew=Array.isArray(old)&&k===old.length;
   if("date" in draft&&selection.g==="timeline"&&(!/^\d{4}-\d{2}-\d{2}$/.test(draft.date)||draft.end&&draft.end<draft.date)){notice="請填寫有效日期，結束日期不可早於開始日期。";render();return}
   if("title" in draft&&["stories","daily","timeline"].includes(selection.g)&&!draft.title.trim()){notice="請輸入標題。";render();return}
   old[k]=clone(draft);
   saving=true;notice="儲存中…";render();try{await YHCloud.saveDraft(window.YH_DATA);preview=false;draft=clone(old[k]);notice="已儲存至雲端私人草稿。";}catch(err){if(isNew)old.pop();else old[k]=current;notice="儲存失敗："+err.message}finally{saving=false;render();}
  }
- function change(ev){
+ async function change(ev){
   if(!YHCloud.owner||saving||YHCloud.busy)return;
   const el=ev.target;
   if(el.hasAttribute("data-yh-inline-select")){if(ev.type!=="change")return;const n=el.value;if(n!==""){const r=frontRecords(hash())[+n];if(r)open(r,true)}return}
   if(el.hasAttribute("data-yh-field")&&draft){const p=JSON.parse(el.dataset.yhField);const old=get(draft,p);if(["image","folderImage"].includes(p.at(-1))&&!imageSafe(el.value)){el.setCustomValidity("請使用 assets/ 相對路徑或上傳圖片");return}el.setCustomValidity("");set(draft,p,el.type==="checkbox"?el.checked:typeof old==="number"?Number(el.value):el.value);return}
-  if(el.hasAttribute("data-yh-upload")&&draft){if(ev.type!=="change")return;const f=el.files[0];if(!f)return;if(!["image/png","image/jpeg","image/webp","image/gif"].includes(f.type)||f.size>1048576){notice="請選擇 1 MB 以下的 PNG、JPG、WebP 或 GIF。";render();return}const p=JSON.parse(el.dataset.yhUpload),target=draft,reader=new FileReader();reader.onload=()=>{if(draft!==target)return;set(draft,p,reader.result);notice="圖片已載入，請儲存修改。";render()};reader.onerror=()=>{notice="讀取圖片失敗。";render()};reader.readAsDataURL(f)}
+  if(el.hasAttribute("data-yh-upload")&&draft){if(ev.type!=="change")return;const f=el.files[0];if(!f)return;const p=JSON.parse(el.dataset.yhUpload),target=draft;saving=true;notice="圖片上傳中…";render();try{const ref=await YHCloud.upload(f);if(draft===target){set(draft,p,ref);if("placeholder" in draft)draft.placeholder=false;}notice="圖片已上傳，請儲存修改。"}catch(err){notice="上傳失敗："+err.message}finally{saving=false;render()}}
+
  }
  function saveList(next){if(!write(orders,next)){notice="委託單儲存失敗，請檢查儲存空間。";render();return false}list=next;return true}
  async function click(ev){
@@ -1118,14 +1244,16 @@ const YHAdmin=(()=>{
  function localView(parts){const x=list.find(x=>x.id===parts[1]);if(!x||x.revoked)return '<section class="admin-unavailable"><h1>委託資料無法閱覽</h1><p>此本機委託單不存在或已撤銷。</p><a href="#admin/commissions">返回委託單管理</a></section>';
   const old=commissionDraft;commissionDraft=x.draft;try{return commissionViewer(parts[2]==="two"?"yeyoung":"dantae").replaceAll("#ref/commission/preview/","#commission-local/"+x.id+"/").replace('href="#ref/commission">返回編輯','href="#admin/commissions">返回管理')}finally{commissionDraft=old}}
  function reset(){selection=null;draft=null;origin="";preview=false;notice="";owner=false;}
- return {page,inline,before,change,click,localView,records,reset};
+ return {batch,page,get saving(){return saving},inline,before,change,click,localView,records,reset};
 })();
-</script><script>"use strict";
+
+</script><script>
+"use strict";
 const D=window.YH_DATA, $=s=>document.querySelector(s), content=$("#content"), tabs=$("#tabs"), win=$(".window");
 const names=["files","story","album","outfit","ref"];
 const esc=v=>String(v??"").replace(/[&<>"']/g,s=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[s]));
 const tone=v=>["gold","purple","cream"].includes(v)?v:"cream";
-const path=v=>esc(v);
+const path=v=>esc(YHCloud.imageURL(v));
 const hash=()=>location.hash.slice(1)||"cover";
 const link=(r)=>"#"+r;
 let trail=[hash()], cursor=0, moving=false;
@@ -1397,9 +1525,9 @@ function refStyling(){
 function refPage(parts,sub){
  refImages={};
  if(sub==="styling")return refStyling();
- if(sub==="commission")return heading("委託單","ref")+empty("雲端委託單功能尚未開放。");
+ if(sub==="commission")return YHCloud.owner?(parts[2]==="preview"?commissionViewer(parts[3]==="two"?"yeyoung":"dantae"):commissionEditor()):empty("此頁僅供管理員使用。");
  if(sub==="characters"||["dantae","yeyoung","couple"].includes(sub))return refCharacterPage(sub==="yeyoung"||parts[2]==="two"?"yeyoung":"dantae");
- return '<section class="ref-home">'+heading("REF")+'<div class="ref-entry-grid">'+D.refs.map(x=>'<a class="ref-entry '+tone(x.tone)+'" href="#ref/'+esc(x.id)+'"><span class="ref-entry-icon '+(x.id==="styling"?"ref-style-icon":"ref-person-icon")+'" aria-hidden="true"><i></i><i></i><i></i></span><h2>'+esc(x.title)+'</h2></a>').join("")+'</div></section>';
+ return '<section class="ref-home">'+heading("REF")+'<div class="ref-entry-grid">'+D.refs.filter(x=>x.id!=="commission"||YHCloud.owner).map(x=>'<a class="ref-entry '+tone(x.tone)+'" href="#ref/'+esc(x.id)+'"><span class="ref-entry-icon '+(x.id==="styling"?"ref-style-icon":"ref-person-icon")+'" aria-hidden="true"><i></i><i></i><i></i></span><h2>'+esc(x.title)+'</h2></a>').join("")+(YHCloud.owner&&!D.refs.some(x=>x.id==="commission")?'<a class="ref-entry cream" href="#ref/commission"><h2>建立委託單</h2></a>':'')+'</div></section>';
 }
 function refOpen(key){
  const x=refImages[key];if(!x)return;
@@ -1416,8 +1544,8 @@ function commissionRead(){
  try{const d=JSON.parse(localStorage.getItem(commissionKey)||"null");if(d&&typeof d==="object")return {request:typeof d.request==="string"?d.request:"",notes:typeof d.notes==="string"?d.notes:"",album:d.album!==false,selected:Array.isArray(d.selected)?d.selected.filter(x=>typeof x==="string"):[]}}catch{}
  return defaultCommission();
 }
-let commissionDraft=commissionRead();
-function commissionSave(){try{localStorage.setItem(commissionKey,JSON.stringify(commissionDraft))}catch{}}
+let commissionDraft=defaultCommission();
+function commissionSave(){}
 function commissionMaterials(person,key){
  return (D.refGuide.styling[person.id]?.[key]||[]).map((x,i)=>({...x,id:x.id||person.id+"-"+key+"-"+(i+1)}));
 }
@@ -1436,7 +1564,7 @@ function commissionEditor(){
  '<section class="commission-block"><h2>委託需求</h2><label class="commission-input"><span>本次需求</span><textarea data-commission-field="request" rows="5" maxlength="6000" placeholder="構圖、動作、表情、氛圍等">'+esc(commissionDraft.request)+'</textarea></label><label class="commission-input"><span>注意事項（選填）</span><textarea data-commission-field="notes" rows="3" maxlength="4000" placeholder="必須保留或避免的細節">'+esc(commissionDraft.notes)+'</textarea></label></section>'+
  '<section class="commission-block"><div class="commission-block-head"><h2>選擇服裝＋髮型</h2><span id="commissionCount">已選 '+commissionCount()+' 項</span></div><div class="ref-style-columns">'+refPeople.map(p=>'<section class="ref-style-person '+p.tone+'"><h2>'+esc(refProfile(p.id).korean)+'</h2>'+commissionChoices(p,"outfits","衣櫃")+commissionChoices(p,"hair","髮型")+'</section>').join("")+'</div></section>'+
  '<section class="commission-block"><h2>其他參考圖</h2><label class="commission-album"><input type="checkbox" data-commission-album '+(commissionDraft.album?'checked':'')+'> 附上 ALBUM 委託圖相簿入口</label></section>'+
- '<div class="commission-action"><a class="outfit-compare-link" href="#ref/commission/preview/one">預覽繪師畫面</a><span>草稿儲存在此瀏覽器。正式分享連結需在部署並接上資料儲存服務後啟用。</span></div></article>';
+ '<div class="commission-action"><a class="outfit-compare-link" href="#ref/commission/preview/one">預覽繪師畫面</a><button class="admin-primary" id="yhCreateOrder">建立／更新委託連結</button><span>請先發布所選素材，再建立連結。</span></div></article>';
 }
 function commissionViewer(id){
  const any=commissionCount()>0;
@@ -1448,6 +1576,7 @@ function commissionViewer(id){
  (commissionDraft.album?'<section class="commission-album-view"><h2>其他參考圖</h2><a class="outfit-compare-link" href="#album" target="_blank" rel="noopener">查看委託圖相簿 ALBUM</a></section>':'')+'</article>';
 }
 function commissionChange(e){
+ if(!YHCloud.owner||hash().startsWith("share/"))return;
  const el=e.target;
  if(el.matches("[data-commission-field]"))commissionDraft[el.dataset.commissionField]=el.value;
  else if(el.matches("[data-commission-material]")){const id=el.dataset.commissionMaterial;commissionDraft.selected=el.checked?[...new Set([...commissionDraft.selected,id])]:commissionDraft.selected.filter(x=>x!==id);const c=$("#commissionCount");if(c)c.textContent="已選 "+commissionCount()+" 項";}
@@ -1462,15 +1591,15 @@ function render(){
  try{sub=decodeURIComponent(parts[1]||"")}catch{sub=""}
  let html="";
  win.classList.remove("collapsed");$("#minimize").textContent="−";
- const artistPreview=page==="ref"&&sub==="commission"&&parts[2]==="preview"||page==="commission-local";
+ const artistPreview=page==="ref"&&sub==="commission"&&parts[2]==="preview"||page==="share";
  $("#adminEntry").hidden=artistPreview||!YHCloud.owner;
  const restricted=!YHCloud.ready||(!YHCloud.owner&&!YHCloud.publicReady);
  const restoreAdmin=YHAdmin.before(raw);
  win.classList.toggle("commission-preview-window",artistPreview);
- tabs.hidden=page==="cover"||artistPreview||restricted;$("#history").hidden=page==="cover"||artistPreview||restricted;$("#searchForm").hidden=restricted;
+ tabs.hidden=page==="cover"||artistPreview||restricted;$("#history").hidden=page==="cover"||artistPreview||restricted;$("#searchForm").hidden=restricted||artistPreview;
  $("#back").disabled=cursor===0;$("#forward").disabled=cursor>=trail.length-1;
  tabs.innerHTML=names.map(n=>'<a href="#'+n+'" '+(n===page?'aria-current="page"':'')+'>'+n.toUpperCase()+'</a>').join("");
- if(!YHCloud.ready){html=YHCloud.waitView()}else if(page==="admin"){html=YHCloud.owner?YHAdmin.page(sub):YHCloud.loginView()}else if(!YHCloud.owner&&!YHCloud.publicReady){html=YHCloud.closedView()}else if(page==="commission-local"){html=heading("委託資料")+empty("尚未開放雲端委託單。")}else if(page==="cover"){
+ if(!YHCloud.ready){html=YHCloud.waitView()}else if(page==="share"){html=YHCloud.sharedView(parts)}else if(page==="admin"){html=YHCloud.owner?YHAdmin.page(sub):YHCloud.loginView()}else if(!YHCloud.owner&&!YHCloud.publicReady){html=YHCloud.closedView()}else if(page==="commission-local"){html=heading("委託資料")+empty("尚未開放雲端委託單。")}else if(page==="cover"){
   html='<div class="cover">'+D.cover.map(i=>art(i)).join("")+'<button class="start" id="start" aria-label="開始瀏覽">START <span aria-hidden="true">→</span></button></div>';
  }else if(page==="files"){
   const p=D.profiles.find(x=>x.id===sub);
@@ -1484,7 +1613,7 @@ function render(){
  }else if(page==="ref"){
   html=refPage(parts,sub);
  }else if(page==="search"){
-  const q=sub.trim(), all=[...D.profiles.map(x=>({title:x.chinese,desc:x.name+" "+x.korean+" "+x.intro,keywords:JSON.stringify(x.sections)+" "+JSON.stringify(x.facts),to:"files/"+x.id})),...D.stories.map(x=>({title:x.title,desc:x.summary+" "+x.date+" "+x.place,to:"story/"+x.id})),...D.daily.map(x=>({title:x.title,desc:x.summary,to:"story/"+x.id})),...D.timeline.filter(x=>x.body||x.chapter).map(x=>({title:x.title,desc:fmtDate(x.date)+" "+eventCat(x),to:x.chapter?"story/"+x.chapter:"story/event/"+x.id+"/vertical/all"})),...D.refs.map(x=>({title:x.title,desc:x.text,to:"ref/"+x.id})),...D.album.map(x=>({title:x.title,desc:x.category+" "+x.artist,keywords:x.note||"",to:"album",open:"album:"+x.id})),...D.outfits.map(x=>({title:outfitTitle(x)||x.category+"服裝",desc:[x.category,x.source,x.artist,x.note].filter(Boolean).join(" "),to:"outfit",open:"outfit:"+x.id}))];
+  const q=sub.trim(), all=[...D.profiles.map(x=>({title:x.chinese,desc:x.name+" "+x.korean+" "+x.intro,keywords:JSON.stringify(x.sections)+" "+JSON.stringify(x.facts),to:"files/"+x.id})),...D.stories.map(x=>({title:x.title,desc:x.summary+" "+x.date+" "+x.place,to:"story/"+x.id})),...D.daily.map(x=>({title:x.title,desc:x.summary,to:"story/"+x.id})),...D.timeline.filter(x=>x.body||x.chapter).map(x=>({title:x.title,desc:fmtDate(x.date)+" "+eventCat(x),to:x.chapter?"story/"+x.chapter:"story/event/"+x.id+"/vertical/all"})),...D.refs.filter(x=>x.id!=="commission"||YHCloud.owner).map(x=>({title:x.title,desc:x.text,to:"ref/"+x.id})),...D.album.map(x=>({title:x.title,desc:x.category+" "+x.artist,keywords:x.note||"",to:"album",open:"album:"+x.id})),...D.outfits.map(x=>({title:outfitTitle(x)||x.category+"服裝",desc:[x.category,x.source,x.artist,x.note].filter(Boolean).join(" "),to:"outfit",open:"outfit:"+x.id}))];
   const results=q?all.filter(x=>(x.title+" "+x.desc+" "+(x.keywords||"")).toLowerCase().includes(q.toLowerCase())):[];
   html=heading("搜尋結果")+'<p>'+esc(q)+' · '+results.length+' 筆</p>'+(results.length?'<div class="entries">'+results.map(x=>'<a class="entry" href="#'+x.to+'" '+(x.open?'data-open="'+esc(x.open)+'"':'')+'><h2>'+esc(x.title)+'</h2><p>'+esc(x.desc)+'</p></a>').join("")+'</div>':empty(q?"沒有符合的資料。":"請輸入關鍵字。"));
  }else{html=heading("找不到頁面")+empty("請從上方選單返回。")}
@@ -1499,7 +1628,7 @@ $("#maximize").onclick=()=>{let v=win.classList.toggle("expanded");$("#maximize"
 $("#searchForm").onsubmit=e=>{e.preventDefault();go("search/"+encodeURIComponent($("#searchInput").value.trim()))};
 let modal=$("#modal");
 function openItem(key){const [type,id]=key.split(":");modal.classList.remove("ref-dialog");if(type==="album"){modal.classList.remove("outfit-dialog");albumOpen(id);return}if(type==="outfit")outfitOpen(id);if(type==="refimage")refOpen(id)}
-content.addEventListener("submit",YHCloud.submit);content.addEventListener("change",YHCloud.change);content.addEventListener("click",YHCloud.click);content.addEventListener("click",YHAdmin.click);content.addEventListener("input",YHAdmin.change);content.addEventListener("change",YHAdmin.change);
+content.addEventListener("submit",YHCloud.submit);content.addEventListener("submit",YHAdmin.batch);content.addEventListener("change",YHCloud.change);content.addEventListener("click",YHCloud.click);content.addEventListener("click",YHAdmin.click);content.addEventListener("input",YHAdmin.change);content.addEventListener("change",YHAdmin.change);
 content.addEventListener("input",commissionChange);content.addEventListener("change",commissionChange);
 content.addEventListener("change",e=>{const select=e.target.closest("[data-outfit-pair]");if(!select)return;outfitPair[select.dataset.outfitPair]=select.value;go(outfitPairRoute());});
 modal.addEventListener("click",e=>{const pair=e.target.closest("[data-pair-route]");if(pair){modal.close();go(pair.dataset.pairRoute)}});
@@ -1510,4 +1639,5 @@ $("#modalClose").onclick=()=>modal.close();modal.addEventListener("click",e=>{if
 let touch=null;content.addEventListener("touchstart",e=>{if(e.touches.length===1)touch=[e.touches[0].clientX,e.touches[0].clientY]},{passive:true});content.addEventListener("touchend",e=>{if(!touch)return;let dx=e.changedTouches[0].clientX-touch[0],dy=e.changedTouches[0].clientY-touch[1];touch=null;if(hash()==="cover"&&(dx< -65&&Math.abs(dx)>Math.abs(dy)||dy< -75&&Math.abs(dy)>Math.abs(dx)&&content.scrollHeight<=content.clientHeight+2))go("files");else if(Math.abs(dx)>80&&Math.abs(dx)>Math.abs(dy)*1.8&&names.includes(hash())){let i=names.indexOf(hash())+(dx<0?1:-1);if(names[i])go(names[i])}},{passive:true});
 let wheelAt=0;content.addEventListener("wheel",e=>{if(hash()==="cover"&&e.deltaY>40&&content.scrollTop+content.clientHeight>=content.scrollHeight-2){let now=Date.now();if(now-wheelAt<800){go("files");wheelAt=0}else wheelAt=now}},{passive:true});
 render();YHCloud.init();
+
 </script></body></html>
