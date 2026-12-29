@@ -1372,6 +1372,59 @@ dialog.album-dialog{border-color:#442216;background:#fffdf5;color:#442216;border
 }
 @media(prefers-reduced-motion:reduce){.album-stack{transition:none!important}}
 
+/* Warm days — overlapping photo prints, two optional cover slots. */
+.cocoa-editorial .warm-photo-stack{position:relative;isolation:isolate;min-width:0;margin:10px 0 0}
+.cocoa-editorial .warm-photo-stack .warm-photo{position:relative;box-sizing:border-box;display:block;margin:0;padding:clamp(6px,1.4vw,11px);background:#fff;border:1px solid #442216;box-shadow:1px 2px 2px #4422160d;min-width:0}
+.cocoa-editorial .warm-photo-stack .warm-photo:before{content:none}
+.cocoa-editorial .warm-photo-stack .warm-photo .artframe{background:#fff;z-index:auto;overflow:hidden;border-radius:0}
+.cocoa-editorial .warm-photo-stack .warm-photo .artframe img{background:#fff;display:block}
+.cocoa-editorial .warm-photo-stack.one-cover{width:82%;margin-left:3%}
+.cocoa-editorial .warm-photo-stack.one-cover:before{content:"";position:absolute;inset:0;background:#78508b;transform:rotate(4deg) translate(5px,7px);z-index:-1}
+.cocoa-editorial .warm-photo-stack.one-cover .warm-photo{width:100%;transform:rotate(-4.2deg)}
+.cocoa-editorial .warm-photo-stack.two-covers{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:start;width:94%;margin-left:3%;padding:8px 0 15px}
+.cocoa-editorial .warm-photo-stack.two-covers .warm-photo{grid-row:1;width:100%}
+.cocoa-editorial .warm-photo-stack.two-covers .cover-0{grid-column:1/9;transform:rotate(-5deg);z-index:1}
+.cocoa-editorial .warm-photo-stack.two-covers .cover-1{grid-column:6/13;margin-top:clamp(46px,15vw,110px);transform:rotate(5.5deg);z-index:2}
+.cocoa-editorial .warm-photo-stack.two-covers .warm-photo .artframe img{max-height:480px}
+.cocoa-editorial .warm-hero:has(.two-covers) .warm-note{bottom:2px;right:0;width:clamp(94px,26%,176px);padding:clamp(8px,2vw,15px)}
+.cocoa-editorial .warm-hero:has(.two-covers) .warm-note strong{font-size:clamp(17px,3.9vw,31px)}
+.cocoa-editorial .warm-person>div{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.cocoa-editorial .warm-person-name{display:block;line-height:1.2}
+.cocoa-editorial .warm-person .social-entry{display:block;line-height:1.25;margin:0}
+.cocoa-editorial .warm-qq-toggle{display:grid;place-items:center;flex:none;width:40px;height:40px;padding:0;background:transparent;border:1px solid #b99e91;border-radius:4px}
+.qq-control-icon{display:block;width:12px;height:14px;position:relative}
+.qq-control-icon:before,.qq-control-icon:after{content:"";position:absolute;top:0;bottom:0;width:3px;background:currentColor;border-radius:1px}
+.qq-control-icon:before{left:1px}.qq-control-icon:after{right:1px}
+.warm-qq-toggle[aria-pressed=true] .qq-control-icon:before{width:0;height:0;top:0;bottom:auto;left:2px;background:none;border-radius:0;border-top:7px solid transparent;border-bottom:7px solid transparent;border-left:11px solid currentColor}
+.warm-qq-toggle[aria-pressed=true] .qq-control-icon:after{display:none}
+.cocoa-editorial .warm-qq-toggle:hover,.cocoa-editorial .warm-qq-toggle:focus-visible{background:#feeb9c66}
+
+/* Independent masonry columns extend into each other; each card still has its own clickable surface. */
+.cocoa-editorial .album-photo-stack{display:flex;align-items:flex-start;columns:auto;column-gap:0;gap:0;width:100%;box-sizing:border-box;padding:22px clamp(11px,3vw,24px) 30px;overflow:visible;isolation:isolate}
+.album-collage-column{display:flex;flex-direction:column;min-width:0;flex:0 0 50%;align-items:flex-start;overflow:visible}
+.album-collage-column.column-1{align-items:flex-end;padding-top:clamp(14px,4vw,29px)}
+.cocoa-editorial .album-photo-stack .album-stack{display:block;box-sizing:border-box;flex:none;width:116%;margin:0 0 clamp(-26px,-4vw,-13px);transform:rotate(var(--photo-angle));filter:none;position:relative;transition:transform .16s ease;z-index:var(--photo-layer)}
+.cocoa-editorial .album-photo-stack .album-stack:last-child{margin-bottom:0}
+.cocoa-editorial .album-photo-stack.single-photo{justify-content:center}
+.cocoa-editorial .album-photo-stack.single-photo .album-stack{width: min(88%,430px);margin:0}
+.cocoa-editorial .album-polaroid{background:#fff;border:1px solid #594034;padding:clamp(5px,1.3vw,10px);box-shadow:1px 2px 2px #4422160d}
+.cocoa-editorial .album-stack .album-frame,.cocoa-editorial .album-stack .album-frame:has(img){background:#fff}
+.cocoa-editorial .album-stack .album-frame img{width:100%;height:auto;object-fit:contain}
+.cocoa-editorial .album-stack:focus-visible{z-index:100000;transform:rotate(0) translateY(-3px)}
+@media(hover:hover){.cocoa-editorial .album-stack:hover{z-index:100000;transform:rotate(0) translateY(-3px);filter:none}}
+/* Sparse paper stickers sit on frame edges without intercepting taps. */
+.album-sticker{position:absolute;display:block;pointer-events:none;z-index:5}
+.album-sticker.tape{width:clamp(34px,10%,67px);height:clamp(13px,5vw,22px);top:-6px;left:36%;transform:rotate(-9deg);background:repeating-linear-gradient(90deg,#feeb9c9e 0 3px,#fff2beaf 3px 6px);border:1px solid #b7975e42;clip-path:polygon(0 0,96% 0,100% 20%,96% 42%,100% 66%,96% 86%,100% 100%,0 100%,4% 78%,0 58%,4% 33%)}
+.album-sticker.star{right:5%;top:-9px;width:clamp(20px,5vw,33px);aspect-ratio:1;background:#78508b;transform:rotate(12deg);clip-path:polygon(50% 0,61% 32%,95% 35%,70% 56%,79% 90%,50% 71%,21% 90%,30% 56%,5% 35%,39% 32%)}
+.album-sticker.star:after{content:"";position:absolute;inset:2px;background:#feeb9c;clip-path:inherit}
+.album-sticker.heart{width:clamp(22px,6vw,34px);aspect-ratio:1;top:-8px;left:6%;border:1px solid #78508b;border-radius:50%;background:#cba1d4;transform:rotate(-12deg);box-shadow:0 0 0 2px white}
+.album-sticker.heart:after{content:"";position:absolute;width:36%;height:36%;top:36%;left:32%;background:#442216;transform:rotate(-45deg);border-radius:0 0 0 2px}
+.album-sticker.heart:before{content:"";position:absolute;width:36%;height:36%;top:23%;left:32%;border-radius:50%;background:#442216;box-shadow:4px 4px 0 #442216;z-index:1}
+@media(max-width:360px){.cocoa-editorial .warm-qq-toggle{width:36px;height:36px}.cocoa-editorial .album-photo-stack{padding-inline:10px}}
+.cocoa-editorial .album-photo-stack .album-stack:not(:last-child){margin-bottom:clamp(-38px,-6vw,-18px)}
+.album-sticker.heart:before{content:none}
+.album-sticker.heart:after{inset:24%;width:auto;height:auto;transform:none;border-radius:0;clip-path:polygon(50% 19%,61% 7%,79% 5%,92% 16%,97% 33%,89% 51%,50% 94%,11% 51%,3% 33%,8% 16%,21% 5%,39% 7%)}
+
 </style></head>
 <body><main class="desktop"><section class="window" aria-label="유한𖤐따뜻따뜻"><header class="toolbar"><div class="history" id="history" hidden><button id="back" class="icon" aria-label="上一頁">←</button><button id="forward" class="icon" aria-label="下一頁">→</button></div><a class="brand" href="#cover" aria-label="유한 𖤐 따뜻따뜻">유한 <svg class="brand-star" aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M12 2.5 17.9 20.7 2.5 9.45 21.5 9.45 6.1 20.7Z"/></svg> 따뜻따뜻</a><span class="warm-date">03.21 ♡ 11.27</span><form id="searchForm" class="search"><svg class="magnify" aria-hidden="true" viewBox="0 0 22 22" fill="none"><circle cx="9.3" cy="9.3" r="6.1"/><path d="M13.7 13.7 19.4 19.4"/></svg><input id="searchInput" placeholder="搜尋檔案" aria-label="搜尋檔案" type="search"></form><div class="controls"><button class="icon" id="minimize" aria-label="收合視窗" title="收合視窗">−</button><button class="icon" id="maximize" aria-label="切換視窗大小" title="切換視窗大小">□</button><button class="icon" id="close" aria-label="返回封面" title="返回封面">×</button></div></header><section id="warmMast" class="warm-mast" hidden><h1>Warm <span>days.</span></h1><p>유단태 &amp; 한예영</p></section><nav id="tabs" aria-label="分頁" hidden></nav><section id="content" class="content" aria-live="polite"></section></section><footer class="desktop-footer"><span>YH © 따뜻따뜻</span><a id="adminEntry" hidden href="#admin">管理後台</a><span>유단태 ♡ 한예영</span></footer></main><dialog id="modal" aria-labelledby="dialogTitle"><div class="dialog-head"><span id="dialogTitle">ALBUM</span><button id="modalClose" class="icon" aria-label="關閉圖片">×</button></div><div id="modalBody"></div></dialog><script>
 window.YH_DATA = {
@@ -1884,6 +1937,8 @@ const YH_SOCIAL_DEFAULTS=[
  {id:"yeyoung",name:"한예영",handle:"ye.ong",image:"",bio:"",followers:"",following:""}
 ];
 function yhSocialDefaults(data){
+ // Keep existing cover records and supply only missing optional slots.
+ if(Array.isArray(data.cover))while(data.cover.length<2)data.cover.push({name:"",image:"",tone:data.cover.length?"purple":"gold"});
  const qq=Array.isArray(data.homeQQ)?data.homeQQ:[];
  data.homeQQ=[["pair","雙人 QQ（目前）"],["dantae","丹泰單人 QQ"],["yeyoung","奕煐單人 QQ"]].map(([id,title])=>({id,title,image:qq.find(x=>x.id===id)?.image||""}));
  if(!Array.isArray(data.socialAccounts))data.socialAccounts=JSON.parse(JSON.stringify(YH_SOCIAL_DEFAULTS));
@@ -2200,7 +2255,7 @@ const YHAdmin=(()=>{
   if(g==="refchars")return [desc(g,0,["refGuide","height"],"身高比較"),...["dantae","yeyoung"].map((id,i)=>desc(g,i+1,["refGuide","characters",id],id==="dantae"?"設定一｜柳丹泰":"設定二｜韓奕煐"))];
   if(g==="refstyles"){let a=[];for(const id of ["dantae","yeyoung"])for(const kind of ["outfits","hair"])d.refGuide.styling[id][kind].forEach((x,i)=>a.push(desc(g,a.length,["refGuide","styling",id,kind,i],(id==="dantae"?"丹泰":"奕煐")+" · "+(kind==="hair"?"髮型":"服裝")+" · "+(x.title||"未命名"))));return a}
   if(!Array.isArray(d[g]))return [];
-  return d[g].map((x,i)=>desc(g,i,[g,i],x.chinese||x.title||x.name||(g==="socialPosts"?(x.kind==="highlight"?"精選":"貼文")+" · "+(x.category==="dantae"?"丹泰":"奕煐")+(x.date?" · "+x.date:""):"未命名")));
+  return d[g].map((x,i)=>desc(g,i,[g,i],g==="cover"?"封面 "+String(i+1).padStart(2,"0")+(i===1?"（選填）":""):x.chinese||x.title||x.name||(g==="socialPosts"?(x.kind==="highlight"?"精選":"貼文")+" · "+(x.category==="dantae"?"丹泰":"奕煐")+(x.date?" · "+x.date:""):"未命名")));
  }
  function formField(v,p,g,k,label){
   const l=e(label||(g==="socialAccounts"&&k==="name"?"顯示名稱":labels[k])||k), a=' data-yh-field="'+pathstr(p)+'"';
@@ -2578,15 +2633,27 @@ function albumShown(f){
 function albumArtist(x){return x.artist||"未填寫"}
 function albumRatio(x){return /^\d+\/[1-9]\d*$/.test(x.ratio||"")&&Number(x.ratio.split("/")[0])>0?x.ratio:"4/5"}
 function albumCard(x,i=0){
- const angles=[-4.2,3.8,2.5,-3.4,-2.7,4.1],shift=[-2,1,1,-1,0,2];
- return '<button type="button" class="album-tile album-stack" data-open="album:'+esc(x.id)+'" aria-label="'+esc(x.title||"委託稿件")+'" style="--art-ratio:'+albumRatio(x)+';--photo-angle:'+angles[i%angles.length]+'deg;--photo-shift:'+shift[i%shift.length]+'px;--photo-layer:'+(i%6+1)+'">'+
- '<div class="album-polaroid"><div class="album-frame '+tone(x.tone)+'">'+(x.image?'<img draggable="false" src="'+path(x.image)+'" alt="'+esc(x.title||"委託稿件")+'" loading="lazy" decoding="async">':'<div class="album-placeholder"><span class="photoicon" aria-hidden="true"></span></div>')+'</div></div></button>';
+ const angles=[-5,5,3,-5,-4,5],stickers={0:"tape",3:"star",6:"heart",9:"tape"};
+ const sticker=stickers[i%11];
+ return '<button type="button" class="album-tile album-stack" data-open="album:'+esc(x.id)+'" aria-label="'+esc(x.title||"委託稿件")+'" style="--art-ratio:'+albumRatio(x)+';--photo-angle:'+angles[i%angles.length]+'deg;--photo-layer:'+(i+1)+'">'+
+ '<div class="album-polaroid"><div class="album-frame '+tone(x.tone)+'">'+(x.image?'<img draggable="false" src="'+path(x.image)+'" alt="'+esc(x.title||"委託稿件")+'" loading="lazy" decoding="async">':'<div class="album-placeholder"><span class="photoicon" aria-hidden="true"></span></div>')+'</div></div>'+(sticker?'<span class="album-sticker '+sticker+'" aria-hidden="true"></span>':"")+'</button>';
+}
+function albumCollage(shown){
+ if(shown.length===1)return '<div class="album-masonry album-photo-stack single-photo">'+albumCard(shown[0],0)+'</div>';
+ const columns=[[],[]],heights=[0,0];
+ shown.forEach((x,i)=>{
+  const col=i<2?i:heights[0]<=heights[1]?0:1;
+  const [w,h]=albumRatio(x).split("/").map(Number);
+  columns[col].push(albumCard(x,i));
+  heights[col]+=Math.max(.30,Math.min(4,h/w))+.02;
+ });
+ return '<div class="album-masonry album-photo-stack">'+columns.map((items,i)=>'<div class="album-collage-column column-'+i+'">'+items.join("")+'</div>').join("")+'</div>';
 }
 function albumPage(parts){
  const f=albumFilters(parts),shown=albumShown(f);
  return '<section class="album-page">'+editorialHead("The gallery.","委託稿件收藏")+
  '<nav class="album-character" aria-label="角色分類">'+albumCharacters.map(([k,v])=>'<a href="#'+albumRoute({character:k})+'" '+(f.character===k?'aria-current="true"':'')+'>'+esc(v)+'</a>').join("")+'</nav>'+
- (shown.length?'<div class="album-masonry album-photo-stack">'+shown.map(albumCard).join("")+'</div>':empty("這個分類目前沒有作品。"))+'</section>';
+ (shown.length?albumCollage(shown):empty("這個分類目前沒有作品。"))+'</section>';
 }
 function albumVersions(x){
  return [{image:x.image},...(Array.isArray(x.variants)?x.variants.filter(v=>v&&typeof v.image==="string"&&v.image):[])];
@@ -2849,13 +2916,18 @@ function socialOpen(id,version=0){
 }
 
 let qqPaused=false;
+function qqToggleIcon(){return '<span class="qq-control-icon" aria-hidden="true"></span>';}
+function coverStack(){
+ const uploaded=(D.cover||[]).filter(i=>i&&i.image).slice(0,2);
+ const photos=uploaded.length?uploaded:[D.cover?.[0]||{title:"雙人封面稿件",tone:"cream"}];
+ return '<div class="warm-photo-stack '+(photos.length===2?"two-covers":"one-cover")+'">'+photos.map((hero,i)=>'<figure class="warm-photo cover-'+i+'">'+art({...hero,title:"雙人封面稿件"})+'</figure>').join("")+'</div>';
+}
 function homeView(){
- const hero=D.cover.find(i=>i.image)||D.cover[0]||{title:"雙人封面稿件",tone:"cream"};
  const people=["dantae","yeyoung"].map(id=>D.profiles.find(p=>p.id===id));
  const qq=D.homeQQ||[], pair=qq.find(x=>x.id==="pair"&&x.image), singles=qq.filter(x=>x.id!=="pair"&&x.image);
  const runners=singles.length===2?singles:pair?[pair]:singles;
- return '<div class="warm-home-body"><div class="warm-hero"><figure class="warm-photo">'+art({...hero,title:"雙人封面稿件"})+'</figure><a class="warm-paw-badge" href="#files/couple" aria-label="雙人檔案 유&한"><span class="warm-paw" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></span><span>YH ♡</span></a><div class="warm-note"><strong>With you,<br>always.</strong><p>유단태 ♡ 한예영</p></div></div>'+
- '<div class="warm-qq-row">'+(runners.length?'<div class="warm-qq-track '+(qqPaused?"paused":"")+'">'+runners.map((r,i)=>'<div class="warm-runner" style="--runner-delay:'+(i*-2.2)+'s"><img draggable="false" src="'+path(r.image)+'" alt="'+esc(r.title)+'"></div>').join("")+'</div><button type="button" class="warm-qq-toggle" aria-pressed="'+qqPaused+'">'+(qqPaused?"繼續":"暫停")+'</button>':YHCloud.owner?'<p class="warm-qq-empty">QQ 人尚未設定，可於後台上傳。</p>':"")+'</div>'+
+ return '<div class="warm-home-body"><div class="warm-hero">'+coverStack()+'<a class="warm-paw-badge" href="#files/couple" aria-label="雙人檔案 유&한"><span class="warm-paw" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></span><span>YH ♡</span></a><div class="warm-note"><strong>With you,<br>always.</strong><p>유단태 ♡ 한예영</p></div></div>'+
+ '<div class="warm-qq-row">'+(runners.length?'<div class="warm-qq-track '+(qqPaused?"paused":"")+'">'+runners.map((r,i)=>'<div class="warm-runner" style="--runner-delay:'+(i*-2.2)+'s"><img draggable="false" src="'+path(r.image)+'" alt="'+esc(r.title)+'"></div>').join("")+'</div><button type="button" class="warm-qq-toggle" aria-pressed="'+qqPaused+'" aria-label="'+(qqPaused?"繼續 QQ 人動畫":"暫停 QQ 人動畫")+'" title="'+(qqPaused?"繼續":"暫停")+'">'+qqToggleIcon()+'</button>':YHCloud.owner?'<p class="warm-qq-empty">QQ 人尚未設定，可於後台上傳。</p>':"")+'</div>'+
  '<div class="warm-people">'+people.map(p=>'<section class="warm-person '+tone(p.tone)+'"><a class="warm-avatar" href="#files/'+p.id+'" aria-label="'+esc(p.korean)+'">'+((p.folderImage||p.image)?'<img draggable="false" src="'+path(p.folderImage||p.image)+'" alt="">':'<span class="photoicon" aria-hidden="true"></span>')+'</a><div><a class="warm-person-name" href="#files/'+p.id+'">'+esc(p.korean)+'</a>'+socialEntry(p.id)+'</div></section>').join("")+'</div></div>';
 }
 function render(){
@@ -2946,7 +3018,7 @@ modal.addEventListener("touchstart",e=>{socialTouch=e.target.closest(".social-po
 modal.addEventListener("touchend",e=>{if(!socialTouch||!socialModalPost)return;const dx=e.changedTouches[0].clientX-socialTouch[0],dy=e.changedTouches[0].clientY-socialTouch[1];socialTouch=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.5)socialOpen(socialModalPost.id,socialModalVersion+(dx<0?1:-1))},{passive:true});
 $("#modalClose").onclick=()=>modal.close();modal.addEventListener("click",e=>{if(e.target===modal)modal.close()});
 let touch=null;content.addEventListener("touchstart",e=>{if(e.touches.length===1)touch=[e.touches[0].clientX,e.touches[0].clientY]},{passive:true});content.addEventListener("touchend",e=>{if(!touch)return;let dx=e.changedTouches[0].clientX-touch[0],dy=e.changedTouches[0].clientY-touch[1];touch=null;if(Math.abs(dx)>80&&Math.abs(dx)>Math.abs(dy)*1.8&&names.includes(hash())){let i=names.indexOf(hash())+(dx<0?1:-1);if(names[i])go(names[i])}},{passive:true});
-content.addEventListener("click",e=>{const b=e.target.closest(".warm-qq-toggle");if(!b)return;qqPaused=!qqPaused;b.setAttribute("aria-pressed",String(qqPaused));b.textContent=qqPaused?"繼續":"暫停";content.querySelector(".warm-qq-track")?.classList.toggle("paused",qqPaused)});
+content.addEventListener("click",e=>{const b=e.target.closest(".warm-qq-toggle");if(!b)return;qqPaused=!qqPaused;b.setAttribute("aria-pressed",String(qqPaused));b.setAttribute("aria-label",qqPaused?"繼續 QQ 人動畫":"暫停 QQ 人動畫");b.title=qqPaused?"繼續":"暫停";content.querySelector(".warm-qq-track")?.classList.toggle("paused",qqPaused)});
 // Only intercept image-related saving gestures; normal text, scrolling and taps stay available.
 function isProtectedImageTarget(target){
  if(!(target instanceof Element)||!target.closest("#content,#modalBody"))return false;
