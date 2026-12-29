@@ -815,6 +815,59 @@ body{background:#fff;background-image:none}
 .chapter-copy p:empty{display:none}
 @media(max-width:720px){.cover.cover-single{padding:6px 0 16px;gap:14px}}
 
+/* YH 2.4 — bilingual novel reader and fictional IG conversations */
+.story-reader{--reading-size:17px;max-width:690px;margin:0 auto}
+.story-reader.reader-small{--reading-size:15px}
+.story-reader.reader-large{--reading-size:19px}
+.reader-tools{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.reader-font{display:inline-flex;gap:5px;align-items:center;color:#665d70;font-size:13px}
+.reader-font>span{font-size:18px;line-height:1;font-weight:600}
+.reader-font select{font:inherit;color:inherit;background:white;border:1px solid #e2dce8;border-radius:6px;padding:7px 4px;min-height:36px;max-width:100px}
+.reader-head{text-align:center;padding:30px 0 24px;margin-bottom:30px;border-color:#e8e2ea}
+.reader-head .story-ages{justify-content:center;flex-wrap:wrap}
+.reader-head h1{font-size:clamp(25px,4.5vw,34px);font-weight:650;letter-spacing:.025em;margin:14px 0 10px}
+.reader-head .meta{font-size:12px;color:#776e7c}
+.story-text{font-size:var(--reading-size);line-height:1.95;letter-spacing:.025em;color:#37333b;overflow-wrap:anywhere}
+.story-text>p{margin:0 0 1.05em;white-space:pre-wrap}
+.story-text .story-dialogue{margin:0 0 1.05em;padding-left:.55em}
+.story-text .dialogue-original{font-size:1em;line-height:1.65;margin:0;color:#39333f;white-space:pre-wrap}
+.story-text .dialogue-translation{font-size:.82em;line-height:1.75;margin:.12em 0 0;color:#756b80;white-space:pre-wrap}
+.story-scene{display:flex;align-items:center;justify-content:center;gap:10px;color:#b5a0c3;margin:2em auto 2.05em;max-width:135px}
+.story-scene span{width:40px;height:1px;background:#e5dce9}
+.story-scene i{font-style:normal;font-size:20px;line-height:1}
+.story-ig{margin:1.65em 0 1.85em;background:#fff;border:1px solid #e3dce8;border-radius:13px;overflow:hidden;box-shadow:0 3px 11px #4a36480a;letter-spacing:0}
+.ig-card-head{display:flex;align-items:center;gap:10px;padding:13px 15px;border-bottom:1px solid #ede8ef;background:#fdfbfe}
+.ig-card-head strong{display:block;line-height:1.35;font-size:14px;color:#403747;font-weight:650}
+.ig-card-head div>span{display:block;line-height:1.25;font-size:11px;color:#786c80;margin-top:2px}
+.ig-camera{display:inline-block;position:relative;flex:none;width:23px;height:23px;border:1.5px solid #877394;border-radius:7px}
+.ig-camera:before{content:"";position:absolute;inset:5px;border:1.5px solid #877394;border-radius:50%}
+.ig-camera:after{content:"";position:absolute;right:3px;top:3px;width:3px;height:3px;background:#877394;border-radius:50%}
+.ig-date,.ig-context{text-align:center;padding:14px 10px 0;color:#766c7d;font-size:.75em;line-height:1.5;white-space:pre-wrap}
+.ig-messages{display:flex;flex-direction:column;gap:13px;padding:17px 15px 19px}
+.ig-group{display:flex;flex-direction:column;gap:5px;align-items:flex-start;max-width:100%}
+.ig-group.yeyoung{align-items:flex-end}
+.ig-sender{font-size:.68em;color:#776b7e;line-height:1.3;margin:0 3px 1px;overflow-wrap:anywhere}
+.ig-bubble{width:fit-content;max-width:87%;min-width:0;padding:10px 13px;background:#fcf1d7;border-radius:11px 11px 11px 3px;line-height:1.5;color:#3d3740;overflow-wrap:anywhere;white-space:pre-wrap}
+.ig-group.yeyoung .ig-bubble{background:#e9dff1;border-radius:11px 11px 3px 11px}
+.ig-message{font-size:.92em;line-height:1.55}
+.ig-translation{font-size:.76em;color:#6f6479;line-height:1.55;margin-top:4px}
+.ig-attachment{font-size:.73em;color:#776b7e;border:1px dashed #e3dce8;border-radius:6px;padding:6px 9px}
+.ig-notification{display:flex;align-items:center;gap:9px;margin:1em 0 1.2em;width:fit-content;max-width:100%;padding:8px 12px;background:#f8f5fa;border:1px solid #e9e2ed;border-radius:9px;color:#685c71;font-size:.8em}
+.ig-notification .ig-camera{width:18px;height:18px;border-radius:5px}
+.ig-notification .ig-camera:before{inset:4px}
+.ig-notification .ig-camera:after{right:2px;top:2px;width:2px;height:2px}
+@media(max-width:600px){
+ .story-reader{--reading-size:16px}
+ .story-reader.reader-small{--reading-size:14px}
+ .story-reader.reader-large{--reading-size:18px}
+ .reader-head{padding:25px 0 21px;margin-bottom:23px}
+ .story-text{line-height:1.9;letter-spacing:.015em}
+ .story-text .story-dialogue{padding-left:.2em}
+ .ig-messages{padding:14px 11px 16px;gap:12px}
+ .ig-card-head{padding:11px 12px}
+ .ig-bubble{max-width:90%;padding:9px 11px}
+}
+
 </style></head>
 <body><main class="desktop"><section class="window" aria-label="유한𖤐따뜻따뜻"><header class="toolbar"><div class="history" id="history" hidden><button id="back" class="icon" aria-label="上一頁">←</button><button id="forward" class="icon" aria-label="下一頁">→</button></div><a class="brand" href="#cover" aria-label="유한 𖤐 따뜻따뜻">유한 <svg class="brand-star" aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M12 2.5 17.9 20.7 2.5 9.45 21.5 9.45 6.1 20.7Z"/></svg> 따뜻따뜻</a><form id="searchForm" class="search"><svg class="magnify" aria-hidden="true" viewBox="0 0 22 22" fill="none"><circle cx="9.3" cy="9.3" r="6.1"/><path d="M13.7 13.7 19.4 19.4"/></svg><input id="searchInput" placeholder="搜尋檔案" aria-label="搜尋檔案" type="search"></form><div class="controls"><button class="icon" id="minimize" aria-label="收合視窗" title="收合視窗">−</button><button class="icon" id="maximize" aria-label="切換視窗大小" title="切換視窗大小">□</button><button class="icon" id="close" aria-label="返回封面" title="返回封面">×</button></div></header><nav id="tabs" aria-label="分頁" hidden></nav><section id="content" class="content" aria-live="polite"></section></section><footer class="desktop-footer"><span>YH © 따뜻따뜻</span><a id="adminEntry" hidden href="#admin">管理後台</a><span>유단태 ♡ 한예영</span></footer></main><dialog id="modal" aria-labelledby="dialogTitle"><div class="dialog-head"><span id="dialogTitle">ALBUM</span><button id="modalClose" class="icon" aria-label="關閉圖片">×</button></div><div id="modalBody"></div></dialog><script>
 window.YH_DATA = {
@@ -1700,20 +1753,111 @@ function storyInline(raw){
   return esc(t.replace(/\\([_\[\]\\])/g,"$1"));
  }).join("");
 }
+function storyPlain(raw){
+ return String(raw||"").replace(/<\/?(?:b|i|u)>|<span color="(?:gray|brown|purple|yellow|green|yellow_bg|purple_bg)">|<\/span>/g,"").replace(/<br\s*\/>/g,"\n").replace(/\\([_\[\]\\])/g,"$1").trim();
+}
+const storyHasKorean=s=>/[\u1100-\u11ff\u3130-\u318f\uac00-\ud7af]/.test(s);
+const storyHasChinese=s=>/[\u3400-\u9fff]/.test(s);
+const storySender=p=>{
+ const m=storyPlain(p).match(/^@(on1yudantae_|ye\.ong)\s*[:：]?$/i);
+ return m?m[1].toLowerCase():"";
+};
+function storyIGHead(p){
+ const t=storyPlain(p);
+ return /^Instagram(?:\s+(?:KST\s+)?(?:\d|上午|下午|晚上|早上|回覆了你的限時動態)[\s\S]*)?$/i.test(t)&&t.length<65?t:null;
+}
+function storyTranslation(p){
+ const t=storyPlain(p);
+ return storyHasChinese(t)&&!storyHasKorean(t)&&!/^（[^）]*傳送了[^）]*）$/.test(t);
+}
+function storyQuotePair(a,b){
+ const x=storyPlain(a),y=storyPlain(b);
+ return /^「[\s\S]+」$/.test(x)&&storyHasKorean(x)&&/^(?:「[\s\S]+」|（[\s\S]+）|\([\s\S]+\))$/.test(y)&&storyHasChinese(y)&&!storyHasKorean(y);
+}
+function storyDialogue(a,b){
+ const y=storyPlain(b).trim();
+ return '<div class="story-dialogue"><p class="dialogue-original" lang="ko">'+storyInline(a)+'</p><p class="dialogue-translation" lang="zh-Hant">（'+storyInline(y.slice(1,-1))+'）</p></div>';
+}
+function storyIGMessage(parts,i){
+ const raw=parts[i],p=storyPlain(raw);
+ if(!p||p==="<p />"||p==="---"||storySender(raw)||storyIGHead(raw))return null;
+ if(/^（[^）]*(?:傳送|傳來|貼圖|照片|圖片)[^）]*）$/.test(p))return {kind:"note",text:p,next:i+1};
+ if(!storyHasKorean(p))return null;
+ // Both languages sometimes appear in the same paragraph, on separate lines or separated by a space.
+ const lines=p.split(/\n+/).map(x=>x.trim()).filter(Boolean);
+ if(lines.length===2&&storyHasKorean(lines[0])&&storyTranslation(lines[1]))return {original:lines[0],translation:lines[1],next:i+1};
+ const inline=p.match(/^(.+?)[ \t]+([\u3400-\u9fff][\s\S]*)$/);
+ if(inline&&storyHasKorean(inline[1])&&!storyHasChinese(inline[1])&&storyTranslation(inline[2]))return {original:inline[1],translation:inline[2],next:i+1};
+ if(storyHasChinese(p))return null;
+ if(i+1<parts.length&&storyTranslation(parts[i+1])&&!storySender(parts[i+1])&&!storyIGHead(parts[i+1]))return {original:p,translation:storyPlain(parts[i+1]),next:i+2};
+ // An untranslated message is still displayed if clearly Korean; not a fabricated translation.
+ return {original:p,translation:"",next:i+1};
+}
+function storyIGCard(parts,start,context){
+ let i=start,groups=[];
+ while(i<parts.length){
+  const sender=storySender(parts[i]);
+  if(!sender)break;
+  let next=i+1,msgs=[];
+  while(next<parts.length){
+   const m=storyIGMessage(parts,next);
+   if(!m)break;
+   msgs.push(m);next=m.next;
+  }
+  if(!msgs.length)break;
+  groups.push({sender,msgs});i=next;
+ }
+ if(!groups.length)return null;
+ const info=String(context||"").replace(/^Instagram\s*/i,"").trim();
+ const isReply=info.startsWith("回覆了");
+ const header='<div class="ig-card-head"><span class="ig-camera" aria-hidden="true"></span><div><strong>Instagram</strong><span>Direct messages</span></div></div>';
+ const meta=info?'<div class="'+(isReply?"ig-context":"ig-date")+'">'+esc(info)+'</div>':"";
+ const body=groups.map(({sender,msgs})=>{
+  const side=sender==="on1yudantae_"?"dantae":"yeyoung";
+  let html='<div class="ig-group '+side+'"><span class="ig-sender">'+esc("@"+sender)+'</span>';
+  for(const m of msgs){
+   if(m.kind==="note"){html+='<div class="ig-attachment">'+esc(m.text)+'</div>';continue;}
+   html+='<div class="ig-bubble"><div class="ig-message" lang="ko">'+esc(m.original)+'</div>'+(m.translation?'<div class="ig-translation" lang="zh-Hant">'+esc(m.translation)+'</div>':"")+'</div>';
+  }
+  return html+'</div>';
+ }).join("");
+ return {html:'<section class="story-ig" aria-label="Instagram 私訊">'+header+meta+'<div class="ig-messages">'+body+'</div></section>',next:i};
+}
+let storyFont="regular";
+try{const saved=localStorage.getItem("yh-story-font");if(["small","regular","large"].includes(saved))storyFont=saved}catch{}
 function storyBody(raw){
- let html="",toggle=false;
- for(let part of String(raw||"").replace(/<toggle heading="h3">\s*([^\n]+)/g,"\n\n<yh-summary>$1</yh-summary>\n\n").replace(/<\/toggle>/g,"\n\n</toggle>\n\n").split(/\n\s*\n/)){
-  part=part.trim();if(!part||part==="<p />"){if(part)html+='<div class="story-space" aria-hidden="true"></div>';continue;}
-  if(part==="---"){html+="<hr>";continue;}
-  if(part.startsWith("<yh-summary>")){html+='<details class="story-extra"><summary>'+storyInline(part.replace(/<\/?yh-summary>/g,""))+'</summary><div>';toggle=true;continue;}
-  if(part==="</toggle>"){if(toggle)html+="</div></details>";toggle=false;continue;}
-  html+="<p>"+storyInline(part)+"</p>";
+ let html="",toggle=false,pendingIG="";
+ const parts=String(raw||"").replace(/<toggle heading="h3">\s*([^\n]+)/g,"\n\n<yh-summary>$1</yh-summary>\n\n").replace(/<\/toggle>/g,"\n\n</toggle>\n\n").split(/\n\s*\n/).map(p=>p.trim()).filter(Boolean);
+ for(let i=0;i<parts.length;){
+  const part=parts[i],plain=storyPlain(part),head=storyIGHead(part);
+  if(head&&parts.slice(i+1,i+6).some(p=>storySender(p))){
+   pendingIG=head;i++;if(parts[i]==="---")i++;continue;
+  }
+  if(storySender(part)){
+   const card=storyIGCard(parts,i,pendingIG);
+   if(card){html+=card.html;pendingIG="";i=card.next;continue;}
+  }
+  if(/^@(on1yudantae_|ye\.ong)\s*開始追蹤你[。！!]?$/i.test(plain)){
+   html+='<div class="ig-notification"><span class="ig-camera" aria-hidden="true"></span><span>'+esc(plain)+'</span></div>';i++;continue;
+  }
+  if(storyQuotePair(part,parts[i+1]||"")){
+   html+=storyDialogue(part,parts[i+1]);i+=2;continue;
+  }
+  const two=part.split(/\n+/);
+  if(two.length===2&&storyQuotePair(two[0],two[1])){
+   html+=storyDialogue(two[0],two[1]);i++;continue;
+  }
+  if(part==="<p />"){html+='<div class="story-space" aria-hidden="true"></div>';i++;continue;}
+  if(part==="---"){html+='<div class="story-scene" role="separator"><span></span><i aria-hidden="true">✧</i><span></span></div>';i++;continue;}
+  if(part.startsWith("<yh-summary>")){html+='<details class="story-extra"><summary>'+storyInline(part.replace(/<\/?yh-summary>/g,""))+'</summary><div>';toggle=true;i++;continue;}
+  if(part==="</toggle>"){if(toggle)html+="</div></details>";toggle=false;i++;continue;}
+  html+="<p>"+storyInline(part)+"</p>";i++;
  }
  return html+(toggle?"</div></details>":"");
 }
 function storyRead(s,back){
  const note=!!s.category;
- return '<article class="story-reader"><a class="back-link" href="#'+back+'">← 返回'+(back.includes("timeline")?"時間線":"章節列表")+'</a><header class="reader-head">'+ages(s.date,s.end)+'<h1>'+esc(s.title)+'</h1><p class="meta">'+esc(fmtDate(s.date)+(s.end?" – "+fmtDate(s.end):"")+(s.place?" · "+s.place:"")+(s.time?" · "+s.time:""))+'</p>'+(s.meta?'<div class="reader-metadata">'+esc(s.meta)+'</div>':'')+'</header><div class="story-text">'+(s.body?storyBody(s.body):empty("目前沒有故事正文。"))+'</div>'+(!note?'<nav class="reader-nav">'+chapterNav(s)+'</nav>':'')+'</article>';
+ return '<article class="story-reader reader-'+storyFont+'"><div class="reader-tools"><a class="back-link" href="#'+back+'">← 返回'+(back.includes("timeline")?"時間線":"章節列表")+'</a><label class="reader-font"><span aria-hidden="true">Aa</span><select aria-label="故事字體大小" id="storyFont">'+[["small","小字"],["regular","標準"],["large","大字"]].map(([k,v])=>'<option value="'+k+'" '+(storyFont===k?'selected':'')+'>'+v+'</option>').join("")+'</select></label></div><header class="reader-head">'+ages(s.date,s.end)+'<h1>'+esc(s.title)+'</h1><p class="meta">'+esc(fmtDate(s.date)+(s.end?" – "+fmtDate(s.end):"")+(s.place?" · "+s.place:"")+(s.time?" · "+s.time:""))+'</p>'+(s.meta?'<div class="reader-metadata">'+esc(s.meta)+'</div>':'')+'</header><div class="story-text">'+(s.body?storyBody(s.body):empty("目前沒有故事正文。"))+'</div>'+(!note?'<nav class="reader-nav">'+chapterNav(s)+'</nav>':'')+'</article>';
 }
 function chapterNav(s){
  const i=D.stories.indexOf(s);
@@ -2024,6 +2168,7 @@ let modal=$("#modal");
 function openItem(key){const [type,id]=key.split(":");modal.classList.remove("ref-dialog");if(type==="album"){modal.classList.remove("outfit-dialog");albumOpen(id);return}if(type==="outfit")outfitOpen(id);if(type==="refimage")refOpen(id)}
 content.addEventListener("submit",YHCloud.submit);content.addEventListener("submit",YHAdmin.batch);content.addEventListener("change",YHCloud.change);content.addEventListener("click",YHCloud.click);content.addEventListener("click",YHAdmin.click);content.addEventListener("input",YHAdmin.change);content.addEventListener("change",YHAdmin.change);
 content.addEventListener("input",commissionChange);content.addEventListener("change",commissionChange);
+content.addEventListener("change",e=>{if(e.target.id!=="storyFont"||!["small","regular","large"].includes(e.target.value))return;storyFont=e.target.value;const reader=e.target.closest(".story-reader");if(reader){reader.classList.remove("reader-small","reader-regular","reader-large");reader.classList.add("reader-"+storyFont)}try{localStorage.setItem("yh-story-font",storyFont)}catch{}});
 content.addEventListener("change",e=>{const select=e.target.closest("[data-outfit-pair]");if(!select)return;outfitPair[select.dataset.outfitPair]=select.value;go(outfitPairRoute());});
 modal.addEventListener("click",e=>{const pair=e.target.closest("[data-pair-route]");if(pair){modal.close();go(pair.dataset.pairRoute)}});
 modal.addEventListener("click",e=>{const step=e.target.closest("[data-album-step]");if(step&&!step.disabled){albumModalShow(albumModalIndex+Number(step.dataset.albumStep));const next=modal.querySelector('[data-album-step="'+step.dataset.albumStep+'"]');if(next&&!next.disabled)next.focus();else $("#modalClose").focus();}});
