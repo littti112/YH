@@ -1119,6 +1119,24 @@ img[data-yh-pending="failed"]{opacity:.65}
 .admin-github-image input{width:100%;min-width:0;padding:7px;border:1px solid #ded6e3;border-radius:5px;font:inherit}
 .admin-github-image small{display:block;margin-bottom:6px;line-height:1.4;color:#786e7b}
 
+/* YH 3.1 — compact browser windows for album thumbnails only. */
+.album-page .album-tile{border:0;border-radius:0;box-shadow:none;background:transparent;overflow:visible;margin-bottom:16px}
+.album-page .album-tile:hover{transform:none;box-shadow:none}
+.album-mini-window{display:block;overflow:hidden;border:1px solid #bdb2c0;border-radius:7px;background:#fff;box-shadow:0 2px 4px #51455c09;transition:border-color .15s}
+.album-mini-bar{height:18px;display:flex;align-items:center;justify-content:space-between;padding:0 6px;background:#f7f3fa;border-bottom:1px solid #d9d0dd;color:#9b8ba6}
+.album-mini-dots{display:flex;gap:3px;align-items:center}
+.album-mini-dots i{width:5px;height:5px;display:block;border-radius:50%;background:#dfd2ea}
+.album-mini-dots i:first-child{background:#ebd9a9}
+.album-mini-dots i:last-child{background:#edcfd3}
+.album-mini-open{width:7px;height:7px;border:1px solid currentColor;border-radius:1px;display:block;position:relative}
+.album-mini-window .album-frame,.album-mini-window .album-frame:has(img){border:0;border-radius:0;overflow:hidden;box-shadow:none}
+.album-mini-window .album-frame img{border:0;border-radius:0;display:block;width:100%;height:auto;object-fit:contain}
+.album-mini-window .album-frame img[data-yh-pending]{height:100%}
+.album-page .album-caption{padding:5px 1px 0;background:transparent}
+.album-page .album-tile:hover .album-mini-window{border-color:#9c88ac}
+.album-page .album-tile:focus-visible{outline-offset:3px}
+@media(max-width:720px){.album-mini-bar{height:16px}.album-mini-window{border-radius:6px}.album-page .album-tile{margin-bottom:13px}}
+
 </style></head>
 <body><main class="desktop"><section class="window" aria-label="유한𖤐따뜻따뜻"><header class="toolbar"><div class="history" id="history" hidden><button id="back" class="icon" aria-label="上一頁">←</button><button id="forward" class="icon" aria-label="下一頁">→</button></div><a class="brand" href="#cover" aria-label="유한 𖤐 따뜻따뜻">유한 <svg class="brand-star" aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M12 2.5 17.9 20.7 2.5 9.45 21.5 9.45 6.1 20.7Z"/></svg> 따뜻따뜻</a><form id="searchForm" class="search"><svg class="magnify" aria-hidden="true" viewBox="0 0 22 22" fill="none"><circle cx="9.3" cy="9.3" r="6.1"/><path d="M13.7 13.7 19.4 19.4"/></svg><input id="searchInput" placeholder="搜尋檔案" aria-label="搜尋檔案" type="search"></form><div class="controls"><button class="icon" id="minimize" aria-label="收合視窗" title="收合視窗">−</button><button class="icon" id="maximize" aria-label="切換視窗大小" title="切換視窗大小">□</button><button class="icon" id="close" aria-label="返回封面" title="返回封面">×</button></div></header><nav id="tabs" aria-label="分頁" hidden></nav><section id="content" class="content" aria-live="polite"></section></section><footer class="desktop-footer"><span>YH © 따뜻따뜻</span><a id="adminEntry" hidden href="#admin">管理後台</a><span>유단태 ♡ 한예영</span></footer></main><dialog id="modal" aria-labelledby="dialogTitle"><div class="dialog-head"><span id="dialogTitle">ALBUM</span><button id="modalClose" class="icon" aria-label="關閉圖片">×</button></div><div id="modalBody"></div></dialog><script>
 window.YH_DATA = {
@@ -2307,7 +2325,7 @@ function albumArtist(x){return x.artist||"未填寫"}
 function albumRatio(x){return /^\d+\/[1-9]\d*$/.test(x.ratio||"")&&Number(x.ratio.split("/")[0])>0?x.ratio:"4/5"}
 function albumCard(x){
  return '<button type="button" class="album-tile" data-open="album:'+esc(x.id)+'" aria-label="'+esc(x.title+'，繪師 '+albumArtist(x))+'" style="--art-ratio:'+albumRatio(x)+'">'+
- '<div class="album-frame '+tone(x.tone)+'">'+(x.image?'<img src="'+path(x.image)+'" alt="'+esc(x.title)+'" loading="lazy" decoding="async">':'<div class="album-placeholder"><span class="photoicon" aria-hidden="true"></span><span>IMAGE</span></div>')+'</div>'+
+ '<div class="album-mini-window"><div class="album-mini-bar" aria-hidden="true"><span class="album-mini-dots"><i></i><i></i><i></i></span><span class="album-mini-open"></span></div><div class="album-frame '+tone(x.tone)+'">'+(x.image?'<img src="'+path(x.image)+'" alt="'+esc(x.title)+'" loading="lazy" decoding="async">':'<div class="album-placeholder"><span class="photoicon" aria-hidden="true"></span><span>IMAGE</span></div>')+'</div></div>'+
  '<div class="album-caption"><span class="album-credit">© '+esc(albumArtist(x))+'</span></div></button>';
 }
 function albumPage(parts){
