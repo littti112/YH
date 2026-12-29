@@ -2342,7 +2342,7 @@ const YHCloud=(()=>{
  function loginView(){return '<section class="cloud-login"><h1>YH 管理員登入</h1><p>請使用在 Supabase 建立的管理員帳號。</p><form id="yhCloudLogin"><label>電子郵件<input type="email" name="email" autocomplete="username" required></label><label>密碼<input type="password" name="password" autocomplete="current-password" required></label><button class="admin-primary" '+(busy?'disabled':'')+'>登入</button></form><p role="status">'+esc(status)+'</p><a href="#cover">返回網站</a></section>'}
  function waitView(){return '<section class="cloud-login"><h1>YH</h1><p>正在連線至資料庫…</p></section>'}
  function closedView(){return '<section class="cloud-login"><h1>YH</h1><p>網站尚未公開。</p></section>'}
- function controls(){return '<div class="cloud-strip"><span>目前編輯私人草稿</span><label class="cloud-upload">匯入網站初始資料 JSON<input type="file" accept=".json,application/json" id="yhCloudImport"></label><label class="cloud-upload">僅匯入主線故事 JSON<input type="file" accept=".json,application/json" id="yhStoryImport"></label><button id="yhPublish">發布網站</button><button id="yhUnpublish">停止公開</button><button id="yhCloudLogout">登出</button></div><p role="status" class="admin-status">'+esc(status)+'</p>'}
+ function controls(){return '<div class="cloud-strip"><span>目前編輯私人草稿</span><label class="cloud-upload">匯入網站初始資料 JSON<input type="file" accept=".json,application/json" id="yhCloudImport"></label><label class="cloud-upload">僅匯入主線故事 JSON<input type="file" accept=".json,application/json" id="yhStoryImport"></label><label class="cloud-upload">僅新增 Inbox 聊天 JSON<input type="file" accept=".json,application/json" id="yhInboxImport"></label><button id="yhPublish">發布網站</button><button id="yhUnpublish">停止公開</button><button id="yhCloudLogout">登出</button></div><p role="status" class="admin-status">'+esc(status)+'</p>'}
  async function submit(e){if(e.target.id!=="yhCloudLogin")return;e.preventDefault();if(busy)return;const f=new FormData(e.target),email=String(f.get("email")),password=String(f.get("password"));busy=true;status="登入中…";render();try{await login(email,password)}catch(err){status="登入失敗："+err.message}finally{busy=false;render()}}
  function applyStoryUpdate(current,pack){
   if(pack?.type!=="yh-story-update-v1"||!Array.isArray(pack.stories)||!pack.stories.length||pack.stories.some(s=>!s||!/^ep[0-9]+$/.test(s.id)||typeof s.title!=="string"||!s.title.trim()||!/^\d{4}-\d{2}-\d{2}$/.test(s.date)||!Number.isFinite(Date.parse(s.date))||typeof s.body!=="string"||!s.body.trim()||typeof s.place!=="string"||typeof s.time!=="string"||typeof s.summary!=="string")||new Set(pack.stories.map(s=>s.id)).size!==pack.stories.length)throw Error("不是可用的主線故事更新檔");
@@ -2354,16 +2354,24 @@ const YHCloud=(()=>{
   d.timeline.sort((a,b)=>a.date.localeCompare(b.date));
   return d;
  }
+ function appendInbox(current,pack){
+  if(pack?.type!=="yh-inbox-import-v1"||!Array.isArray(pack.inbox)||!pack.inbox.length||new Set(pack.inbox.map(t=>t?.id)).size!==pack.inbox.length||pack.inbox.some(t=>!t||typeof t.id!=="string"||!/^[a-zA-Z0-9_-]+$/.test(t.id)||typeof t.title!=="string"||!t.title.trim()||typeof t.date!=="string"||typeof t.time!=="string"||typeof t.hidden!=="boolean"||!Array.isArray(t.messages)||!t.messages.length||t.messages.some(m=>!m||!["dantae","yeyoung"].includes(m.sender)||typeof m.text!=="string"||typeof m.translation!=="string"||typeof m.time!=="string"||typeof m.image!=="string"||(!m.text.trim()&&!m.image))))throw Error("不是可用的 INBOX 聊天匯入檔");
+  const d=clone(current);if(!Array.isArray(d.inbox))d.inbox=[];
+  const ids=new Set(d.inbox.map(t=>t.id));
+  const added=pack.inbox.filter(t=>!ids.has(t.id)).map(t=>({id:t.id,title:t.title,date:t.date,time:t.time,hidden:t.hidden,messages:t.messages.map(m=>({sender:m.sender,text:m.text,translation:m.translation,time:m.time,image:m.image}))}));
+  d.inbox.push(...added);return {data:d,count:added.length};
+ }
  async function change(e){
-  const onlyStory=e.target.id==="yhStoryImport";
-  if((!onlyStory&&e.target.id!=="yhCloudImport")||e.type!=="change"||!owner||busy||YHAdmin.saving)return;
+  const onlyStory=e.target.id==="yhStoryImport",onlyInbox=e.target.id==="yhInboxImport";
+  if((!onlyStory&&!onlyInbox&&e.target.id!=="yhCloudImport")||e.type!=="change"||!owner||busy||YHAdmin.saving)return;
   const f=e.target.files[0];if(!f)return;
-  if(!confirm(onlyStory?"更新主線故事及其連結的時間線事件？其他角色、圖片、衣櫃、日常及未連結主線的時間線內容保留。":"將此 JSON 匯入私人草稿？現有草稿會被替換。")){e.target.value="";return;}
+  if(!confirm(onlyInbox?"將聊天紀錄新增至私人草稿？同 ID 紀錄會略過，所有現有資料都會保留。":onlyStory?"更新主線故事及其連結的時間線事件？其他角色、圖片、衣櫃、日常及未連結主線的時間線內容保留。":"將此 JSON 匯入私人草稿？現有草稿會被替換。")){e.target.value="";return;}
   busy=true;status="正在匯入…";render();
-  try{const pack=JSON.parse(await f.text()),d=onlyStory?applyStoryUpdate(window.YH_DATA,pack):pack;
+  try{const pack=JSON.parse(await f.text()),inboxResult=onlyInbox?appendInbox(window.YH_DATA,pack):null,d=inboxResult?inboxResult.data:onlyStory?applyStoryUpdate(window.YH_DATA,pack):pack;
    if(!safeData(d))throw Error("不是可用的 YH 資料檔");
-   if(!onlyStory){d.album=d.album.filter(x=>!x.placeholder||x.image);d.outfits=d.outfits.filter(x=>!x.placeholder||x.image);}
-   yhSocialDefaults(d);await saveDraft(d);replaceData(d);YHAdmin.reset();status=onlyStory?"主線故事與章節時間線已更新至私人草稿，其他資料保留。":"已匯入私人草稿。";
+   if(!onlyStory&&!onlyInbox){d.album=d.album.filter(x=>!x.placeholder||x.image);d.outfits=d.outfits.filter(x=>!x.placeholder||x.image);}
+   if(onlyInbox&&!inboxResult.count){status="這批聊天紀錄已存在，未覆蓋任何資料。";return;}
+   yhSocialDefaults(d);await saveDraft(d);replaceData(d);YHAdmin.reset();status=onlyInbox?"已新增 "+inboxResult.count+" 篇聊天紀錄至私人草稿；原有資料保留。":onlyStory?"主線故事與章節時間線已更新至私人草稿，其他資料保留。":"已匯入私人草稿。";
   }catch(err){status="匯入失敗："+err.message}finally{busy=false;render()}
  }
  async function click(e){
