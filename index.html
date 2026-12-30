@@ -2077,6 +2077,51 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  .cocoa-editorial .magazine-profile .profile-editorial-details .ed-nicknames>.file-detail{padding:10px}
 }
 
+/* B: offset magazine contents. The contents stay separate from full-width chapter spreads. */
+.cocoa-editorial .magazine-profile .profile-contents-b .profile-contents-head{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid #c3afa3;padding:0 0 5px}
+.cocoa-editorial .magazine-profile .profile-contents-b .profile-contents-head>span{font-size:11px;letter-spacing:.12em;font-weight:750;color:#725950}
+.cocoa-editorial .magazine-profile .profile-contents-b .file-section-controls{margin:0;padding:0;gap:12px}
+.cocoa-editorial .magazine-profile .profile-contents-b .file-section-controls button{white-space:nowrap;font-size:11px;min-height:44px}
+.cocoa-editorial .magazine-profile .profile-contents-b .profile-chapter-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:10px 0 9px;align-items:stretch}
+.cocoa-editorial .magazine-profile .profile-contents-b .profile-chapter-tile{position:relative;min-width:0;min-height:83px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;border:0;border-radius:0;box-shadow:none;background:#f0e8f2;color:#442216;padding:13px 12px;text-align:left;overflow:visible}
+.cocoa-editorial .magazine-profile .profile-contents-b .profile-chapter-title{font:700 italic clamp(19px,5.2vw,25px)/1.08 Georgia,serif;letter-spacing:-.04em;overflow-wrap:anywhere}
+.cocoa-editorial .magazine-profile .profile-contents-b .profile-chapter-caption{font-size:11px;color:#725950;line-height:1.3;padding-right:17px}
+.cocoa-editorial .magazine-profile .profile-contents-b .profile-chapter-mark{font-size:15px;font-weight:400;position:absolute;bottom:8px;right:10px;color:#78508b}
+.cocoa-editorial .magazine-profile .profile-contents-b .profile-chapter-tile:first-child{grid-column:1/-1;min-height:86px;background:#442216;color:#feeb9c;flex-direction:row;align-items:center;justify-content:space-between;padding:15px 21px 15px 15px}
+.cocoa-editorial .magazine-profile .profile-contents-b .profile-chapter-tile:first-child .profile-chapter-title{font-size:clamp(27px,8vw,37px)}
+.cocoa-editorial .magazine-profile .profile-contents-b .profile-chapter-tile:first-child .profile-chapter-caption,.cocoa-editorial .magazine-profile .profile-contents-b .profile-chapter-tile:first-child .profile-chapter-mark{color:#feeb9c}
+.cocoa-editorial .magazine-profile .profile-contents-b .profile-chapter-tile:nth-child(4n+2){background:#feeb9c}
+.cocoa-editorial .magazine-profile .profile-contents-b .profile-chapter-tile:nth-child(4n+3){background:#efe4f2;transform:translateY(5px)}
+.cocoa-editorial .magazine-profile .profile-contents-b .profile-chapter-tile:nth-child(4n+4){background:#f3eee9}
+.cocoa-editorial .magazine-profile .profile-contents-b .profile-chapter-tile:nth-child(4n+5){background:#cba1d4;transform:translateY(5px)}
+.cocoa-editorial .magazine-profile.purple .profile-contents-b .profile-chapter-tile:nth-child(4n+2){background:#cba1d4}
+.cocoa-editorial .magazine-profile.purple .profile-contents-b .profile-chapter-tile:nth-child(4n+5){background:#feeb9c}
+.cocoa-editorial .magazine-profile.pair-tone .profile-contents-b .profile-chapter-tile:nth-child(3){background:#cba1d4}
+.cocoa-editorial .magazine-profile .profile-contents-b .profile-chapter-tile[aria-expanded=true]{outline:2px solid #442216;outline-offset:-2px}
+.cocoa-editorial .magazine-profile .profile-contents-b .profile-chapter-tile:first-child[aria-expanded=true]{outline-color:#dfba60;outline-offset:-4px}
+.cocoa-editorial .magazine-profile .profile-contents-b .profile-chapter-tile:focus-visible{outline:2px solid #78508b;outline-offset:2px}
+.cocoa-editorial .magazine-profile .profile-contents-b .profile-chapter-panels{min-width:0}
+.cocoa-editorial .magazine-profile .profile-contents-b .profile-chapter-panels .file-section:not([open]){display:none}
+.cocoa-editorial .magazine-profile .profile-contents-b .profile-chapter-panels .file-section[open]{margin-top:12px;scroll-margin-top:calc(62px + env(safe-area-inset-top,0px));border-bottom:1px solid #b9a69b}
+.cocoa-editorial .magazine-profile .profile-contents-b .profile-chapter-panels .file-section[open] summary{padding-top:14px}
+.cocoa-editorial .magazine-profile .profile-editorial-details .ed-hair-photos{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;min-width:0;padding:4px 3px}
+.cocoa-editorial .magazine-profile .profile-editorial-details .ed-hair-count-2{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cocoa-editorial .magazine-profile .profile-editorial-details .ed-hair-photo{display:block;position:relative;min-width:0;width:100%;aspect-ratio:4/5;padding:5px;margin:0;border:1px solid #a88d81;border-radius:0;background:#fff;box-shadow:none;transform:rotate(-2deg)}
+.cocoa-editorial .magazine-profile .profile-editorial-details .ed-hair-photo:nth-child(2){transform:rotate(2deg)}
+.cocoa-editorial .magazine-profile .profile-editorial-details .ed-hair-photo img{display:block;width:100%;height:100%;max-height:none;object-fit:contain;background:#fff}
+.cocoa-editorial .magazine-profile .profile-editorial-details .ed-hair-photo:focus-visible{outline:2px solid #78508b;outline-offset:3px}
+.cocoa-editorial .magazine-profile .profile-editorial-details .ed-hair-double .ed-hair{margin-top:12px}
+.admin-profile-hair{border:1px solid #cba1d4!important;background:#faf5ed;padding:14px;margin-bottom:17px;min-width:0}
+.admin-profile-hair .admin-profile-hair-slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.admin-profile-hair .admin-profile-hair-slots>fieldset{min-width:0;margin:0;padding:10px}
+.admin-profile-hair .admin-profile-hair-slots .admin-fields{display:flex;flex-direction:column}
+@media(max-width:600px){.admin-profile-hair .admin-profile-hair-slots{grid-template-columns:1fr}}
+@media(max-width:350px){
+ .cocoa-editorial .magazine-profile .profile-contents-b .profile-chapter-tile{padding:10px 8px}
+ .cocoa-editorial .magazine-profile .profile-contents-b .profile-chapter-title{font-size:19px}
+ .cocoa-editorial .magazine-profile .profile-contents-b .profile-chapter-tile:first-child .profile-chapter-title{font-size:27px}
+}
+
 </style></head>
 <body><main class="desktop">
 <div class="archive-folder-scene" hidden aria-hidden="true">
@@ -2628,6 +2673,14 @@ function yhCommentThreads(post){
  return threads;
 }
 
+// Profile hair references are independent of the commission guide after first edit.
+// An absent field preserves the previously displayed guide image; an explicit empty array/slots hides it.
+function yhProfileHairImages(profile,data=window.YH_DATA){
+ if(!profile||!["dantae","yeyoung"].includes(profile.id))return [];
+ const source=Array.isArray(profile.profileHairImages)?profile.profileHairImages:(data.refGuide?.styling?.[profile.id]?.hair||[]).filter(x=>x.image).slice(0,1);
+ return source.filter(x=>x&&typeof x.image==="string"&&x.image).slice(0,2).map(x=>({image:x.image,credit:String(x.credit||""),sourceUrl:typeof x.sourceUrl==="string"&&/^https?:\/\//i.test(x.sourceUrl)?x.sourceUrl:""}));
+}
+
 </script>
 <script>
 /* YH cloud production: public client configuration only. No administrator secrets. */
@@ -2752,6 +2805,7 @@ const YHCloud=(()=>{
   if(d.inbox!==undefined&&(!Array.isArray(d.inbox)||d.inbox.some(t=>!t||typeof t.id!=="string"||!Array.isArray(t.messages)||t.messages.some(m=>!m||!["dantae","yeyoung"].includes(m.sender)||typeof m.text!=="string"||typeof m.translation!=="string"||typeof m.image!=="string"))))return false;
   const noteValid=n=>n&&typeof n.id==="string"&&/^[a-zA-Z0-9_-]+$/.test(n.id)&&["section","field","anchor","text","image","url"].every(k=>typeof n[k]==="string")&&n.anchor.trim()&&typeof n.hidden==="boolean"&&Number.isInteger(n.occurrence)&&n.occurrence>=1&&n.occurrence<=1000&&(!n.url||/^https?:\/\//i.test(n.url))&&(n.text.trim()||n.image||n.url);
   for(const key of ["profiles","stories","daily","timeline"])if(d[key].some(p=>p.notes!==undefined&&(!Array.isArray(p.notes)||p.notes.some(n=>!noteValid(n))||new Set(p.notes.map(n=>n.id)).size!==p.notes.length)))return false;
+  if(d.profiles.some(p=>p.profileHairImages!==undefined&&(!Array.isArray(p.profileHairImages)||p.profileHairImages.length>2||p.profileHairImages.some(x=>!x||["image","credit","sourceUrl"].some(k=>typeof x[k]!=="string")||x.sourceUrl&&!/^https?:\/\//i.test(x.sourceUrl)))))return false;
   // Reject embedded HTML as property keys and unsafe external image sources.
   const visit=o=>{if(!o||typeof o!=="object")return true;for(const [k,v] of Object.entries(o)){if(["__proto__","prototype","constructor"].includes(k))return false;if((k==="image"||k==="folderImage")&&(typeof v!=="string"||!mediaPath(v)&&!(/^(?:assets\/[\w .\-\u0080-\uffff/]+|)$/).test(v)))return false;if(k==="id"&&typeof v==="string"&&!/^[a-zA-Z0-9_-]+$/.test(v))return false;if(k==="category"&&typeof v==="string"&&!["couple","dantae","yeyoung","hanhwan","aoliu","other","柳丹泰","韓奕煐","雙人","其他"].includes(v))return false;if(!visit(v))return false}return true};
   return visit(d);
@@ -2837,7 +2891,7 @@ const YHCloud=(()=>{
   const d=rows?.[0]?.payload;
   if(!d||!safeData(d))throw Error("先發布網站，才能建立繪師連結。");
   const selection=clone(commissionDraft),copy=clone(blank);
-  copy.profiles=d.profiles.map(p=>({...p,sections:p.sections.filter(s=>["外觀設定","其他"].includes(s.title)).map(s=>({...s,items:s.items.filter(([k])=>["髮型/髮色","代表色","瞳色","五官感覺","身形","身形/身材","動物塑"].includes(k))}))}));copy.profiles.forEach(p=>delete p.notes);copy.refGuide=clone(d.refGuide);
+  copy.profiles=d.profiles.map(p=>({...p,sections:p.sections.filter(s=>["外觀設定","其他"].includes(s.title)).map(s=>({...s,items:s.items.filter(([k])=>["髮型/髮色","代表色","瞳色","五官感覺","身形","身形/身材","動物塑"].includes(k))}))}));copy.profiles.forEach(p=>{delete p.notes;delete p.profileHairImages;});copy.refGuide=clone(d.refGuide);
   const matched=new Set();
   for(const person of ["dantae","yeyoung"])for(const key of ["outfits","hair"]){
    copy.refGuide.styling[person][key]=copy.refGuide.styling[person][key].map((x,i)=>({...x,id:x.id||person+"-"+key+"-"+(i+1)})).filter(x=>selection.selected.includes(x.id)&&x.image);
@@ -3048,8 +3102,18 @@ const YHAdmin=(()=>{
   const a=draft.notes||[];
   return '<fieldset class="admin-variants annotation-editor"><legend>Footnotes. 文字註記</legend><p>在上方文字框選取關鍵字，再按「＋ 選取文字加入註記」。未選取時可輸入關鍵字。私人註記不會發布。若正文修改，記得同步調整關鍵字。</p>'+a.map((n,i)=>'<fieldset class="annotation-admin-note" id="yh-note-edit-'+i+'"><legend>註記：'+e(n.anchor||"未選取")+'</legend><div class="admin-fields">'+formField(n.anchor,["notes",i,"anchor"],"notes","anchor","標記文字")+formField(n.occurrence,["notes",i,"occurrence"],"notes","occurrence","第幾次出現")+formField(n.section,["notes",i,"section"],"notes","section","章節（自動帶入）")+formField(n.field,["notes",i,"field"],"notes","field","欄位（自動帶入）")+formField(n.text,["notes",i,"text"],"notes","body","註記文字")+formField(n.url,["notes",i,"url"],"notes","url","參考連結（選填）")+formField(n.image,["notes",i,"image"],"notes","image","註記圖片（選填）")+formField(n.hidden,["notes",i,"hidden"],"notes","hidden","私人備註（不公開）")+'</div><button type="button" data-note-remove="'+i+'">移除註記</button></fieldset>').join("")+'</fieldset>';
  }
- function fields(){return '<div class="admin-fields">'+Object.entries(draft).filter(([k])=>!["variants","messages","commentThreads","notes"].includes(k)&&!(selection.g==="socialPosts"&&k==="comments")).map(([k,v])=>formField(v,[k],selection.g,k,hasVariants(selection.g)&&k==="image"?"主圖／封面":selection.g==="socialPosts"&&k==="body"?"貼文原文":undefined)).join("")+'</div>'+(hasVariants(selection.g)?variantEditor():"")+(selection.g==="inbox"?inboxMessageEditor():"")+(selection.g==="socialPosts"?commentEditor():"")+(["profiles","stories","daily","timeline"].includes(selection.g)?notesEditor():"")}
- function open(r,inPlace=false){selection=r;draft=clone(get(window.YH_DATA,r.p));if(r.g==="stories")draft.collection=storyCollection(draft);if(r.g==="socialPosts"){draft.body??="";draft.translation??="";draft.commentThreads=clone(yhCommentThreads(draft));delete draft.comments;const entries=Object.entries(draft);draft=Object.fromEntries(entries.flatMap(([k,v])=>k==="translation"?[]:k==="body"?[[k,v],["translation",draft.translation]]:[[k,v]]));}if(r.g==="inbox")draft.messages??=[];if(hasVariants(r.g)&&!Array.isArray(draft.variants))draft.variants=[];origin=inPlace?hash():"";preview=false;notice="";render()}
+ const hairSlot=()=>({image:"",credit:"",sourceUrl:""});
+ const profileHairEnabled=p=>p&&["dantae","yeyoung"].includes(p.id);
+ function profileHairEditor(){
+  if(selection.g!=="profiles"||!profileHairEnabled(draft))return "";
+  return '<fieldset class="admin-variants admin-profile-hair"><legend>Appearance｜髮型參考圖（最多兩張）</legend><p>這裡是 People 個人檔案中的髮型照片，與 Guide 的參考圖分開管理。可一次選擇一張或兩張來取代整組照片，也可逐張新增或更換。上傳後再填繪師，署名僅在點開圖片時顯示。</p><label class="admin-upload">選擇 1–2 張圖片（取代整組）<input type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple data-yh-profile-hair-upload '+(saving?'disabled':'')+'></label><div class="admin-profile-hair-slots">'+draft.profileHairImages.map((x,i)=>'<fieldset><legend>參考圖 '+(i+1)+(i===1?"（選填）":"")+'</legend><div class="admin-fields">'+formField(x.image,["profileHairImages",i,"image"],"profiles","image","圖片")+formField(x.credit,["profileHairImages",i,"credit"],"profiles","credit","繪師署名")+formField(x.sourceUrl,["profileHairImages",i,"sourceUrl"],"profiles","sourceUrl","繪師連結（選填）")+'</div></fieldset>').join("")+'</div><small>移除所有照片即不顯示照片；不會影響 Guide 圖片。</small></fieldset>';
+ }
+ function setDraftImage(p,ref){
+  if(p[0]==="profileHairImages"&&p[2]==="image"){const old=draft.profileHairImages[p[1]];if(old.image!==ref){draft.profileHairImages[p[1]]={...hairSlot(),image:ref};}return;}
+  set(draft,p,ref);if(ref&&"placeholder" in draft)draft.placeholder=false;
+ }
+ function fields(){return profileHairEditor()+'<div class="admin-fields">'+Object.entries(draft).filter(([k])=>!["variants","messages","commentThreads","notes","profileHairImages"].includes(k)&&!(selection.g==="socialPosts"&&k==="comments")).map(([k,v])=>formField(v,[k],selection.g,k,hasVariants(selection.g)&&k==="image"?"主圖／封面":selection.g==="socialPosts"&&k==="body"?"貼文原文":undefined)).join("")+'</div>'+(hasVariants(selection.g)?variantEditor():"")+(selection.g==="inbox"?inboxMessageEditor():"")+(selection.g==="socialPosts"?commentEditor():"")+(["profiles","stories","daily","timeline"].includes(selection.g)?notesEditor():"")}
+ function open(r,inPlace=false){selection=r;draft=clone(get(window.YH_DATA,r.p));if(r.g==="profiles"&&profileHairEnabled(draft)){const images=yhProfileHairImages(draft);draft.profileHairImages=[images[0]||hairSlot(),images[1]||hairSlot()];}if(r.g==="stories")draft.collection=storyCollection(draft);if(r.g==="socialPosts"){draft.body??="";draft.translation??="";draft.commentThreads=clone(yhCommentThreads(draft));delete draft.comments;const entries=Object.entries(draft);draft=Object.fromEntries(entries.flatMap(([k,v])=>k==="translation"?[]:k==="body"?[[k,v],["translation",draft.translation]]:[[k,v]]));}if(r.g==="inbox")draft.messages??=[];if(hasVariants(r.g)&&!Array.isArray(draft.variants))draft.variants=[];origin=inPlace?hash():"";preview=false;notice="";render()}
  function close(){selection=null;draft=null;origin="";preview=false;notice="";render()}
  function editor(inPlace=false){
   return '<section class="admin-editor"><div class="admin-editor-head"><h2>'+e(selection.label)+'</h2><button data-yh-action="cancel" type="button">關閉編輯</button></div>'+fields()+'<div class="admin-actions"><button class="admin-primary" data-yh-action="save" '+(saving?'disabled':'')+'>儲存修改</button>'+(inPlace?'<button data-yh-action="preview">套用暫時預覽</button>':'<button data-yh-action="front">到前台直接編輯</button>')+'<button data-yh-action="cancel">取消</button></div><p class="admin-status" role="status">'+e(notice||"儲存至 Supabase 私人草稿，不會公開。")+'</p></section>';
@@ -3099,6 +3163,7 @@ const YHAdmin=(()=>{
   if(selection.g==="socialPosts"&&draft.commentThreads.some(m=>!String(m.text||"").trim()||m.replies.some(x=>!String(x.text||"").trim()))){notice="請輸入每則留言及回覆的原文，或移除空白留言。";render();return}
   if(selection.g==="inbox"&&(!draft.messages.length||draft.messages.some(m=>!String(m.text||"").trim()&&!m.image))){notice="請至少新增一則訊息，每則須有原文或圖片。";render();return}
   if(Array.isArray(draft.notes)&&draft.notes.some(n=>!n.anchor.trim()||!Number.isInteger(n.occurrence)||n.occurrence<1||(!n.text.trim()&&!n.image&&!n.url)||n.url&&!/^https?:\/\//i.test(n.url))){notice="請填寫有效的註記關鍵字、內容及連結（http/https）。";render();return}
+  if(selection.g==="profiles"&&profileHairEnabled(draft)&&draft.profileHairImages.some(x=>x.sourceUrl&&!/^https?:\/\//i.test(x.sourceUrl))){notice="髮型參考圖的繪師連結請使用 http 或 https。";render();return}
   old[k]=clone(draft);
   saving=true;notice="儲存中…";render();try{await YHCloud.saveDraft(window.YH_DATA);preview=false;draft=clone(old[k]);notice="已儲存至雲端私人草稿。";}catch(err){if(isNew)old.pop();else old[k]=current;notice="儲存失敗："+err.message}finally{saving=false;render();}
  }
@@ -3108,6 +3173,16 @@ const YHAdmin=(()=>{
   if(el.hasAttribute("data-yh-github-path")){el.setCustomValidity("");return}
   if(el.hasAttribute("data-yh-inline-select")){if(ev.type!=="change")return;const n=el.value;if(n!==""){const r=frontRecords(hash())[+n];if(r)open(r,true)}return}
   if(el.hasAttribute("data-yh-field")&&draft){const p=JSON.parse(el.dataset.yhField);const old=get(draft,p);if(["image","folderImage"].includes(p.at(-1))&&!imageSafe(el.value)){el.setCustomValidity("請使用 assets/ 相對路徑或上傳圖片");return}el.setCustomValidity("");set(draft,p,el.type==="checkbox"?el.checked:typeof old==="number"?Number(el.value):el.value);return}
+  if(el.hasAttribute("data-yh-profile-hair-upload")&&selection?.g==="profiles"&&profileHairEnabled(draft)){
+   if(ev.type!=="change")return;
+   const files=Array.from(el.files||[]);if(!files.length)return;
+   if(files.length>2){notice="最多只能選擇兩張髮型參考圖。原有圖片未變更。";render();return;}
+   const target=draft,uploaded=[];saving=true;
+   try{
+    for(let i=0;i<files.length;i++){notice="髮型參考圖上傳中 "+(i+1)+" / "+files.length;render();uploaded.push({...hairSlot(),image:await YHCloud.upload(files[i])});}
+    if(draft===target){target.profileHairImages=[uploaded[0],uploaded[1]||hairSlot()];notice="已選擇 "+uploaded.length+" 張髮型參考圖，請填寫繪師後儲存修改。";}
+   }catch(err){notice="上傳失敗，原有圖片未變更："+err.message;}finally{saving=false;render()}return;
+  }
   if(el.hasAttribute("data-yh-variants-upload")&&draft&&hasVariants(selection?.g)){
    if(ev.type!=="change")return;const files=Array.from(el.files||[]);if(!files.length)return;
    const target=draft,fails=[];let count=0;saving=true;
@@ -3119,7 +3194,7 @@ const YHAdmin=(()=>{
     notice="已加入 "+count+" 張差分，請儲存修改。"+(fails.length?" 失敗："+fails.join("；"):"");
    }finally{saving=false;render()}return
   }
-  if(el.hasAttribute("data-yh-upload")&&draft){if(ev.type!=="change")return;const f=el.files[0];if(!f)return;const p=JSON.parse(el.dataset.yhUpload),target=draft;saving=true;notice="圖片上傳中…";render();try{const ref=await YHCloud.upload(f);if(draft===target){set(draft,p,ref);if("placeholder" in draft)draft.placeholder=false;}notice="圖片已上傳，請儲存修改。"}catch(err){notice="上傳失敗："+err.message}finally{saving=false;render()}}
+  if(el.hasAttribute("data-yh-upload")&&draft){if(ev.type!=="change")return;const f=el.files[0];if(!f)return;const p=JSON.parse(el.dataset.yhUpload),target=draft;saving=true;notice="圖片上傳中…";render();try{const ref=await YHCloud.upload(f);if(draft===target){setDraftImage(p,ref);}notice="圖片已上傳，請儲存修改。"}catch(err){notice="上傳失敗："+err.message}finally{saving=false;render()}}
 
  }
  function saveList(next){if(!write(orders,next)){notice="委託單儲存失敗，請檢查儲存空間。";render();return false}list=next;return true}
@@ -3164,9 +3239,9 @@ const YHAdmin=(()=>{
   if(el.hasAttribute("data-yh-github")&&draft){
    const input=el.closest(".admin-image-field").querySelector("[data-yh-github-path]"),value=input.value.trim();
    if(!/^assets\/(?:[A-Za-z0-9_\-]+\/)*[A-Za-z0-9_\-]+\.(?:png|jpe?g|webp|gif)$/i.test(value)){input.setCustomValidity("請使用 assets/圖片檔名，例如 assets/cover.jpg（英數、底線或連字號）");input.reportValidity();return}
-   set(draft,JSON.parse(el.dataset.yhGithub),value);if("placeholder" in draft)draft.placeholder=false;notice="已套用 GitHub 公開圖片路徑，請確認圖片預覽後儲存修改。";render();return
+   setDraftImage(JSON.parse(el.dataset.yhGithub),value);notice="已套用 GitHub 公開圖片路徑，請確認圖片預覽後儲存修改。";render();return
   }
-  if(el.hasAttribute("data-yh-clear")&&draft){set(draft,JSON.parse(el.dataset.yhClear),"");render();return}
+  if(el.hasAttribute("data-yh-clear")&&draft){setDraftImage(JSON.parse(el.dataset.yhClear),"");render();return}
   if(el.hasAttribute("data-yh-delete")){const r=records(g)[+el.dataset.yhDelete];if(!r||!confirm("確定刪除「"+r.label+"」？"))return;const a=get(window.YH_DATA,r.p.slice(0,-1)),i=r.p.at(-1),removed=a.splice(i,1);saving=true;try{await YHCloud.saveDraft(window.YH_DATA);notice="已刪除。";selection=null}catch(err){a.splice(i,0,...removed);notice="刪除失敗："+err.message}finally{saving=false;render()}return}
   if(el.dataset.yhOrder){const i=+el.dataset.index,x=list[i],a=clone(list);if(!x)return;switch(el.dataset.yhOrder){case "load":activeOrder=x.id;commissionDraft=clone(x.draft);commissionSave();go("ref/commission");return;case "copy":a.push({...clone(x),id:uid(),name:x.name+"（副本）",revoked:false});break;case "revoke":if(!confirm("撤銷這張本機委託單的閱覽？"))return;a[i].revoked=true;break;case "view":go("commission-local/"+x.id+"/one");return}saveList(a);render();return}
   switch(action){case "save":return save();case "cancel":return close();case "preview":preview=true;notice="暫時預覽中；尚未儲存。";render();return;case "front":if(get(window.YH_DATA,selection.p)===undefined){notice="請先儲存新增資料";render();return}origin=route(selection);owner=true;go(origin);return;case "add":return add(g);case "exit":owner=false;selection=null;draft=null;origin="";preview=false;go("files");return;case "export":{const blob=new Blob(["window.YH_DATA = "+JSON.stringify(window.YH_DATA,null,2)+";\n"],{type:"text/javascript"});const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="data.js";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);return}case "update-commission":{const i=list.findIndex(x=>x.id===activeOrder);if(i<0)return;const a=clone(list);a[i].draft=clone(commissionDraft);if(saveList(a))notice="委託單已更新。";render();return}case "save-commission":{const name=prompt("委託單名稱","柳韓委託");if(!name?.trim())return;saveList([...list,{id:uid(),name:name.trim(),draft:clone(commissionDraft),revoked:false}]);render();return}}
@@ -3248,9 +3323,13 @@ function profileDetailRows(items,p,section){
   const item=items[i],next=items[i+1],label=String(item[0]),nextLabel=String(next?.[0]??"");
   if(section==="外觀設定"){
    if(/髮型.*髮色|^髮型$/.test(label)){
-    const hair=(D.refGuide?.styling?.[p.id]?.hair||[]).find(x=>x.image);
-    const figure=hair?'<figure class="ed-hair-photo"><img draggable="false" src="'+path(hair.image)+'" alt="'+esc(hair.title||label)+'">'+(hair.credit?'<figcaption>© '+esc(hair.credit)+'</figcaption>':"")+'</figure>':"";
-    out+=row(figure+card(item,"ed-hair"),figure?"ed-hair-layout":"");continue;
+    const photos=yhProfileHairImages(p);
+    const figure=photos.length?'<div class="ed-hair-photos ed-hair-count-'+photos.length+'">'+photos.map((hair,j)=>{
+     const key="profile-hair-"+p.id+"-"+j;
+     refImages[key]={...hair,title:"髮型參考圖"+(photos.length>1?" "+(j+1):"")};
+     return '<button type="button" class="ed-hair-photo" data-open="refimage:'+esc(key)+'" aria-label="放大髮型參考圖 '+(j+1)+'，查看繪師"><img draggable="false" src="'+path(hair.image)+'" alt="髮型參考圖 '+(j+1)+'" loading="lazy" decoding="async"></button>';
+    }).join("")+'</div>':"";
+    out+=row(figure+card(item,"ed-hair"),photos.length===1?"ed-hair-layout":photos.length===2?"ed-hair-double":"");continue;
    }
    if(/瞳色|眼睛顏色/.test(label)){out+=row(card(item,"ed-eye"));continue}
    if(/身形|身材/.test(label)&&/五官/.test(nextLabel)&&short(item,85)&&short(next,85)){out+=row(card(item)+card(next),"ed-grid");i++;continue}
@@ -3280,8 +3359,17 @@ function profileDetailRows(items,p,section){
  }
  return out;
 }
+const profileSectionChinese={"外觀設定":"外觀設定","人格特質":"人格特質","家庭背景":"家庭背景","互動相處":"互動相處","其他":"其他細節","兩人關係":"兩人關係","感情發展":"感情發展","稱呼方式":"稱呼方式"};
 function profileSections(p){
- return '<div class="file-accordion profile-editorial-details"><div class="file-section-controls" role="group" aria-label="全部設定欄位"><button type="button" data-file-toggle="open">全部展開 <span aria-hidden="true">＋</span></button><button type="button" data-file-toggle="close">全部收起 <span aria-hidden="true">−</span></button></div>'+p.sections.map((section,i)=>'<details class="file-section"'+(i===0?' open':'')+'><summary><span>'+esc(profileSectionNames[section.title]||section.title)+'</span><span class="expand-mark" aria-hidden="true"></span></summary><div class="file-section-body">'+profileDetailRows(section.items,p,section.title)+'</div></details>').join("")+'</div>';
+ const key=i=>"profile-chapter-"+p.id+"-"+i;
+ const tile=(section,i)=>'<button type="button" class="profile-chapter-tile" data-profile-chapter="'+i+'" aria-controls="'+esc(key(i))+'" aria-expanded="false"><span class="profile-chapter-title">'+esc(profileSectionNames[section.title]||section.title)+'</span><span class="profile-chapter-caption">'+esc(profileSectionChinese[section.title]||"")+'</span><span class="profile-chapter-mark" aria-hidden="true">＋</span></button>';
+ const detail=(section,i)=>'<details id="'+esc(key(i))+'" class="file-section" data-profile-panel="'+i+'"><summary><span>'+esc(profileSectionNames[section.title]||section.title)+'</span><span class="expand-mark" aria-hidden="true"></span></summary><div class="file-section-body">'+profileDetailRows(section.items,p,section.title)+'</div></details>';
+ return '<div class="file-accordion profile-editorial-details profile-contents-b"><div class="profile-contents-head"><span>CONTENTS</span><div class="file-section-controls" role="group" aria-label="全部設定欄位"><button type="button" data-file-toggle="open">全部展開 <span aria-hidden="true">＋</span></button><button type="button" data-file-toggle="close">全部收起 <span aria-hidden="true">−</span></button></div></div><div class="profile-chapter-grid" role="group" aria-label="章節目錄">'+p.sections.map(tile).join("")+'</div><div class="profile-chapter-panels">'+p.sections.map(detail).join("")+'</div></div>';
+}
+function syncProfileChapter(section){
+ const tile=section.closest(".profile-contents-b")?.querySelector('[data-profile-chapter="'+section.dataset.profilePanel+'"]');
+ if(!tile)return;
+ tile.setAttribute("aria-expanded",String(section.open));tile.querySelector(".profile-chapter-mark").textContent=section.open?"−":"＋";
 }
 function displayEnglish(p){const name=String(p.name||"").trim();return name?name.replace(/\b[A-Z]+\b/g,t=>t[0]+t.slice(1).toLowerCase()):p.id==="dantae"?"Yu Dantae":p.id==="yeyoung"?"Han Yeyoung":"Yu & Han";}
 function factValue(p,k){return (p.facts||[]).find(([label])=>label===k)?.[1]||"";}
@@ -3796,7 +3884,7 @@ function refPage(parts,sub){
 function refOpen(key){
  const x=refImages[key];if(!x)return;
  modal.classList.remove("album-dialog","outfit-dialog");modal.classList.add("ref-dialog");
- $("#dialogTitle").textContent="REF";
+ $("#dialogTitle").textContent=key.startsWith("profile-hair-")?"HAIR / 髮型參考":"REF";
  const url=typeof x.sourceUrl==="string"&&/^https?:\/\//i.test(x.sourceUrl)?x.sourceUrl:"";
  $("#modalBody").innerHTML='<div class="ref-full-image">'+(x.image?'<img draggable="false" src="'+path(x.image)+'" alt="'+esc(x.title||"參考圖")+'">':'<div class="ref-image-placeholder"><span class="photoicon" aria-hidden="true"></span><span>'+esc(x.title||"參考圖")+'</span><small>圖片待置入</small></div>')+'</div><div class="ref-full-caption">'+(x.title?'<h2>'+esc(x.title)+'</h2>':'')+refCredit(x)+(url?'<a class="ref-source-link" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">查看原始來源</a>':'')+(x.note?'<p>'+esc(x.note)+'</p>':'')+'</div>';
  if(!modal.open)modal.showModal();
@@ -4082,7 +4170,16 @@ modal.addEventListener("keydown",e=>{
 let albumTouch=null;
 modal.addEventListener("touchstart",e=>{if(e.target.closest(".album-detail-image")&&e.touches.length===1)albumTouch=[e.touches[0].clientX,e.touches[0].clientY];else albumTouch=null},{passive:true});
 modal.addEventListener("touchend",e=>{if(!albumTouch)return;const dx=e.changedTouches[0].clientX-albumTouch[0],dy=e.changedTouches[0].clientY-albumTouch[1];albumTouch=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.5&&albumVersions(albumModalList[albumModalIndex]).length>1)albumModalShow(albumModalIndex,albumVersionIndex+(dx<0?1:-1))},{passive:true});
-content.addEventListener("click",e=>{if(e.target.closest("[data-inbox-next]")){inboxNext();return}const refSwitch=e.target.closest("[data-ref-switch]");if(refSwitch&&refSwitch.getAttribute("href")!==location.hash){refKeepScroll=true;go(refSwitch.getAttribute("href").slice(1));e.preventDefault();return}const toggle=e.target.closest("[data-file-toggle]");if(toggle){const open=toggle.dataset.fileToggle==="open";toggle.closest(".file-accordion").querySelectorAll(".file-section").forEach(section=>{section.open=open});return}if(e.target.closest("#start"))go("files");const el=e.target.closest("[data-open]");if(el){e.preventDefault();openItem(el.dataset.open)}});
+content.addEventListener("toggle",e=>{
+ const panel=e.target;if(!panel.matches?.("[data-profile-panel]"))return;syncProfileChapter(panel);
+},true);
+content.addEventListener("click",e=>{
+ const tile=e.target.closest("[data-profile-chapter]");
+ if(tile){const panel=document.getElementById(tile.getAttribute("aria-controls"));if(!panel)return;panel.open=!panel.open;syncProfileChapter(panel);if(panel.open)requestAnimationFrame(()=>{if(panel.isConnected)panel.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"})});return;}
+ const summary=e.target.closest(".profile-contents-b [data-profile-panel] > summary");
+ if(summary&&summary.parentElement.open){e.preventDefault();const panel=summary.parentElement;panel.open=false;syncProfileChapter(panel);const target=panel.closest(".profile-contents-b").querySelector('[data-profile-chapter="'+panel.dataset.profilePanel+'"]');target?.focus({preventScroll:false});}
+});
+content.addEventListener("click",e=>{if(e.target.closest("[data-inbox-next]")){inboxNext();return}const refSwitch=e.target.closest("[data-ref-switch]");if(refSwitch&&refSwitch.getAttribute("href")!==location.hash){refKeepScroll=true;go(refSwitch.getAttribute("href").slice(1));e.preventDefault();return}const toggle=e.target.closest("[data-file-toggle]");if(toggle){const open=toggle.dataset.fileToggle==="open";toggle.closest(".file-accordion").querySelectorAll(".file-section").forEach(section=>{section.open=open;syncProfileChapter(section)});return}if(e.target.closest("#start"))go("files");const el=e.target.closest("[data-open]");if(el){e.preventDefault();openItem(el.dataset.open)}});
 modal.addEventListener("click",e=>{
  if(!modal.classList.contains("social-dialog"))return;
  const translate=e.target.closest("[data-social-translate]");
