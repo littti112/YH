@@ -1887,37 +1887,31 @@ dialog.social-dialog{width:min(94vw,560px);max-height:90svh;border:1px solid #c5
 .cocoa-editorial .magazine-profile .profile-editorial-details .file-section-controls button:hover{background:none;text-decoration:underline}
 .cocoa-editorial .magazine-profile .profile-editorial-details .file-section{background:transparent;border-color:#a88d81}
 .cocoa-editorial .magazine-profile .profile-editorial-details .file-section summary{min-height:52px;padding:15px 2px 14px;gap:9px;font:700 italic clamp(25px,6.2vw,45px)/1.1 Georgia,serif;letter-spacing:-.04em}
-.cocoa-editorial .magazine-profile .profile-editorial-details .file-section summary>span:first-child{position:relative;isolation:isolate;padding:0 7px 3px 0;overflow-wrap:anywhere;min-width:0}
-.cocoa-editorial .magazine-profile .profile-editorial-details .file-section:nth-of-type(even) summary>span:first-child,
+.cocoa-editorial .magazine-profile .profile-editorial-details .file-section summary>span:first-child{position:relative;isolation:isolate;padding:0 7px 3px 0;overflow-wrap:anywhere;min-width:0;margin-left:0}
 .cocoa-editorial .magazine-profile .profile-editorial-details .file-section[open] summary>span:first-child{background:linear-gradient(transparent 69%,var(--tone) 69% 94%,transparent 94%)}
-.cocoa-editorial .magazine-profile .profile-editorial-details .file-section:nth-of-type(even) summary>span:first-child{margin-left:clamp(4px,2vw,15px)}
 .cocoa-editorial .magazine-profile .profile-editorial-details .file-section[open] summary{border-bottom:1px solid #d2c3b8;background:transparent}
 .cocoa-editorial .magazine-profile .profile-editorial-details .file-section summary .expand-mark{color:#78508b}
-.cocoa-editorial .magazine-profile .profile-editorial-details .file-section-body{padding:2px 0 13px}
-.cocoa-editorial .magazine-profile .profile-editorial-details .editorial-detail-row{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:0;min-width:0}
-.cocoa-editorial .magazine-profile .profile-editorial-details .editorial-detail-row+.editorial-detail-row{border-top:1px solid #e0d7cf}
-.cocoa-editorial .magazine-profile .profile-editorial-details .detail-pair{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(9px,3vw,23px)}
-.cocoa-editorial .magazine-profile .profile-editorial-details .detail-hair-eye{grid-template-columns:minmax(0,1.22fr) minmax(0,.78fr)}
-.cocoa-editorial .magazine-profile .profile-editorial-details .file-detail{display:block;min-width:0;padding:13px 0 15px;border:0}
-.cocoa-editorial .magazine-profile .profile-editorial-details .file-detail+.file-detail{border:0}
-.cocoa-editorial .magazine-profile .profile-editorial-details .file-detail h3{display:block;font:750 clamp(13px,3.2vw,16px)/1.35 system-ui,sans-serif;color:#442216;letter-spacing:.03em;margin:0 0 7px;padding:0}
-.cocoa-editorial .magazine-profile .profile-editorial-details .file-detail p{font-size:clamp(13px,3.55vw,16px);line-height:1.85;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;color:#442216}
-.cocoa-editorial .magazine-profile .profile-editorial-details .detail-single:nth-child(even) .file-detail{padding-left:clamp(7px,3vw,28px)}
-.cocoa-editorial .magazine-profile .profile-editorial-details .detail-pair>.file-detail:nth-child(2){padding:11px 9px;margin:8px 0 9px;background:#f3edf4}
-.cocoa-editorial .magazine-profile.gold .profile-editorial-details .detail-pair>.file-detail:nth-child(2){background:#fff6d8}
-.cocoa-editorial .magazine-profile .profile-editorial-details .detail-color h3{display:inline-block;border-bottom:2px solid var(--tone);padding-bottom:3px}
+.cocoa-editorial .magazine-profile .profile-editorial-details{--detail-heading-tint:#cba1d4;--detail-marker:#a57ab1}
+.cocoa-editorial .magazine-profile.gold .profile-editorial-details{--detail-heading-tint:#feeb9c;--detail-marker:#d8ac4f}
+.cocoa-editorial .magazine-profile.pair-tone .profile-editorial-details{--detail-heading-tint:#f8e9b9;--detail-marker:#b99867}
+.cocoa-editorial .magazine-profile .profile-editorial-details .file-section-body{padding:0 0 10px}
+.cocoa-editorial .magazine-profile .profile-editorial-details .editorial-detail-row{display:block;min-width:0}
+.cocoa-editorial .magazine-profile .profile-editorial-details .editorial-detail-row+.editorial-detail-row{border-top:0}
+.cocoa-editorial .magazine-profile .profile-editorial-details .file-detail{display:block;min-width:0;padding:16px 2px 21px;border:0}
+.cocoa-editorial .magazine-profile .profile-editorial-details .file-detail h3{position:relative;isolation:isolate;display:block;font:800 clamp(20px,5.4vw,28px)/1.4 "Songti TC","Noto Serif TC","Noto Serif CJK TC",serif;color:#442216;letter-spacing:.02em;margin:0 0 13px;padding:0;border:0}
+.cocoa-editorial .magazine-profile .profile-editorial-details .file-detail h3::after{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:.18em;height:.23em;background:var(--detail-heading-tint)}
+.cocoa-editorial .magazine-profile .profile-editorial-details .file-detail h3 span{background:none;padding:0}
+.cocoa-editorial .magazine-profile .profile-editorial-details .file-detail p{font-size:clamp(14px,3.65vw,17px);line-height:1.85;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;color:#442216}
+.cocoa-editorial .magazine-profile .profile-editorial-details .detail-text-line{display:block;min-width:0}
+.cocoa-editorial .magazine-profile .profile-editorial-details .detail-blank{min-height:.8em}
+.cocoa-editorial .magazine-profile .profile-editorial-details .detail-bullet{position:relative;padding-left:15px;margin-top:3px}
+.cocoa-editorial .magazine-profile .profile-editorial-details .detail-bullet::before{content:"";position:absolute;left:0;top:.43em;width:5px;height:.95em;background:var(--detail-marker)}
 .cocoa-editorial .magazine-profile .profile-editorial-details .detail-color .hex-value{display:inline-flex;align-items:center;flex-wrap:nowrap;white-space:nowrap;max-width:100%;font-size:.95em}
 .cocoa-editorial .magazine-profile .file-footer{margin-top:21px;padding:8px 0 2px;border-top:1px solid #b9a69b;gap:10px}
 .cocoa-editorial .magazine-profile .file-footer .file-jump{border:0;border-radius:0;background:transparent;box-shadow:none;padding:10px 3px;min-height:44px;color:#442216;font-size:14px;font-weight:700;gap:10px}
 .cocoa-editorial .magazine-profile .file-footer .file-jump .warm-chevron{color:#78508b}
 .cocoa-editorial .magazine-profile .file-footer .file-jump:hover{background:transparent;filter:none;text-decoration:underline;text-underline-offset:4px}
 .cocoa-editorial .magazine-profile .file-footer .file-jump:focus-visible,.cocoa-editorial .magazine-profile .file-section-controls button:focus-visible{outline:2px solid #78508b;outline-offset:2px}
-@media(max-width:345px){
- .cocoa-editorial .magazine-profile .profile-editorial-details .detail-hair-eye{grid-template-columns:minmax(0,1fr)}
- .cocoa-editorial .magazine-profile .profile-editorial-details .detail-pair{gap:8px}
- .cocoa-editorial .magazine-profile .profile-editorial-details .detail-pair>.file-detail:nth-child(2){padding-inline:7px}
-}
-
 /* Full-width folder front and persistent magazine masthead/colophon. */
 .archive-entry .archive-pocket{width:min(100%,560px)}
 .archive-entry .archive-pull-cover{height:100%}
@@ -3129,25 +3123,25 @@ function annotatedStory(record){
  return el.innerHTML;
 }
 const profileSectionNames={"外觀設定":"Appearance","人格特質":"Personality","家庭背景":"Background","互動相處":"Interactions","其他":"Little details","兩人關係":"Relationship","感情發展":"Their story","稱呼方式":"Nicknames"};
-// Preserve the original field order. Compact neighboring facts form a small editorial
-// spread; longer or multiline fields remain full width for mobile reading.
+// Display leading list dashes as editorial markers without changing stored text.
+function profileDetailText(value,notes,style){
+ const raw=String(value??""),html=annotatedText(raw,notes,style);
+ // A multiline annotation must stay intact as a single clickable target.
+ if(notes.some(n=>/[\r\n]/.test(n.anchor)))return html;
+ const lines=raw.split(/\r?\n/),rendered=html.split(/\r?\n/);
+ if(lines.length!==rendered.length)return html;
+ return lines.map((line,i)=>{
+  // Recognise punctuation used as a bullet, not negative numbers or hyphenated words.
+  const prefix=line.match(/^[ \t\u3000]*(?:[-–—－−]+[ \t\u3000]+|[-–—－−]+(?=[\u2E80-\u9FFF\uAC00-\uD7AF]))/)?.[0];
+  const marked=prefix&&rendered[i].startsWith(prefix);
+  return '<span class="detail-text-line'+(marked?' detail-bullet':'')+(line.trim()?'':' detail-blank')+'">'+(marked?rendered[i].slice(prefix.length):rendered[i])+'</span>';
+ }).join("");
+}
+// All profile fields share one editorial column, regardless of text length.
 function profileDetailRows(items,p,section){
- const rows=[];
- const compactText=t=>String(t??"").replace(/#[\da-fA-F]{6}\b/g,"").trim();
- const size=t=>Array.from(compactText(t)).length;
- const compact=([label,value])=>size(value)<=32&&String(value??"").split("\n").length<=2;
- const colorField=label=>/色|眼睛|瞳孔/.test(String(label));
- const card=(item)=>{const [label,value]=item;return '<section class="file-detail'+(colorField(label)?' detail-color':'')+'"><h3>'+esc(label)+'</h3><p>'+annotatedText(value,visibleNotes(p).filter(n=>n.section===section&&n.field===label),p.id==="dantae"?"gold":p.id==="yeyoung"?"purple":"pair")+'</p></section>';};
- for(let i=0;i<items.length;){
-  const x=items[i],y=items[i+1];
-  const hairEye=y&&/髮/.test(String(x[0]))&&/瞳|眼/.test(String(y[0]))&&size(x[1])<=90&&size(y[1])<=48;
-  if(y&&(hairEye||compact(x)&&compact(y))){
-   rows.push('<div class="editorial-detail-row detail-pair'+(hairEye?' detail-hair-eye':'')+'">'+card(x)+card(y)+'</div>');i+=2;
-  }else{
-   rows.push('<div class="editorial-detail-row detail-single">'+card(x)+'</div>');i++;
-  }
- }
- return rows.join("");
+ const style=p.id==="dantae"?"gold":p.id==="yeyoung"?"purple":"pair";
+ const notes=visibleNotes(p);
+ return items.map(([label,value])=>'<div class="editorial-detail-row detail-single"><section class="file-detail'+(/色|眼睛|瞳孔/.test(String(label))?' detail-color':'')+'"><h3><span>'+esc(label)+'</span></h3><p>'+profileDetailText(value,notes.filter(n=>n.section===section&&n.field===label),style)+'</p></section></div>').join("");
 }
 function profileSections(p){
  return '<div class="file-accordion profile-editorial-details"><div class="file-section-controls" role="group" aria-label="全部設定欄位"><button type="button" data-file-toggle="open">全部展開 <span aria-hidden="true">＋</span></button><button type="button" data-file-toggle="close">全部收起 <span aria-hidden="true">−</span></button></div>'+p.sections.map(section=>'<details class="file-section"><summary><span>'+esc(profileSectionNames[section.title]||section.title)+'</span><span class="expand-mark" aria-hidden="true"></span></summary><div class="file-section-body">'+profileDetailRows(section.items,p,section.title)+'</div></details>').join("")+'</div>';
