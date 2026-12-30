@@ -1880,6 +1880,44 @@ dialog.social-dialog{width:min(94vw,560px);max-height:90svh;border:1px solid #c5
 .cocoa-editorial .guide-issue .ref-entry h2{text-align:left}
 .cocoa-editorial .guide-issue .ref-entry-icon{border-radius:0;box-shadow:none}
 
+/* Profile editorial details: text-led, magazine-style columns; no boxed navigation. */
+.cocoa-editorial .magazine-profile .profile-editorial-details{margin-top:27px;gap:0}
+.cocoa-editorial .magazine-profile .profile-editorial-details .file-section-controls{justify-content:flex-end;gap:15px;padding:0 1px 2px;margin-bottom:7px}
+.cocoa-editorial .magazine-profile .profile-editorial-details .file-section-controls button{border:0;background:none;color:#725950;padding:9px 0;min-height:40px;font-size:12px;gap:5px;box-shadow:none}
+.cocoa-editorial .magazine-profile .profile-editorial-details .file-section-controls button:hover{background:none;text-decoration:underline}
+.cocoa-editorial .magazine-profile .profile-editorial-details .file-section{background:transparent;border-color:#a88d81}
+.cocoa-editorial .magazine-profile .profile-editorial-details .file-section summary{min-height:52px;padding:15px 2px 14px;gap:9px;font:700 italic clamp(25px,6.2vw,45px)/1.1 Georgia,serif;letter-spacing:-.04em}
+.cocoa-editorial .magazine-profile .profile-editorial-details .file-section summary>span:first-child{position:relative;isolation:isolate;padding:0 7px 3px 0;overflow-wrap:anywhere;min-width:0}
+.cocoa-editorial .magazine-profile .profile-editorial-details .file-section:nth-of-type(even) summary>span:first-child,
+.cocoa-editorial .magazine-profile .profile-editorial-details .file-section[open] summary>span:first-child{background:linear-gradient(transparent 69%,var(--tone) 69% 94%,transparent 94%)}
+.cocoa-editorial .magazine-profile .profile-editorial-details .file-section:nth-of-type(even) summary>span:first-child{margin-left:clamp(4px,2vw,15px)}
+.cocoa-editorial .magazine-profile .profile-editorial-details .file-section[open] summary{border-bottom:1px solid #d2c3b8;background:transparent}
+.cocoa-editorial .magazine-profile .profile-editorial-details .file-section summary .expand-mark{color:#78508b}
+.cocoa-editorial .magazine-profile .profile-editorial-details .file-section-body{padding:2px 0 13px}
+.cocoa-editorial .magazine-profile .profile-editorial-details .editorial-detail-row{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:0;min-width:0}
+.cocoa-editorial .magazine-profile .profile-editorial-details .editorial-detail-row+.editorial-detail-row{border-top:1px solid #e0d7cf}
+.cocoa-editorial .magazine-profile .profile-editorial-details .detail-pair{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(9px,3vw,23px)}
+.cocoa-editorial .magazine-profile .profile-editorial-details .detail-hair-eye{grid-template-columns:minmax(0,1.22fr) minmax(0,.78fr)}
+.cocoa-editorial .magazine-profile .profile-editorial-details .file-detail{display:block;min-width:0;padding:13px 0 15px;border:0}
+.cocoa-editorial .magazine-profile .profile-editorial-details .file-detail+.file-detail{border:0}
+.cocoa-editorial .magazine-profile .profile-editorial-details .file-detail h3{display:block;font:750 clamp(13px,3.2vw,16px)/1.35 system-ui,sans-serif;color:#442216;letter-spacing:.03em;margin:0 0 7px;padding:0}
+.cocoa-editorial .magazine-profile .profile-editorial-details .file-detail p{font-size:clamp(13px,3.55vw,16px);line-height:1.85;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;color:#442216}
+.cocoa-editorial .magazine-profile .profile-editorial-details .detail-single:nth-child(even) .file-detail{padding-left:clamp(7px,3vw,28px)}
+.cocoa-editorial .magazine-profile .profile-editorial-details .detail-pair>.file-detail:nth-child(2){padding:11px 9px;margin:8px 0 9px;background:#f3edf4}
+.cocoa-editorial .magazine-profile.gold .profile-editorial-details .detail-pair>.file-detail:nth-child(2){background:#fff6d8}
+.cocoa-editorial .magazine-profile .profile-editorial-details .detail-color h3{display:inline-block;border-bottom:2px solid var(--tone);padding-bottom:3px}
+.cocoa-editorial .magazine-profile .profile-editorial-details .detail-color .hex-value{display:inline-flex;align-items:center;flex-wrap:nowrap;white-space:nowrap;max-width:100%;font-size:.95em}
+.cocoa-editorial .magazine-profile .file-footer{margin-top:21px;padding:8px 0 2px;border-top:1px solid #b9a69b;gap:10px}
+.cocoa-editorial .magazine-profile .file-footer .file-jump{border:0;border-radius:0;background:transparent;box-shadow:none;padding:10px 3px;min-height:44px;color:#442216;font-size:14px;font-weight:700;gap:10px}
+.cocoa-editorial .magazine-profile .file-footer .file-jump .warm-chevron{color:#78508b}
+.cocoa-editorial .magazine-profile .file-footer .file-jump:hover{background:transparent;filter:none;text-decoration:underline;text-underline-offset:4px}
+.cocoa-editorial .magazine-profile .file-footer .file-jump:focus-visible,.cocoa-editorial .magazine-profile .file-section-controls button:focus-visible{outline:2px solid #78508b;outline-offset:2px}
+@media(max-width:345px){
+ .cocoa-editorial .magazine-profile .profile-editorial-details .detail-hair-eye{grid-template-columns:minmax(0,1fr)}
+ .cocoa-editorial .magazine-profile .profile-editorial-details .detail-pair{gap:8px}
+ .cocoa-editorial .magazine-profile .profile-editorial-details .detail-pair>.file-detail:nth-child(2){padding-inline:7px}
+}
+
 </style></head>
 <body><main class="desktop">
 <div class="archive-folder-scene" hidden aria-hidden="true">
@@ -2930,8 +2968,28 @@ function profileText(text){
  return esc(text).replace(/(#[0-9a-fA-F]{6})(?![0-9a-fA-F])/g,(_,hex)=>'<span class="hex-value"><span class="color-swatch" aria-hidden="true" style="--swatch:'+hex+'"></span>'+hex+'</span>');
 }
 const profileSectionNames={"外觀設定":"Appearance","人格特質":"Personality","家庭背景":"Background","互動相處":"Interactions","其他":"Daily life","兩人關係":"Relationship","感情發展":"Their story","稱呼方式":"Nicknames"};
+// Preserve the original field order. Compact neighboring facts form a small editorial
+// spread; longer or multiline fields remain full width for mobile reading.
+function profileDetailRows(items){
+ const rows=[];
+ const compactText=t=>String(t??"").replace(/#[\da-fA-F]{6}\b/g,"").trim();
+ const size=t=>Array.from(compactText(t)).length;
+ const compact=([label,value])=>size(value)<=32&&String(value??"").split("\n").length<=2;
+ const colorField=label=>/色|眼睛|瞳孔/.test(String(label));
+ const card=(item)=>{const [label,value]=item;return '<section class="file-detail'+(colorField(label)?' detail-color':'')+'"><h3>'+esc(label)+'</h3><p>'+profileText(value)+'</p></section>';};
+ for(let i=0;i<items.length;){
+  const x=items[i],y=items[i+1];
+  const hairEye=y&&/髮/.test(String(x[0]))&&/瞳|眼/.test(String(y[0]))&&size(x[1])<=90&&size(y[1])<=48;
+  if(y&&(hairEye||compact(x)&&compact(y))){
+   rows.push('<div class="editorial-detail-row detail-pair'+(hairEye?' detail-hair-eye':'')+'">'+card(x)+card(y)+'</div>');i+=2;
+  }else{
+   rows.push('<div class="editorial-detail-row detail-single">'+card(x)+'</div>');i++;
+  }
+ }
+ return rows.join("");
+}
 function profileSections(p){
- return '<div class="file-accordion"><div class="file-section-controls" role="group" aria-label="全部設定欄位"><button type="button" data-file-toggle="open">全部展開 <span aria-hidden="true">＋</span></button><button type="button" data-file-toggle="close">全部收起 <span aria-hidden="true">−</span></button></div>'+p.sections.map(section=>'<details class="file-section"><summary><span>'+esc((profileSectionNames[section.title]||section.title))+'</span><span class="expand-mark" aria-hidden="true"></span></summary><div class="file-section-body">'+section.items.map(([label,text])=>'<section class="file-detail"><h3>'+esc(label)+'</h3><p>'+profileText(text)+'</p></section>').join("")+'</div></details>').join("")+'</div>';
+ return '<div class="file-accordion profile-editorial-details"><div class="file-section-controls" role="group" aria-label="全部設定欄位"><button type="button" data-file-toggle="open">全部展開 <span aria-hidden="true">＋</span></button><button type="button" data-file-toggle="close">全部收起 <span aria-hidden="true">−</span></button></div>'+p.sections.map(section=>'<details class="file-section"><summary><span>'+esc(profileSectionNames[section.title]||section.title)+'</span><span class="expand-mark" aria-hidden="true"></span></summary><div class="file-section-body">'+profileDetailRows(section.items)+'</div></details>').join("")+'</div>';
 }
 function displayEnglish(p){const name=String(p.name||"").trim();return name?name.replace(/\b[A-Z]+\b/g,t=>t[0]+t.slice(1).toLowerCase()):p.id==="dantae"?"Yu Dantae":p.id==="yeyoung"?"Han Yeyoung":"Yu & Han";}
 function factValue(p,k){return (p.facts||[]).find(([label])=>label===k)?.[1]||"";}
