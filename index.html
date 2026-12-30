@@ -1918,20 +1918,59 @@ dialog.social-dialog{width:min(94vw,560px);max-height:90svh;border:1px solid #c5
  .cocoa-editorial .magazine-profile .profile-editorial-details .detail-pair>.file-detail:nth-child(2){padding-inline:7px}
 }
 
+/* Full-width folder front and persistent magazine masthead/colophon. */
+.archive-entry .archive-pocket{width:min(100%,560px)}
+.archive-entry .archive-pull-cover{height:100%}
+.desktop.archive-full{
+ --archive-mast-height:calc(52px + env(safe-area-inset-top,0px));
+ --archive-footer-height:calc(42px + env(safe-area-inset-bottom,0px));
+}
+.desktop.archive-full .archive-sheet{
+ padding-top:var(--archive-mast-height);
+ padding-bottom:var(--archive-footer-height);
+}
+.desktop.archive-full .window.cocoa-editorial .magazine-masthead{
+ position:fixed;z-index:50;top:0;left:50%;transform:translateX(-50%);
+ width:min(100%,1050px);height:var(--archive-mast-height);margin:0;
+ padding:env(safe-area-inset-top,0px) clamp(14px,4vw,34px) 0;
+ align-items:center;border-bottom:1px solid #a88d81;background:#fdfcfb;
+}
+.magazine-masthead .warm-date{text-decoration:none}
+.magazine-masthead a:focus-visible{outline:2px solid #78508b;outline-offset:4px}
+.desktop.archive-full .archive-sheet>.desktop-footer{
+ position:fixed;z-index:50;bottom:0;left:50%;transform:translateX(-50%);
+ width:min(100%,1050px);height:var(--archive-footer-height);
+ margin:0;padding:0 clamp(14px,4vw,34px) env(safe-area-inset-bottom,0px);
+ display:flex;align-items:center;justify-content:space-between;
+ background:#442216;color:#feeb9c;
+}
+.desktop.archive-full .archive-sheet>.desktop-footer a{color:inherit}
+.desktop.archive-full{scroll-padding-top:var(--archive-mast-height);scroll-padding-bottom:var(--archive-footer-height)}
+.cocoa-editorial .album-editorial-spread .album-frame:has(img[data-yh-pending]),
+.cocoa-editorial .album-editorial-spread .album-frame:has(img[src*="#yh-private/"]){aspect-ratio:var(--art-ratio,4/5)}
+.cocoa-editorial .album-editorial-spread .album-frame img[data-yh-pending],
+.cocoa-editorial .album-editorial-spread .album-frame img[src*="#yh-private/"]{height:100%;object-fit:contain}
+.cocoa-editorial .album-editorial-spread .album-frame:has(img[data-yh-pending="failed"])::before{
+ content:"圖片暫時無法載入";position:absolute;z-index:2;inset:0;display:grid;place-items:center;
+ color:#725950;font-size:12px;background:#f8f5f9;
+}
+html:has(.desktop.archive-full){scroll-padding-top:52px;scroll-padding-bottom:42px}
+
 </style></head>
 <body><main class="desktop">
 <div class="archive-folder-scene" hidden aria-hidden="true">
  <div class="archive-folder-back"><span class="archive-folder-tab">YH.</span></div>
  <div class="archive-back-paper archive-paper-yellow"></div><div class="archive-back-paper archive-paper-purple"></div>
 </div>
-<div class="archive-sheet"><section class="window" aria-label="유한𖤐따뜻따뜻"><header class="toolbar magazine-masthead"><a class="brand" href="#cover" aria-label="유한 𖤐 따뜻따뜻">유한 <svg class="brand-star" aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M12 2.5 17.9 20.7 2.5 9.45 21.5 9.45 6.1 20.7Z"/></svg> 따뜻따뜻</a><span class="warm-date">03.21 ♡ 11.27</span></header><section id="warmMast" class="warm-mast" hidden><h1>Warm <span>days.</span></h1><p>유단태 &amp; 한예영</p></section><nav id="tabs" aria-label="分頁" hidden></nav><section id="content" class="content" aria-live="polite"></section></section><footer class="desktop-footer"><span>YH © 따뜻따뜻</span><a id="adminEntry" hidden href="#admin">管理後台</a><span>유단태 ♡ 한예영</span></footer></div>
+<div class="archive-sheet"><section class="window" aria-label="유한𖤐따뜻따뜻"><header class="toolbar magazine-masthead"><a class="brand" href="#cover" aria-label="유한 𖤐 따뜻따뜻">유한 <svg class="brand-star" aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M12 2.5 17.9 20.7 2.5 9.45 21.5 9.45 6.1 20.7Z"/></svg> 따뜻따뜻</a><a class="warm-date" href="#cover" aria-label="返回檔案夾首頁">03.21 ♡ 11.27</a></header><section id="warmMast" class="warm-mast" hidden><h1>Warm <span>days.</span></h1><p>유단태 &amp; 한예영</p></section><nav id="tabs" aria-label="分頁" hidden></nav><section id="content" class="content" aria-live="polite"></section></section><footer class="desktop-footer"><span>YH © 따뜻따뜻</span><a id="adminEntry" hidden href="#admin">管理後台</a><span>유단태 ♡ 한예영</span></footer></div>
 <div class="archive-folder-front" hidden aria-hidden="true">
  <div class="archive-paperclip"></div>
  <div class="archive-pocket"><div class="archive-label"><span aria-hidden="true">✦</span><div><strong>Warm days.</strong><small>유단태 &amp; 한예영</small></div></div><div class="archive-seal"><span class="warm-paw" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></span><span>YH ♡</span></div></div>
 </div>
 <button class="archive-pull-cover" type="button" aria-label="向上拖曳或點擊抽出刊物" hidden></button>
 <button class="archive-pull-hint" type="button" hidden><i class="warm-chevron" aria-hidden="true"></i><span>向上抽出 / 點一下開啟</span></button>
-</main><dialog id="modal" aria-labelledby="dialogTitle"><div class="dialog-head"><span id="dialogTitle">ALBUM</span><button id="modalClose" class="icon" aria-label="關閉圖片">×</button></div><div id="modalBody"></div></dialog><script>
+</main><dialog id="modal" aria-labelledby="dialogTitle"><div class="dialog-head"><span id="dialogTitle">ALBUM</span><button id="modalClose" class="icon" aria-label="關閉圖片">×</button></div><div id="modalBody"></div></dialog>
+<script>
 window.YH_DATA = {
   "cover": [
     {
@@ -2555,16 +2594,20 @@ const YHCloud=(()=>{
   if(img.getAttribute("loading")==="lazy"&&lazyObserver)lazyObserver.observe(img);
   else enqueueMedia(img);
  }
- function scanMedia(node){
+ function eachImage(node,callback){
   if(node.nodeType!==1)return;
-  if(node.matches("img"))scanImage(node);
-  node.querySelectorAll("img").forEach(scanImage);
+  if(node.matches("img"))callback(node);
+  node.querySelectorAll("img").forEach(callback);
  }
+ function scanMedia(node){eachImage(node,scanImage)}
  if(typeof MutationObserver!=="undefined"){
   const mediaObserver=new MutationObserver(records=>{
-   for(const r of records){for(const node of r.addedNodes)scanMedia(node);
-    if(lazyObserver)for(const node of r.removedNodes)if(node.nodeType===1){if(node.matches("img"))lazyObserver.unobserve(node);node.querySelectorAll("img").forEach(img=>lazyObserver.unobserve(img))}
-   }
+   // Editorial spreads move existing cards into new rows. Do not stop
+   // observing images that remain connected after this batch of mutations.
+   for(const r of records)for(const node of r.removedNodes)eachImage(node,img=>{
+    if(!img.isConnected){lazyObserver?.unobserve(img);observed.delete(img)}
+   });
+   for(const r of records)for(const node of r.addedNodes)scanMedia(node);
   });
   mediaObserver.observe(document.body,{childList:true,subtree:true});scanMedia(document.body);
  }
@@ -3313,12 +3356,16 @@ function albumSpreadPlan(ratios){
  return plan;
 }
 function albumCollage(shown){
- return '<div class="album-masonry album-editorial-spread" aria-label="作品相簿">'+shown.map(albumCard).join("")+'</div>';
+ const plan=albumSpreadPlan(shown.map(x=>{const [w,h]=albumRatio(x).split("/").map(Number);return w/h}));
+ const cards=shown.map(albumCard);
+ const rows=plan.map(g=>'<div class="album-spread-row spread-'+g.type+'" data-indices="'+g.indices.join(",")+'">'+
+  (g.type==="feature"?cards[g.indices[0]]+'<div class="album-spread-side">'+g.indices.slice(1).map(j=>cards[j]).join("")+'</div>':g.indices.map(j=>cards[j]).join(""))+'</div>').join("");
+ return '<div class="album-masonry album-editorial-spread" aria-label="作品相簿" data-layout="'+esc(JSON.stringify(plan))+'">'+rows+'</div>';
 }
 function albumLayout(){
  const gallery=content.querySelector(".album-editorial-spread");if(!gallery)return;
  const cards=Array.from(gallery.querySelectorAll(".album-stack")).sort((a,b)=>Number(a.style.getPropertyValue("--photo-layer"))-Number(b.style.getPropertyValue("--photo-layer")));
- const ratios=cards.map(b=>{const img=b.querySelector("img");return img&&img.naturalWidth&&img.naturalHeight?img.naturalWidth/img.naturalHeight:Number(b.dataset.photoRatio)||.8;});
+ const ratios=cards.map(b=>{const img=b.querySelector("img");return img&&img.complete&&!img.hasAttribute("data-yh-pending")&&!((img.getAttribute("src")||"").includes("#yh-private/"))&&img.naturalWidth&&img.naturalHeight?img.naturalWidth/img.naturalHeight:Number(b.dataset.photoRatio)||.8;});
  const plan=albumSpreadPlan(ratios),signature=JSON.stringify(plan);
  if(gallery.dataset.layout!==signature){
   const fragment=document.createDocumentFragment();
@@ -3346,7 +3393,7 @@ function albumLayout(){
 }
 let albumLayoutTimer;
 content.addEventListener("load",e=>{
- if(!e.target.closest?.(".album-editorial-spread"))return;
+ if(!e.target.closest?.(".album-editorial-spread")||e.target.hasAttribute("data-yh-pending")||(e.target.getAttribute("src")||"").includes("#yh-private/"))return;
  clearTimeout(albumLayoutTimer);albumLayoutTimer=setTimeout(albumLayout,80);
 },true);
 function albumPage(parts){
@@ -3693,6 +3740,13 @@ archivePull.addEventListener("pointerup",()=>{
 });
 archivePull.addEventListener("pointercancel",()=>{archiveStart=null;archiveDesktop.classList.remove("archive-dragging");archiveDesktop.style.removeProperty("--archive-pull");});
 archivePull.addEventListener("click",archiveOpen);archiveHint.addEventListener("click",archiveOpen);
+// Both ends of the masthead return to the original closed folder entrance.
+$(".magazine-masthead").addEventListener("click",e=>{
+ if(!e.target.closest(".brand,.warm-date")||!archiveDesktop.classList.contains("archive-full"))return;
+ e.preventDefault();clearTimeout(archiveTimer);
+ archiveOpened=false;archiveOpening=false;archiveStart=null;archiveDelta=0;
+ if(hash()==="cover"){window.scrollTo(0,0);render()}else location.hash="cover";
+});
 function render(){
  const oldScroll=content.scrollTop,oldPageScroll=window.scrollY||0;
  let raw=hash(), parts=raw.split("/"), page=parts[0], sub;
