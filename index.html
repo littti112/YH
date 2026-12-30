@@ -2121,6 +2121,15 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  .cocoa-editorial .magazine-profile .profile-contents-b .profile-chapter-title{font-size:19px}
  .cocoa-editorial .magazine-profile .profile-contents-b .profile-chapter-tile:first-child .profile-chapter-title{font-size:27px}
 }
+
+
+/* Gallery: no decorative paper backing, stars, tape or sticker badges on artwork. */
+.cocoa-editorial .gallery-issue .album-editorial-spread .album-spread-row>.album-stack:first-child::before,
+.cocoa-editorial .gallery-issue .album-editorial-spread .album-spread-row>.album-stack:first-child::after{content:none!important}
+.cocoa-editorial .gallery-issue .album-sticker{display:none!important}
+/* Keep print frames and artwork watermarks intact. */
+.cocoa-editorial .magazine-profile .profile-editorial-details .ed-early-hair .ed-hair-photos{max-width:560px;padding:7px 3px}
+.cocoa-editorial .magazine-profile .profile-editorial-details .ed-early-hair .ed-hair-count-1{max-width:min(62%,220px)}
 </style></head>
 <body><main class="desktop">
 <div class="archive-folder-scene" hidden aria-hidden="true">
@@ -2679,6 +2688,12 @@ function yhProfileHairImages(profile,data=window.YH_DATA){
  const source=Array.isArray(profile.profileHairImages)?profile.profileHairImages:(data.refGuide?.styling?.[profile.id]?.hair||[]).filter(x=>x.image).slice(0,1);
  return source.filter(x=>x&&typeof x.image==="string"&&x.image).slice(0,2).map(x=>({image:x.image,credit:String(x.credit||""),sourceUrl:typeof x.sourceUrl==="string"&&/^https?:\/\//i.test(x.sourceUrl)?x.sourceUrl:""}));
 }
+
+// Independent optional pre-university hairstyle photographs: no Guide fallback.
+function yhProfileEarlyHairImages(profile){
+ if(profile?.id!=="dantae"||!Array.isArray(profile.profileEarlyHairImages))return [];
+ return profile.profileEarlyHairImages.filter(x=>x&&typeof x.image==="string"&&x.image).slice(0,2).map(x=>({image:x.image,credit:String(x.credit||""),sourceUrl:typeof x.sourceUrl==="string"&&/^https?:\/\//i.test(x.sourceUrl)?x.sourceUrl:""}));
+}
 </script>
 <script>
 /* YH cloud production: public client configuration only. No administrator secrets. */
@@ -2804,6 +2819,7 @@ const YHCloud=(()=>{
   const noteValid=n=>n&&typeof n.id==="string"&&/^[a-zA-Z0-9_-]+$/.test(n.id)&&["section","field","anchor","text","image","url"].every(k=>typeof n[k]==="string")&&n.anchor.trim()&&typeof n.hidden==="boolean"&&Number.isInteger(n.occurrence)&&n.occurrence>=1&&n.occurrence<=1000&&(!n.url||/^https?:\/\//i.test(n.url))&&(n.text.trim()||n.image||n.url);
   for(const key of ["profiles","stories","daily","timeline"])if(d[key].some(p=>p.notes!==undefined&&(!Array.isArray(p.notes)||p.notes.some(n=>!noteValid(n))||new Set(p.notes.map(n=>n.id)).size!==p.notes.length)))return false;
   if(d.profiles.some(p=>p.profileHairImages!==undefined&&(!Array.isArray(p.profileHairImages)||p.profileHairImages.length>2||p.profileHairImages.some(x=>!x||["image","credit","sourceUrl"].some(k=>typeof x[k]!=="string")||x.sourceUrl&&!/^https?:\/\//i.test(x.sourceUrl)))))return false;
+  if(d.profiles.some(p=>p.profileEarlyHairImages!==undefined&&(!Array.isArray(p.profileEarlyHairImages)||p.profileEarlyHairImages.length>2||p.profileEarlyHairImages.some(x=>!x||["image","credit","sourceUrl"].some(k=>typeof x[k]!=="string")||x.sourceUrl&&!/^https?:\/\//i.test(x.sourceUrl)))))return false;
   // Reject embedded HTML as property keys and unsafe external image sources.
   const visit=o=>{if(!o||typeof o!=="object")return true;for(const [k,v] of Object.entries(o)){if(["__proto__","prototype","constructor"].includes(k))return false;if((k==="image"||k==="folderImage")&&(typeof v!=="string"||!mediaPath(v)&&!(/^(?:assets\/[\w .\-\u0080-\uffff/]+|)$/).test(v)))return false;if(k==="id"&&typeof v==="string"&&!/^[a-zA-Z0-9_-]+$/.test(v))return false;if(k==="category"&&typeof v==="string"&&!["couple","dantae","yeyoung","hanhwan","aoliu","other","柳丹泰","韓奕煐","雙人","其他"].includes(v))return false;if(!visit(v))return false}return true};
   return visit(d);
@@ -2889,7 +2905,7 @@ const YHCloud=(()=>{
   const d=rows?.[0]?.payload;
   if(!d||!safeData(d))throw Error("先發布網站，才能建立繪師連結。");
   const selection=clone(commissionDraft),copy=clone(blank);
-  copy.profiles=d.profiles.map(p=>({...p,sections:p.sections.filter(s=>["外觀設定","其他"].includes(s.title)).map(s=>({...s,items:s.items.filter(([k])=>["髮型/髮色","代表色","瞳色","五官感覺","身形","身形/身材","動物塑"].includes(k))}))}));copy.profiles.forEach(p=>{delete p.notes;delete p.profileHairImages;});copy.refGuide=clone(d.refGuide);
+  copy.profiles=d.profiles.map(p=>({...p,sections:p.sections.filter(s=>["外觀設定","其他"].includes(s.title)).map(s=>({...s,items:s.items.filter(([k])=>["髮型/髮色","代表色","瞳色","五官感覺","身形","身形/身材","動物塑"].includes(k))}))}));copy.profiles.forEach(p=>{delete p.notes;delete p.profileHairImages;delete p.profileEarlyHairImages;});copy.refGuide=clone(d.refGuide);
   const matched=new Set();
   for(const person of ["dantae","yeyoung"])for(const key of ["outfits","hair"]){
    copy.refGuide.styling[person][key]=copy.refGuide.styling[person][key].map((x,i)=>({...x,id:x.id||person+"-"+key+"-"+(i+1)})).filter(x=>selection.selected.includes(x.id)&&x.image);
@@ -3078,7 +3094,7 @@ const YHAdmin=(()=>{
   if(Array.isArray(v)){
    if(k==="facts")return '<fieldset><legend>'+l+'</legend><div class="admin-fields">'+v.map((x,i)=>formField(x[1],[...p,i,1],g,"fact",x[0])).join("")+'</div></fieldset>';
    if(k==="sections")return '<fieldset><legend>'+l+'</legend>'+v.map((x,i)=>'<details class="admin-section"><summary>'+e(x.title)+'</summary>'+formField(x.items,[...p,i,"items"],g,"items")+'</details>').join("")+'</fieldset>';
-   if(k==="items")return '<div class="admin-fields">'+v.map((x,i)=>formField(x[1],[...p,i,1],g,"detail",x[0])).join("")+'</div>';
+   if(k==="items")return '<div class="admin-fields">'+v.map((x,i)=>g==="profiles"&&draft?.id==="dantae"&&x[0]==="大學前順毛樣"?"":formField(x[1],[...p,i,1],g,"detail",x[0])).join("")+'</div>';
    return '';
   }
   if(v&&typeof v==="object")return '<fieldset><legend>'+l+'</legend><div class="admin-fields">'+Object.entries(v).map(([n,x])=>formField(x,[...p,n],g,n)).join("")+'</div></fieldset>';
@@ -3121,12 +3137,16 @@ const YHAdmin=(()=>{
   if(selection.g!=="profiles"||!profileHairEnabled(draft))return "";
   return '<fieldset class="admin-variants admin-profile-hair"><legend>Appearance｜髮型參考圖（最多兩張）</legend><p>這裡是 People 個人檔案中的髮型照片，與 Guide 的參考圖分開管理。可一次選擇一張或兩張來取代整組照片，也可逐張新增或更換。上傳後再填繪師，署名僅在點開圖片時顯示。</p><label class="admin-upload">選擇 1–2 張圖片（取代整組）<input type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple data-yh-profile-hair-upload '+(saving?'disabled':'')+'></label><div class="admin-profile-hair-slots">'+draft.profileHairImages.map((x,i)=>'<fieldset><legend>參考圖 '+(i+1)+(i===1?"（選填）":"")+'</legend><div class="admin-fields">'+formField(x.image,["profileHairImages",i,"image"],"profiles","image","圖片")+formField(x.credit,["profileHairImages",i,"credit"],"profiles","credit","繪師署名")+formField(x.sourceUrl,["profileHairImages",i,"sourceUrl"],"profiles","sourceUrl","繪師連結（選填）")+'</div></fieldset>').join("")+'</div><small>移除所有照片即不顯示照片；不會影響 Guide 圖片。</small></fieldset>';
  }
+ function earlyHairEditor(){
+  if(selection.g!=="profiles"||draft.id!=="dantae")return "";
+  return '<fieldset class="admin-variants admin-profile-hair"><legend>Appearance｜大學前順毛樣（選填，最多兩張）</legend><p>獨立於一般髮型參考圖。沒有圖片時，前台不顯示此欄位。繪師署名只在點開時顯示。</p><label class="admin-upload">選擇 1–2 張圖片（取代整組）<input type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple data-yh-profile-early-hair-upload '+(saving?'disabled':'')+'></label><div class="admin-profile-hair-slots">'+draft.profileEarlyHairImages.map((x,i)=>'<fieldset><legend>順毛參考圖 '+(i+1)+(i===1?"（選填）":"")+'</legend><div class="admin-fields">'+formField(x.image,["profileEarlyHairImages",i,"image"],"profiles","image","圖片")+formField(x.credit,["profileEarlyHairImages",i,"credit"],"profiles","credit","繪師署名")+formField(x.sourceUrl,["profileEarlyHairImages",i,"sourceUrl"],"profiles","sourceUrl","繪師連結（選填）")+'</div></fieldset>').join("")+'</div></fieldset>';
+ }
  function setDraftImage(p,ref){
-  if(p[0]==="profileHairImages"&&p[2]==="image"){const old=draft.profileHairImages[p[1]];if(old.image!==ref){draft.profileHairImages[p[1]]={...hairSlot(),image:ref};}return;}
+  if(["profileHairImages","profileEarlyHairImages"].includes(p[0])&&p[2]==="image"){const old=draft[p[0]][p[1]];if(old.image!==ref){draft[p[0]][p[1]]={...hairSlot(),image:ref};}return;}
   set(draft,p,ref);if(ref&&"placeholder" in draft)draft.placeholder=false;
  }
- function fields(){return profileHairEditor()+'<div class="admin-fields">'+Object.entries(draft).filter(([k])=>!["variants","messages","commentThreads","notes","profileHairImages"].includes(k)&&!(selection.g==="socialPosts"&&k==="comments")).map(([k,v])=>formField(v,[k],selection.g,k,hasVariants(selection.g)&&k==="image"?"主圖／封面":selection.g==="socialPosts"&&k==="body"?"貼文原文":undefined)).join("")+'</div>'+(hasVariants(selection.g)?variantEditor():"")+(selection.g==="inbox"?inboxMessageEditor():"")+(selection.g==="socialPosts"?commentEditor():"")+(["profiles","stories","daily","timeline"].includes(selection.g)?notesEditor():"")}
- function open(r,inPlace=false){selection=r;draft=clone(get(window.YH_DATA,r.p));if(r.g==="profiles"&&profileHairEnabled(draft)){const images=yhProfileHairImages(draft);draft.profileHairImages=[images[0]||hairSlot(),images[1]||hairSlot()];}if(r.g==="stories")draft.collection=storyCollection(draft);if(r.g==="socialPosts"){draft.body??="";draft.translation??="";draft.commentThreads=clone(yhCommentThreads(draft));delete draft.comments;const entries=Object.entries(draft);draft=Object.fromEntries(entries.flatMap(([k,v])=>k==="translation"?[]:k==="body"?[[k,v],["translation",draft.translation]]:[[k,v]]));}if(r.g==="inbox")draft.messages??=[];if(hasVariants(r.g)&&!Array.isArray(draft.variants))draft.variants=[];origin=inPlace?hash():"";preview=false;notice="";render()}
+ function fields(){return profileHairEditor()+earlyHairEditor()+'<div class="admin-fields">'+Object.entries(draft).filter(([k])=>!["variants","messages","commentThreads","notes","profileHairImages","profileEarlyHairImages"].includes(k)&&!(selection.g==="socialPosts"&&k==="comments")).map(([k,v])=>formField(v,[k],selection.g,k,hasVariants(selection.g)&&k==="image"?"主圖／封面":selection.g==="socialPosts"&&k==="body"?"貼文原文":undefined)).join("")+'</div>'+(hasVariants(selection.g)?variantEditor():"")+(selection.g==="inbox"?inboxMessageEditor():"")+(selection.g==="socialPosts"?commentEditor():"")+(["profiles","stories","daily","timeline"].includes(selection.g)?notesEditor():"")}
+ function open(r,inPlace=false){selection=r;draft=clone(get(window.YH_DATA,r.p));if(r.g==="profiles"&&profileHairEnabled(draft)){const images=yhProfileHairImages(draft);draft.profileHairImages=[images[0]||hairSlot(),images[1]||hairSlot()];if(draft.id==="dantae"){const early=yhProfileEarlyHairImages(draft);draft.profileEarlyHairImages=[early[0]||hairSlot(),early[1]||hairSlot()];}}if(r.g==="stories")draft.collection=storyCollection(draft);if(r.g==="socialPosts"){draft.body??="";draft.translation??="";draft.commentThreads=clone(yhCommentThreads(draft));delete draft.comments;const entries=Object.entries(draft);draft=Object.fromEntries(entries.flatMap(([k,v])=>k==="translation"?[]:k==="body"?[[k,v],["translation",draft.translation]]:[[k,v]]));}if(r.g==="inbox")draft.messages??=[];if(hasVariants(r.g)&&!Array.isArray(draft.variants))draft.variants=[];origin=inPlace?hash():"";preview=false;notice="";render()}
  function close(){selection=null;draft=null;origin="";preview=false;notice="";render()}
  function editor(inPlace=false){
   return '<section class="admin-editor"><div class="admin-editor-head"><h2>'+e(selection.label)+'</h2><button data-yh-action="cancel" type="button">關閉編輯</button></div>'+fields()+'<div class="admin-actions"><button class="admin-primary" data-yh-action="save" '+(saving?'disabled':'')+'>儲存修改</button>'+(inPlace?'<button data-yh-action="preview">套用暫時預覽</button>':'<button data-yh-action="front">到前台直接編輯</button>')+'<button data-yh-action="cancel">取消</button></div><p class="admin-status" role="status">'+e(notice||"儲存至 Supabase 私人草稿，不會公開。")+'</p></section>';
@@ -3176,7 +3196,7 @@ const YHAdmin=(()=>{
   if(selection.g==="socialPosts"&&draft.commentThreads.some(m=>!String(m.text||"").trim()||m.replies.some(x=>!String(x.text||"").trim()))){notice="請輸入每則留言及回覆的原文，或移除空白留言。";render();return}
   if(selection.g==="inbox"&&(!draft.messages.length||draft.messages.some(m=>!String(m.text||"").trim()&&!m.image))){notice="請至少新增一則訊息，每則須有原文或圖片。";render();return}
   if(Array.isArray(draft.notes)&&draft.notes.some(n=>!n.anchor.trim()||!Number.isInteger(n.occurrence)||n.occurrence<1||(!n.text.trim()&&!n.image&&!n.url)||n.url&&!/^https?:\/\//i.test(n.url))){notice="請填寫有效的註記關鍵字、內容及連結（http/https）。";render();return}
-  if(selection.g==="profiles"&&profileHairEnabled(draft)&&draft.profileHairImages.some(x=>x.sourceUrl&&!/^https?:\/\//i.test(x.sourceUrl))){notice="髮型參考圖的繪師連結請使用 http 或 https。";render();return}
+  if(selection.g==="profiles"&&profileHairEnabled(draft)&&[...draft.profileHairImages,...(draft.profileEarlyHairImages||[])].some(x=>x.sourceUrl&&!/^https?:\/\//i.test(x.sourceUrl))){notice="髮型參考圖的繪師連結請使用 http 或 https。";render();return}
   old[k]=clone(draft);
   saving=true;notice="儲存中…";render();try{await YHCloud.saveDraft(window.YH_DATA);preview=false;draft=clone(old[k]);notice="已儲存至雲端私人草稿。";}catch(err){if(isNew)old.pop();else old[k]=current;notice="儲存失敗："+err.message}finally{saving=false;render();}
  }
@@ -3186,14 +3206,15 @@ const YHAdmin=(()=>{
   if(el.hasAttribute("data-yh-github-path")){el.setCustomValidity("");return}
   if(el.hasAttribute("data-yh-inline-select")){if(ev.type!=="change")return;const n=el.value;if(n!==""){const r=frontRecords(hash())[+n];if(r)open(r,true)}return}
   if(el.hasAttribute("data-yh-field")&&draft){const p=JSON.parse(el.dataset.yhField);const old=get(draft,p);if(["image","folderImage"].includes(p.at(-1))&&!imageSafe(el.value)){el.setCustomValidity("請使用 assets/ 相對路徑或上傳圖片");return}el.setCustomValidity("");set(draft,p,el.type==="checkbox"?el.checked:typeof old==="number"?Number(el.value):el.value);return}
-  if(el.hasAttribute("data-yh-profile-hair-upload")&&selection?.g==="profiles"&&profileHairEnabled(draft)){
+  if((el.hasAttribute("data-yh-profile-hair-upload")||el.hasAttribute("data-yh-profile-early-hair-upload")&&draft?.id==="dantae")&&selection?.g==="profiles"&&profileHairEnabled(draft)){
+   const group=el.hasAttribute("data-yh-profile-early-hair-upload")?"profileEarlyHairImages":"profileHairImages";
    if(ev.type!=="change")return;
    const files=Array.from(el.files||[]);if(!files.length)return;
    if(files.length>2){notice="最多只能選擇兩張髮型參考圖。原有圖片未變更。";render();return;}
    const target=draft,uploaded=[];saving=true;
    try{
     for(let i=0;i<files.length;i++){notice="髮型參考圖上傳中 "+(i+1)+" / "+files.length;render();uploaded.push({...hairSlot(),image:await YHCloud.upload(files[i])});}
-    if(draft===target){target.profileHairImages=[uploaded[0],uploaded[1]||hairSlot()];notice="已選擇 "+uploaded.length+" 張髮型參考圖，請填寫繪師後儲存修改。";}
+    if(draft===target){target[group]=[uploaded[0],uploaded[1]||hairSlot()];notice="已選擇 "+uploaded.length+" 張髮型參考圖，請填寫繪師後儲存修改。";}
    }catch(err){notice="上傳失敗，原有圖片未變更："+err.message;}finally{saving=false;render()}return;
   }
   if(el.hasAttribute("data-yh-variants-upload")&&draft&&hasVariants(selection?.g)){
@@ -3330,10 +3351,21 @@ function profileDetailRows(items,p,section){
  const card=([label,value],cls="")=>'<section class="file-detail '+cls+(/色|眼睛|瞳孔/.test(String(label))?' detail-color':'')+'"><h3><span>'+esc(label)+'</span></h3><p>'+profileDetailText(value,notes.filter(n=>n.section===section&&n.field===label),style)+'</p></section>';
  const row=(content,cls="")=>'<div class="editorial-detail-row '+cls+'">'+content+'</div>';
  const short=(item,limit=110)=>item&&String(item[1]??"").length<=limit;
- let out="";
+ const earlyHair=()=>{
+  const photos=yhProfileEarlyHairImages(p);
+  if(!photos.length)return "";
+  const gallery='<div class="ed-hair-photos ed-hair-count-'+photos.length+'">'+photos.map((photo,j)=>{
+   const key="profile-hair-early-"+p.id+"-"+j,title="大學前順毛樣"+(photos.length>1?" "+(j+1):"");
+   refImages[key]={...photo,title};
+   return '<button type="button" class="ed-hair-photo" data-open="refimage:'+esc(key)+'" aria-label="'+esc(title)+'，查看繪師"><img draggable="false" src="'+path(photo.image)+'" alt="'+esc(title)+'" loading="lazy" decoding="async"></button>';
+  }).join("")+'</div>';
+  return row('<section class="file-detail ed-early-hair"><h3><span>大學前順毛樣</span></h3>'+gallery+'</section>');
+ };
+ let out="",earlyRendered=false;
  for(let i=0;i<items.length;i++){
   const item=items[i],next=items[i+1],label=String(item[0]),nextLabel=String(next?.[0]??"");
   if(section==="外觀設定"){
+   if(p.id==="dantae"&&label==="大學前順毛樣"){out+=earlyHair();earlyRendered=true;continue;}
    if(/髮型.*髮色|^髮型$/.test(label)){
     const photos=yhProfileHairImages(p);
     const figure=photos.length?'<div class="ed-hair-photos ed-hair-count-'+photos.length+'">'+photos.map((hair,j)=>{
@@ -3369,6 +3401,7 @@ function profileDetailRows(items,p,section){
   if((section==="互動相處"||section==="其他")&&short(item,100)&&short(next,100)){out+=row(card(item)+card(next),"ed-grid");i++;continue}
   out+=row(card(item));
  }
+ if(section==="外觀設定"&&p.id==="dantae"&&!earlyRendered)out+=earlyHair();
  return out;
 }
 const profileSectionChinese={"外觀設定":"外觀設定","人格特質":"人格特質","家庭背景":"家庭背景","互動相處":"互動相處","其他":"其他細節","兩人關係":"兩人關係","感情發展":"感情發展","稱呼方式":"稱呼方式"};
