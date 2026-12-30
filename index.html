@@ -2121,7 +2121,6 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  .cocoa-editorial .magazine-profile .profile-contents-b .profile-chapter-title{font-size:19px}
  .cocoa-editorial .magazine-profile .profile-contents-b .profile-chapter-tile:first-child .profile-chapter-title{font-size:27px}
 }
-
 </style></head>
 <body><main class="desktop">
 <div class="archive-folder-scene" hidden aria-hidden="true">
@@ -2680,7 +2679,6 @@ function yhProfileHairImages(profile,data=window.YH_DATA){
  const source=Array.isArray(profile.profileHairImages)?profile.profileHairImages:(data.refGuide?.styling?.[profile.id]?.hair||[]).filter(x=>x.image).slice(0,1);
  return source.filter(x=>x&&typeof x.image==="string"&&x.image).slice(0,2).map(x=>({image:x.image,credit:String(x.credit||""),sourceUrl:typeof x.sourceUrl==="string"&&/^https?:\/\//i.test(x.sourceUrl)?x.sourceUrl:""}));
 }
-
 </script>
 <script>
 /* YH cloud production: public client configuration only. No administrator secrets. */
@@ -2931,7 +2929,7 @@ const YHCloud=(()=>{
  function loginView(){return '<section class="cloud-login"><h1>YH 管理員登入</h1><p>請使用在 Supabase 建立的管理員帳號。</p><form id="yhCloudLogin"><label>電子郵件<input type="email" name="email" autocomplete="username" required></label><label>密碼<input type="password" name="password" autocomplete="current-password" required></label><button class="admin-primary" '+(busy?'disabled':'')+'>登入</button></form><p role="status">'+esc(status)+'</p><a href="#cover">返回網站</a></section>'}
  function waitView(){return '<section class="cloud-login"><h1>YH</h1><p>正在連線至資料庫…</p></section>'}
  function closedView(){return '<section class="cloud-login"><h1>YH</h1><p>網站尚未公開。</p></section>'}
- function controls(){const locked=busy||YHAdmin.saving,disable=locked?" disabled":"";return '<div class="cloud-strip"><span>目前編輯私人草稿</span><span class="cloud-operation-state" role="status">'+(locked?"處理中，完成後即可發布…":"可以匯入／發布")+'</span><label class="cloud-upload">匯入網站初始資料 JSON<input type="file" accept=".json,application/json" id="yhCloudImport"'+disable+'></label><label class="cloud-upload">僅更新個人資料 JSON<input type="file" accept=".json,application/json" id="yhProfileImport"'+disable+'></label><label class="cloud-upload">僅匯入主線故事 JSON<input type="file" accept=".json,application/json" id="yhStoryImport"'+disable+'></label><label class="cloud-upload">僅新增 Inbox 聊天 JSON<input type="file" accept=".json,application/json" id="yhInboxImport"'+disable+'></label><button id="yhPublish"'+disable+'>發布網站</button><button id="yhUnpublish"'+disable+'>停止公開</button><button id="yhCloudLogout"'+disable+'>登出</button></div><p role="status" class="admin-status">'+esc(status)+'</p>'}
+ function controls(){const locked=busy||YHAdmin.saving,disable=locked?" disabled":"";return '<div class="cloud-strip"><span>目前編輯私人草稿</span><span class="cloud-operation-state" role="status">'+(locked?"處理中，完成後即可發布…":"可以匯入／發布")+'</span><label class="cloud-upload">匯入網站初始資料 JSON<input type="file" accept=".json,application/json" id="yhCloudImport"'+disable+'></label><label class="cloud-upload">僅更新個人資料 JSON<input type="file" accept=".json,application/json" id="yhProfileImport"'+disable+'></label><label class="cloud-upload">僅更新雙人資料 JSON<input type="file" accept=".json,application/json" id="yhCoupleImport"'+disable+'></label><label class="cloud-upload">僅匯入主線故事 JSON<input type="file" accept=".json,application/json" id="yhStoryImport"'+disable+'></label><label class="cloud-upload">僅新增 Inbox 聊天 JSON<input type="file" accept=".json,application/json" id="yhInboxImport"'+disable+'></label><button id="yhPublish"'+disable+'>發布網站</button><button id="yhUnpublish"'+disable+'>停止公開</button><button id="yhCloudLogout"'+disable+'>登出</button></div><p role="status" class="admin-status">'+esc(status)+'</p>'}
  async function submit(e){if(e.target.id!=="yhCloudLogin")return;e.preventDefault();if(busy)return;const f=new FormData(e.target),email=String(f.get("email")),password=String(f.get("password"));busy=true;status="登入中…";render();try{await login(email,password)}catch(err){status="登入失敗："+err.message}finally{busy=false;render()}}
  function applyStoryUpdate(current,pack){
   if(pack?.type!=="yh-story-update-v1"||!Array.isArray(pack.stories)||!pack.stories.length||pack.stories.some(s=>!s||!/^ep[0-9]+$/.test(s.id)||typeof s.title!=="string"||!s.title.trim()||!/^\d{4}-\d{2}-\d{2}$/.test(s.date)||!Number.isFinite(Date.parse(s.date))||typeof s.body!=="string"||!s.body.trim()||typeof s.place!=="string"||typeof s.time!=="string"||typeof s.summary!=="string")||new Set(pack.stories.map(s=>s.id)).size!==pack.stories.length)throw Error("不是可用的主線故事更新檔");
@@ -2977,11 +2975,27 @@ const YHCloud=(()=>{
   }
   return d;
  }
+ function applyCoupleUpdate(current,pack){
+  const titles=["兩人關係","稱呼方式"],incoming=pack?.profile;
+  const pairs=a=>Array.isArray(a)&&a.length>0&&a.every(x=>Array.isArray(x)&&x.length===2&&x.every(v=>typeof v==="string"&&v.trim()))&&new Set(a.map(x=>x[0])).size===a.length;
+  if(pack?.type!=="yh-couple-update-v1"||incoming?.id!=="couple"||typeof incoming.intro!=="string"||!incoming.intro.trim()||!Array.isArray(incoming.sections)||incoming.sections.length!==titles.length||!titles.every(t=>incoming.sections.some(s=>s?.title===t))||incoming.sections.some(s=>!s||!pairs(s.items)))throw Error("不是可用的雙人資料更新檔");
+  const notes=incoming.notes??[];
+  if(!Array.isArray(notes)||notes.some(n=>!n||typeof n.id!=="string"||typeof n.anchor!=="string"||!n.anchor.trim()||!Number.isInteger(n.occurrence)||n.occurrence<1||!incoming.sections.find(s=>s.title===n.section)?.items.some(([k,v])=>k===n.field&&v.split(n.anchor).length-1>=n.occurrence))||new Set(notes.map(n=>n.id)).size!==notes.length)throw Error("雙人註記格式或標記位置不符");
+  const d=clone(current),p=d.profiles.find(x=>x.id==="couple");
+  if(!p)throw Error("找不到雙人檔案，未更新");
+  p.intro=incoming.intro;
+  const replacements=new Map(incoming.sections.map(s=>[s.title,s.items]));
+  p.sections=p.sections.map(s=>replacements.has(s.title)?{...s,items:clone(replacements.get(s.title))}:s);
+  for(const [title,items] of replacements)if(!p.sections.some(s=>s.title===title))p.sections.push({title,items:clone(items)});
+  const old=Array.isArray(p.notes)?p.notes:[];
+  p.notes=[...old,...notes.filter(n=>!old.some(x=>x.id===n.id)).map(({id,section,field,anchor,occurrence,text,image,url,hidden})=>({id,section,field,anchor,occurrence,text,image,url,hidden}))];
+  return d;
+ }
  async function change(e){
-  const onlyStory=e.target.id==="yhStoryImport",onlyInbox=e.target.id==="yhInboxImport",onlyProfile=e.target.id==="yhProfileImport";
-  if((!onlyStory&&!onlyInbox&&!onlyProfile&&e.target.id!=="yhCloudImport")||e.type!=="change"||!owner||busy||YHAdmin.saving)return;
+  const onlyStory=e.target.id==="yhStoryImport",onlyInbox=e.target.id==="yhInboxImport",onlyProfile=e.target.id==="yhProfileImport",onlyCouple=e.target.id==="yhCoupleImport";
+  if((!onlyStory&&!onlyInbox&&!onlyProfile&&!onlyCouple&&e.target.id!=="yhCloudImport")||e.type!=="change"||!owner||busy||YHAdmin.saving)return;
   const f=e.target.files[0];if(!f)return;
-  if(!confirm(onlyProfile?"僅更新柳丹泰與韓奕煐的個人文字資料？原本圖片、雙人檔案、故事、相簿及其他資料都會保留。":onlyInbox?"將聊天紀錄新增至私人草稿？同 ID 紀錄會略過，所有現有資料都會保留。":onlyStory?"更新主線故事及其連結的時間線事件？友情篇、其他角色、圖片、衣櫃、日常及未連結主線的時間線內容保留。":"將此 JSON 匯入私人草稿？現有草稿會被替換。")){e.target.value="";return;}
+  if(!confirm(onlyCouple?"僅更新雙人關係與稱呼文字？保留感情發展、圖片及其他內容；新增的註記可於私人草稿確認後發布。":onlyProfile?"僅更新柳丹泰與韓奕煐的個人文字資料？原本圖片、雙人檔案、故事、相簿及其他資料都會保留。":onlyInbox?"將聊天紀錄新增至私人草稿？同 ID 紀錄會略過，所有現有資料都會保留。":onlyStory?"更新主線故事及其連結的時間線事件？友情篇、其他角色、圖片、衣櫃、日常及未連結主線的時間線內容保留。":"將此 JSON 匯入私人草稿？現有草稿會被替換。")){e.target.value="";return;}
   busy=true;status="正在讀取匯入檔…";
   const state=document.querySelector(".cloud-operation-state");if(state)state.textContent=status;
   for(const control of document.querySelectorAll(".cloud-strip button,.cloud-strip input"))if(control!==e.target)control.disabled=true;
@@ -2997,11 +3011,11 @@ const YHCloud=(()=>{
    // Keep the file input connected until the mobile file reader has completed.
    const raw=await reading;clearTimeout(fileTimer);
    status="正在匯入並儲存私人草稿…";render();
-   const pack=JSON.parse(raw.replace(/^\uFEFF/,"")),inboxResult=onlyInbox?appendInbox(window.YH_DATA,pack):null,d=inboxResult?inboxResult.data:onlyStory?applyStoryUpdate(window.YH_DATA,pack):onlyProfile?applyProfileUpdate(window.YH_DATA,pack):pack;
+   const pack=JSON.parse(raw.replace(/^\uFEFF/,"")),inboxResult=onlyInbox?appendInbox(window.YH_DATA,pack):null,d=inboxResult?inboxResult.data:onlyStory?applyStoryUpdate(window.YH_DATA,pack):onlyProfile?applyProfileUpdate(window.YH_DATA,pack):onlyCouple?applyCoupleUpdate(window.YH_DATA,pack):pack;
    if(!safeData(d))throw Error("不是可用的 YH 資料檔");
-   if(!onlyStory&&!onlyInbox&&!onlyProfile){d.album=d.album.filter(x=>!x.placeholder||x.image);d.outfits=d.outfits.filter(x=>!x.placeholder||x.image);}
+   if(!onlyStory&&!onlyInbox&&!onlyProfile&&!onlyCouple){d.album=d.album.filter(x=>!x.placeholder||x.image);d.outfits=d.outfits.filter(x=>!x.placeholder||x.image);}
    if(onlyInbox&&!inboxResult.count){status="這批聊天紀錄已存在，未覆蓋任何資料。";return;}
-   yhSocialDefaults(d);await saveDraft(d);replaceData(d);YHAdmin.reset();status=onlyProfile?"兩人的個人文字資料已更新；圖片、雙人檔案及其他內容均保留。":onlyInbox?"已新增 "+inboxResult.count+" 篇聊天紀錄至私人草稿；原有資料保留。":onlyStory?"主線故事與章節時間線已更新至私人草稿，其他資料保留。":"已匯入私人草稿。";
+   yhSocialDefaults(d);await saveDraft(d);replaceData(d);YHAdmin.reset();status=onlyCouple?"雙人文字資料已更新；感情發展、圖片及其他內容均保留。":onlyProfile?"兩人的個人文字資料已更新；圖片、雙人檔案及其他內容均保留。":onlyInbox?"已新增 "+inboxResult.count+" 篇聊天紀錄至私人草稿；原有資料保留。":onlyStory?"主線故事與章節時間線已更新至私人草稿，其他資料保留。":"已匯入私人草稿。";
   }catch(err){status="匯入失敗："+err.message;alert(status)}finally{clearTimeout(fileTimer);busy=false;render()}
  }
  async function click(e){
@@ -3028,7 +3042,6 @@ const YHCloud=(()=>{
  addEventListener("hashchange",()=>{if(!hash().startsWith("share/")){sharedToken="";shared=null;sharedLoading=false}});
  return {get ready(){return ready},get owner(){return owner},get publicReady(){return publicReady},get busy(){return busy},get orderCount(){return orders.length},init,loginView,waitView,closedView,controls,saveDraft,submit,change,click,imageURL,upload,sharedView,orderList};
 })();
-
 </script>
 <script>
 /* YH cloud draft editor: owner verification and RLS-protected saves. */
@@ -3251,7 +3264,6 @@ const YHAdmin=(()=>{
  function reset(){selection=null;draft=null;origin="";preview=false;notice="";owner=false;}
  return {batch,page,get saving(){return saving},inline,before,change,click,localView,records,reset};
 })();
-
 </script>
 <script>
 "use strict";
@@ -4208,5 +4220,4 @@ for(const event of ["contextmenu","dragstart"]){
  },true);
 }
 render();YHCloud.init();
-
 </script></body></html>
