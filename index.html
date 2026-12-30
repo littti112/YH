@@ -2183,6 +2183,21 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .cocoa-editorial .gallery-exhibit-mat{width:100%;height:100%;padding:0;background:transparent;display:flex;align-items:center;justify-content:center}
 .cocoa-editorial .gallery-exhibit-mat .gallery-exhibit-image{width:min(100%,calc(var(--exhibit-inner-height) * var(--exhibit-ratio-value,.8) + 14px));height:auto;aspect-ratio:var(--exhibit-ratio,4/5);max-height:100%;border:7px solid white;box-sizing:border-box;background:#fff}
 .cocoa-editorial .gallery-exhibit-mat .gallery-exhibit-image img{width:100%;height:100%;max-height:var(--exhibit-inner-height);object-fit:contain}
+/* Places: editorial residence archive */
+.cocoa-editorial .archive-places{display:flex;align-items:center;gap:16px;padding:17px 14px;border-top:1px solid #b9a69b;border-bottom:1px solid #b9a69b;background:#f9f2d7;margin-top:4px}
+.cocoa-editorial .archive-places strong,.residence-entry strong{display:block;font:700 italic clamp(28px,6vw,42px)/1.05 Georgia,serif;letter-spacing:-.035em}
+.cocoa-editorial .archive-places small,.residence-entry small{display:block;margin-top:7px;font-size:13px;color:#725950}
+.cocoa-editorial .archive-places .warm-chevron,.residence-entry .warm-chevron{margin-left:auto}
+.residence-entry{display:flex;justify-content:space-between;align-items:center;background:#f9f2d7;padding:22px 15px;border-block:1px solid #b9a69b;color:#442216}
+.residence-page{max-width:960px;margin:auto;min-width:0;color:#442216}
+.residence-floor-head{background:#f6e5ab;border-top:1px solid #9c8272;padding:9px 12px;font-size:13px}
+.residence-plan{margin:0;background:#f5f1e9;overflow:hidden}
+.residence-plan canvas{display:block;width:100%;height:auto;max-width:100%}
+.residence-floors{display:flex;align-items:stretch;justify-content:center;border-block:1px solid #b9a69b;margin-top:8px}
+.residence-floors button{border:0;background:transparent;color:#442216;flex:1;max-width:120px;min-height:44px;padding:8px 8px;font:700 italic 22px/1 Georgia,serif}
+.residence-floors button[aria-pressed="true"]{color:#fae9a5;background:#442216}
+.residence-floor-note{font-size:13px;line-height:1.7;padding:13px 4px;margin-bottom:16px;border-bottom:1px solid #b9a69b}
+
 </style></head>
 <body><main class="desktop">
 <div class="archive-folder-scene" hidden aria-hidden="true">
@@ -3675,7 +3690,7 @@ function storyChapterList(k){
 function journalArchive(){
  const arrow='<i class="warm-chevron" aria-hidden="true"></i>';
  const card=([k,n,desc,label])=>'<a class="archive-story-card story-card-'+k+'" href="#'+storyCollectionRoute(k)+'"><span class="archive-card-label">'+label+'</span><strong>'+esc(n)+'</strong><small>'+esc(desc)+'</small>'+arrow+'</a>';
- return '<section class="journal-contents journal-archive journal-spread"><header class="journal-spread-heading"><h1>Our<br>stories.</h1><span lang="ko">유 &amp; 한</span></header><nav class="journal-archive-index" aria-label="Journal 目錄"><a class="archive-timeline" href="#story/timeline"><div><strong>Timeline.</strong><small>一起走過的時間</small></div>'+arrow+'</a><div class="archive-story-group"><h2>Story collection</h2>'+card(storyCollections[0])+'<div class="archive-friend-grid">'+storyCollections.slice(1).map(card).join("")+'</div></div><div class="archive-extra-grid"><a class="archive-daily" href="#story/daily"><strong>Daily notes.</strong><small>兩個人的日常片段</small>'+arrow+'</a><a class="archive-inbox" href="#story/inbox"><span class="archive-mail" aria-hidden="true"><span class="inbox-mail"></span></span><strong>Inbox.</strong><small>日常聊天紀錄</small>'+arrow+'</a></div></nav></section>';
+ return '<section class="journal-contents journal-archive journal-spread"><header class="journal-spread-heading"><h1>Our<br>stories.</h1><span lang="ko">유 &amp; 한</span></header><nav class="journal-archive-index" aria-label="Journal 目錄"><a class="archive-timeline" href="#story/timeline"><div><strong>Timeline.</strong><small>一起走過的時間</small></div>'+arrow+'</a><div class="archive-story-group"><h2>Story collection</h2>'+card(storyCollections[0])+'<div class="archive-friend-grid">'+storyCollections.slice(1).map(card).join("")+'</div></div><div class="archive-extra-grid"><a class="archive-daily" href="#story/daily"><strong>Daily notes.</strong><small>兩個人的日常片段</small>'+arrow+'</a><a class="archive-inbox" href="#story/inbox"><span class="archive-mail" aria-hidden="true"><span class="inbox-mail"></span></span><strong>Inbox.</strong><small>日常聊天紀錄</small>'+arrow+'</a></div><a class="archive-places" href="#story/places"><div><strong>Places.</strong><small>他們生活的地方</small></div>'+arrow+'</a></nav></section>';
 }
 function timelineRoute(view,cat){return "story/timeline/"+view+"/"+cat;}
 function eventTitle(e,view,cat){
@@ -3723,7 +3738,97 @@ function inboxNext(){
  render();
  content.querySelector("[data-inbox-next]")?.focus({preventScroll:true});
 }
+function residencePlaces(){
+ return '<section class="residence-page"><div class="journal-return"><a class="back-link" href="#story"><i class="warm-chevron left" aria-hidden="true"></i> Journal</a></div><header class="editorial-head"><h1>Places.</h1><p>他們生活的地方</p></header><a class="residence-entry" href="#story/places/ny"><span><strong>Yu Residence.</strong><small>柳家・紐約住宅</small></span><i class="warm-chevron" aria-hidden="true"></i></a></section>';
+}
+function residenceNY(){
+ return '<section class="residence-page"><div class="journal-return"><a class="back-link" href="#story/places"><i class="warm-chevron left" aria-hidden="true"></i> Places</a></div><header class="editorial-head"><h1>Yu Residence.</h1><p>柳家・紐約｜現代美式獨棟</p></header><div class="residence-floor-head"><strong id="residence-floor-title">1F / 家庭生活・接待</strong></div><figure class="residence-plan"><canvas id="residence-ny-canvas" width="2260" height="1880" role="img" aria-label="柳家紐約住宅平面圖"></canvas></figure><div class="residence-floors" role="group" aria-label="樓層切換">'+["B1","1F","2F","3F"].map((x,i)=>'<button type="button" data-residence-floor="'+i+'" aria-pressed="'+(i===1)+'">'+x+'</button>').join("")+'</div><div id="residence-floor-note" class="residence-floor-note" aria-live="polite"></div></section>';
+}
+function mountResidenceNY(){
+ const cv=document.getElementById('residence-ny-canvas');if(!cv)return;const c=cv.getContext('2d'),root=cv.closest('.residence-page');
+ const wall='#39332f',ink='#48392e',wood='#b99a7d',stone='#eeeae2',linen='#fffdf5';
+ function rect(x,y,w,h,fill,stroke=null,lw=1){c.fillStyle=fill;c.fillRect(x,y,w,h);if(stroke){c.strokeStyle=stroke;c.lineWidth=lw;c.strokeRect(x,y,w,h)}}
+ function line(x,y,X,Y,color=wall,lw=4){c.beginPath();c.moveTo(x,y);c.lineTo(X,Y);c.strokeStyle=color;c.lineWidth=lw;c.lineCap='butt';c.stroke()}
+ function round(x,y,w,h,r,fill,stroke='#b9a78d'){c.beginPath();c.roundRect(x,y,w,h,r);c.fillStyle=fill;c.fill();if(stroke){c.strokeStyle=stroke;c.lineWidth=1;c.stroke()}}
+ function circle(x,y,r,fill,stroke=null){c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=fill;c.fill();if(stroke){c.strokeStyle=stroke;c.lineWidth=1;c.stroke()}}
+ function floor(x,y,w,h,type='wood'){rect(x,y,w,h,type==='wood'?wood:stone);c.save();c.beginPath();c.rect(x,y,w,h);c.clip();if(type==='wood'){for(let a=x+7;a<x+w;a+=13)line(a,y,a,y+h,'#c4aa8d75',.8);for(let a=x;a<x+w;a+=13)for(let b=y+((a-x)%39);b<y+h;b+=46)line(a,b,a+13,b,'#c4aa8d75',.8)}else{for(let a=x+20;a<x+w;a+=36)line(a,y,a,y+h,'#c9c2b875',.9);for(let b=y+20;b<y+h;b+=36)line(x,b,x+w,b,'#c9c2b875',.9)}c.restore()}
+ function rug(x,y,w,h,col='#e8e0d3'){round(x,y,w,h,10,col,null);c.save();c.setLineDash([2,3]);c.strokeStyle='#b6a68a77';c.lineWidth=1;c.strokeRect(x+4,y+4,w-8,h-8);c.restore()}
+ function label(t,x,y,sz=22){c.save();c.font='600 '+sz+'px "Noto Sans CJK TC","PingFang TC","Microsoft JhengHei",sans-serif';c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';c.lineWidth=4;c.strokeStyle='#fffdf5ed';c.strokeText(t,x,y);c.fillStyle=ink;c.fillText(t,x,y);c.restore()}
+ function plant(x,y,r=13){circle(x,y,r*.65,'#b0a38b');for(let i=0;i<7;i++){let a=i*Math.PI*2/7;c.save();c.translate(x+Math.cos(a)*r*.43,y+Math.sin(a)*r*.43);c.rotate(a);c.beginPath();c.ellipse(0,0,r*.7,r*.27,0,0,Math.PI*2);c.fillStyle=i%2?'#728165':'#879470';c.fill();c.restore()}}
+ function sofa(x,y,w,h){round(x,y,w,h,7,'#d4d1cc');round(x+3,y+3,w-6,9,4,'#b3b0a8');round(x+4,y+8,8,h-12,4,'#f3f0e9');round(x+w-12,y+8,8,h-12,4,'#f3f0e9');let n=w>95?3:2;for(let i=0;i<n;i++)round(x+13+i*(w-26)/n,y+14,(w-26)/n-2,h-18,4,linen);round(x+17,y+15,12,12,3,'#8d8175');round(x+w-29,y+15,12,12,3,'#bca285')}
+ function arm(x,y){round(x,y,38,38,8,'#cac3b8');round(x+6,y+7,26,24,5,linen);round(x+3,y+2,32,8,4,'#8d8175')}
+ function bed(x,y,w,h,a='#c7ad83'){round(x,y,w,h,4,'#73553f');round(x+5,y+6,w-10,h-10,4,'#fff9ef');round(x+8,y+8,(w-20)/2,19,4,'#f3e8d6');round(x+12+(w-20)/2,y+8,(w-20)/2,19,4,'#f3e8d6');round(x+5,y+32,w-10,h-36,3,linen);rect(x+5,y+h-37,w-10,24,a);line(x+7,y+33,x+w-7,y+33,'#ccba9c',.8)}
+ function cabinet(x,y,w,h){rect(x,y,w,h,'#795943','#614b3e');let n=Math.max(1,Math.round(w/22));for(let i=1;i<n;i++)line(x+w*i/n,y,x+w*i/n,y+h,'#987b5f',.8)}
+ function dining(x,y,w=104,h=60){for(let i=0;i<3;i++){round(x+5+i*(w-10)/3,y-16,24,20,7,'#6c5545');round(x+5+i*(w-10)/3,y+h-4,24,20,7,'#6c5545')}round(x,y,w,h,12,'#684c3c');rect(x+4,y+4,w-8,h-8,'#8e6c54');circle(x+w/2,y+h/2,11,'#f8f3e6');plant(x+w/2,y+h/2,7)}
+ function coffee(x,y,w,h){round(x,y,w,h,Math.min(w,h)/2,'#5a4335');circle(x+w*.35,y+h/2,8,'#faf5ec');circle(x+w*.66,y+h/2,5,'#f8f0e0')}
+ function stool(x,y){circle(x,y,10,'#735743','#a4896d');circle(x,y,7,'#edddc1')}
+ function sink(x,y,w=37,h=25){round(x,y,w,h,3,'#ddd8cd','#a7a49b');round(x+4,y+4,w-8,h-8,4,'#faf9f3','#b9b3a7');circle(x+w/2,y+3,2,'#777b79')}
+ function toilet(x,y){round(x,y,23,12,2,'#f8f7f3','#b7b4ad');round(x+3,y+8,17,24,9,'#f8f7f3','#b7b4ad')}
+ function shower(x,y,w,h){rect(x,y,w,h,'#e4e7e3','#a7b5b2');line(x,y,x+w,y+h,'#a7b5b2',.7);line(x+w,y,x,y+h,'#a7b5b2',.7);circle(x+w/2,y+h/2,3,'#9baba8')}
+ function win(x,y,X,Y){line(x,y,X,Y,'#e1ded6',8);line(x-0.5,y-1.5,X-0.5,Y-1.5,'#9daba9',1);line(x,y+1.5,X,Y+1.5,'#b4c2bf',1)}
+ function door(x,y,size,dir=0){c.save();c.translate(x,y);c.rotate(dir*Math.PI/180);line(0,0,size,0,'#bda284',1.4);c.beginPath();c.arc(0,0,size,0,Math.PI/2);c.strokeStyle='#9a8b79';c.lineWidth=.8;c.stroke();line(0,0,0,size,'#987e61',1.5);c.restore()}
+ const main=[[45,180],[145,180],[145,130],[840,130],[840,180],[945,180],[945,740],[700,740],[700,790],[45,790]];
+ const expanded=[[-45,180],[145,180],[145,130],[840,130],[840,180],[945,180],[945,740],[700,740],[700,790],[-45,790]];
+ const top=[[170,240],[235,240],[235,160],[805,160],[805,240],[875,240],[875,700],[700,700],[700,785],[400,785],[400,705],[170,705]];
+ function poly(p){c.beginPath();p.forEach((q,i)=>i?c.lineTo(...q):c.moveTo(...q));c.closePath()}
+ function base(p,fn){c.save();poly(p);c.clip();floor(35,120,930,680);fn();c.restore();poly(p);c.strokeStyle=wall;c.lineWidth=9;c.lineJoin='miter';c.stroke()}
+ function walls(x,y,w,h,side='',start=0,sz=42){let segs=[[x,y,x+w,y],[x+w,y,x+w,y+h],[x,y+h,x+w,y+h],[x,y,x,y+h]];['N','E','S','W'].forEach((d,i)=>{let [a,b,e,f]=segs[i];if(d!==side){line(a,b,e,f,wall,5);return}if(d==='N'||d==='S'){line(a,b,x+start,b,wall,5);line(x+start+sz,b,e,f,wall,5);door(d==='N'?x+start:x+start+sz,b,sz,d==='N'?0:180)}else{line(a,b,a,y+start,wall,5);line(a,y+start+sz,e,f,wall,5);door(a,d==='W'?y+start+sz:y+start,sz,d==='W'?270:180)}})}
+ function arrow(x,y,X,Y,col='#665d55'){line(x,y,X,Y,col,2.6);let a=Math.atan2(Y-y,X-x);line(X,Y,X-11*Math.cos(a-.5),Y-11*Math.sin(a-.5),col,2.6);line(X,Y,X-11*Math.cos(a+.5),Y-11*Math.sin(a+.5),col,2.6)}
+ function gate(x,y,w){line(x,y,x+w,y,'#d9d7d1',11);line(x,y-3,x+w,y-3,'#67635e',1.7);line(x,y+3,x+w,y+3,'#67635e',1.7);for(let i=6;i<w;i+=10)line(x+i,y-3,x+i,y+3,'#817b73',1)}
+ function car(x,y,col){round(x,y,60,130,13,col,'#66605d');round(x+7,y+23,46,22,5,'#a3b0af');round(x+7,y+85,46,20,5,'#8e9b9c');for(let i of [25,91]){rect(x-3,y+i,5,22,'#292625');rect(x+58,y+i,5,22,'#292625')}}
+ function core(n){floor(475,610,85,160,'tile');rect(475,610,85,160,'#b69b82',wall,4);for(let i=1;i<13;i++)line(475,610+i*160/13,560,610+i*160/13,'#705d50',1.2);line(517,620,517,760,'#eae2d7',3);if(n!==3)arrow(495,746,495,628,ink);if(n!==0)arrow(540,628,540,746,ink);label('樓梯',517,689,22);rect(575,670,70,88,'#d4d1ca',wall,5);rect(583,680,54,68,'#e6e2d8','#7e7770',1.5);line(597,670,623,670,'#f7f1e5',7);line(610,670,610,686,'#767574',2);label('電梯',610,714,20)}
+ function bath(x,y,w,h,t='衛浴'){floor(x,y,w,h,'tile');shower(x+10,y+10,52,60);toilet(x+w-40,y+11);sink(x+w-67,y+h-42,56,28);if(w>135)round(x+10,y+h-56,65,43,12,'#fffdf5','#b7b4ac');label(t,x+w/2,y+h/2,22)}
+ function lounge(x,y,w,h,t){rug(x+10,y+12,w-20,h-22,'#e5e0d7');sofa(x+18,y+20,w-36,48);arm(x+20,y+h-65);arm(x+w-57,y+h-65);coffee(x+w/2-37,y+81,74,38);label(t,x+w/2,y+h-13,24)}
+ function desk(x,y,w=86){round(x,y,w,35,4,'#94735c','#69554b');rect(x+10,y+8,32,18,'#d8d3c9');arm(x+w/2-19,y+41)}
+ function yard(){rect(40,16,910,104,'#b9c5a9');rect(840,120,110,55,'#b9c5a9');round(713,30,214,69,10,'#94b7bd','#f7f4ea');for(let i=0;i<5;i++)line(724,40+i*10,915,40+i*10,'#d9edef88',1);label('私人泳池',820,66,22);rect(51,23,195,81,'#dfd3be');dining(72,47,147,36);label('戶外餐區',149,110,19);for(let q of [[56,18],[277,35],[344,84],[416,25],[620,41],[683,93],[945,30]])plant(q[0],q[1],17);label('私人庭院',500,68,28)}
+ function driveway(n){rect(50,790,399,130,'#d0cec6','#948a7c');for(let k=0;k<4;k++){let x=100+k*97;arrow(x,900,x,815);if(n===0)gate(x-39,790,78)}label(n===0?'四道獨立車庫門':'車道下坡往 B1',249,920,22)}
+ function first(){
+ yard();driveway(1);floor(-125,603,80,187,'tile');rect(-125,603,80,187,'#e3ded2','#998f7e',2);for(let y of [638,681,724]){line(-108,y,-62,y,'#82786d',2);for(let k=0;k<3;k++)rect(-105+k*14,y+2,10,18,['#f7f4ec','#c7bba8','#b9b8af'][k]);}label('遮雨',-85,756,17);label('曬衣區',-85,777,18);
+ base(expanded,()=>{floor(-45,180,90,610);lounge(-28,193,341,200,'正式客廳');plant(320,201,16);dining(365,207,215,101);label('餐廳',473,335,26);lounge(610,185,310,250,'家庭客廳');cabinet(900,246,25,110);rect(898,254,4,90,'#35312e');label('開放式大廳',467,419,24);plant(590,163,15);floor(151,136,183,47,'tile');label('庭院拉門',242,155,19);
+ floor(-40,425,409,153,'tile');cabinet(-32,432,35,110);cabinet(91,548,252,25);sink(104,549,52,24);rect(-27,450,24,57,'#292829');circle(-15,462,8,'#777');circle(-15,486,8,'#777');round(139,465,173,50,5,'#f8f6ee','#9d9487');for(let i=0;i<4;i++)stool(162+i*41,533);label('開放式廚房',225,489,23);
+ floor(119,581,250,204,'tile');walls(115,580,255,210,'N',170,48);cabinet(123,589,145,28);cabinet(123,621,30,144);sink(174,590,58,24);cabinet(158,750,194,30);round(183,646,117,55,3,'#ede8dd','#9d8c7b');label('備餐廚房',241,673,24);label('食品收納',245,734,20);
+ floor(-40,585,151,201,'tile');walls(-45,580,160,210,'N',52,44);cabinet(-36,590,34,86);cabinet(73,590,33,186);for(let k=0;k<2;k++){rect(-34+k*48,700,40,40,'#fcfaf5','#928a80');circle(-14+k*48,720,14,'#b2bcba')}sink(21,637,44,30);label('洗衣室',35,681,23);label('洗衣／烘乾',35,759,19);
+ floor(376,614,90,78,'tile');toilet(437,619);sink(381,655,38,26);label('客衛',425,680,18);walls(372,610,98,86,'N',28,42);cabinet(374,766,70,18);label('收納',417,741,19);
+ floor(750,438,191,122,'tile');rug(760,443,172,111,'#e3ddd1');sofa(769,450,145,35);coffee(807,494,65,28);plant(921,535,12);label('陽光房',844,545,22);line(745,435,745,468);line(745,515,745,564);floor(710,568,231,168);walls(705,565,240,175,'W',62,45);cabinet(715,574,219,26);desk(744,620,128);arm(716,680);label('爸爸書房',824,720,24);core(1);label('樓梯廳',571,590,20);label('玄關',673,770,21);});
+ win(150,130,334,130);win(350,130,610,130);win(625,130,825,130);win(-30,180,135,180);win(-45,205,-45,385);win(-45,682,-45,730);win(945,199,945,410);win(945,451,945,552);win(945,585,945,710);rect(650,790,56,96,'#d8d2c7');for(let y=807;y<885;y+=18)line(650,y,706,y,'#b3a99d',1);line(650,790,696,790,'#f5f1e9',11);door(696,790,46,180);label('正門',678,904,22);
+ }
+ function second(){
+ floor(-125,500,80,136,'tile');line(-125,500,-45,500,'#888078',3);line(-125,500,-125,636,'#888078',3);line(-125,636,-45,636,'#888078',3);for(let y=508;y<636;y+=12)circle(-122,y,2,'#888078');plant(-109,516,10);arm(-113,534);circle(-87,588,15,'#b99c80','#776458');label('私人陽台',-84,621,18);
+ base(expanded,()=>{floor(-45,180,90,610);floor(-41,184,417,230);floor(149,134,227,50);line(380,130,380,299);line(380,345,380,420);door(380,299,46,180);line(-45,420,380,420);
+ bath(-41,184,136,140);walls(-45,180,144,148,'E',56,44);floor(-41,332,136,83);cabinet(-37,336,22,75);cabinet(-10,336,96,20);cabinet(70,392,20,19);label('更衣室',29,379,22);line(99,328,99,350);line(99,394,99,420);door(99,350,44,180);
+ rug(220,151,145,158);bed(236,161,107,126,'#c9ad73');cabinet(207,165,23,29);cabinet(347,165,22,29);label('丹泰房間',288,306,26);
+ rug(140,187,76,128,'#e4ded3');sofa(145,194,65,37);coffee(148,248,57,27);arm(159,276);label('休閒區',178,324,18);desk(217,345,123);label('書桌／吉他',279,404,19);line(122,358,143,385,'#7b573c',7);circle(142,387,13,'#bc9159','#6e4a32');circle(142,387,5,'#49362a');label('內廊',154,398,18);
+ floor(-41,479,417,307);walls(-45,475,425,315,'E',145,46);floor(224,479,152,135);line(220,475,220,535);line(220,579,220,618);line(220,618,380,618);door(220,579,44,270);cabinet(229,484,141,23);cabinet(348,511,23,101);label('更衣室',298,566,23);bath(224,670,152,116);walls(220,666,160,124,'N',52,44);
+ rug(-14,489,202,162,'#eadfd8');bed(30,503,115,132,'#ba9c94');cabinet(0,505,25,29);cabinet(151,505,25,29);label('熙瑾房間',88,653,26);sofa(-28,682,134,44);coffee(12,737,61,27);arm(122,691);desk(127,749,81);label('梳妝區',165,735,18);label('休閒區',37,774,18);
+ floor(525,134,311,50);floor(525,184,416,337);line(520,130,520,525);line(520,525,650,525);line(700,525,945,525);door(650,525,50,270);bath(525,137,165,172,'主衛浴');walls(520,130,174,184,'S',67,44);floor(525,318,165,202);cabinet(529,326,23,184);cabinet(661,326,23,55);cabinet(661,442,23,70);label('主更衣室',622,415,21);line(694,314,694,387);line(694,433,694,525);door(694,433,46,270);rug(722,186,199,192);bed(770,207,125,144,'#c0b4a6');cabinet(734,209,30,33);cabinet(901,209,30,33);label('父母主臥',831,379,26);sofa(729,407,176,44);coffee(787,465,80,32);arm(896,461);label('私人起居區',813,510,21);
+ rug(390,143,120,175,'#e5e0d7');sofa(395,154,110,40);coffee(416,215,62,30);arm(431,260);label('家庭小客廳',450,314,19);cabinet(393,324,115,20);label('家庭廊道',469,462,23);
+ floor(665,575,276,161);walls(660,570,285,170,'W',52,43);floor(665,575,100,88,'tile');shower(670,580,40,48);toilet(737,581);sink(717,629,40,25);label('客衛',704,650,18);walls(660,570,109,98,'S',29,40);bed(816,584,100,113,'#beafa4');cabinet(778,708,150,23);label('客房',853,707,23);core(2);});
+ win(-45,192,-45,292);win(157,130,362,130);win(-45,512,-45,585);win(-20,790,180,790);win(710,130,828,130);win(945,195,945,355);win(945,585,945,686);
+ }
+ function basement(){
+ driveway(0);base(main,()=>{floor(49,484,402,301,'tile');rect(53,488,394,294,'#dad8d1');for(let k=0;k<4;k++){let x=100+k*97;line(x+48,560,x+48,777,'#faf7f0',2);car(x-30,605,['#f8f5ed','#464342','#b1ada4','#6b5244'][k])}label('四車位車庫',250,550,26);line(45,480,380,480);line(428,480,455,480);line(455,480,455,790);door(380,480,48,0);
+ floor(49,184,287,211);walls(45,180,295,219,'S',219,45);rug(64,199,252,179,'#b2aba4');rect(85,202,212,13,'#272625');sofa(105,244,176,49);sofa(98,306,189,45);label('家庭電影院',194,368,23);
+ floor(345,134,280,265);walls(340,130,290,274,'S',177,45);round(380,176,186,92,9,'#63705b','#483e34');for(let k=0;k<5;k++)circle(402+k*19,207+(k%2)*14,5,'#f5ead7');sofa(366,292,150,44);desk(531,300,80);label('遊戲／撞球室',483,379,23);
+ floor(635,134,200,265);floor(835,184,106,215);line(630,130,630,404);cabinet(643,147,183,27);cabinet(905,189,25,143);round(672,214,165,47,4,'#7c5a43','#554336');for(let k=0;k<4;k++)stool(688+k*38,274);label('私人酒吧',759,312,25);floor(832,311,109,88,'tile');walls(828,306,117,98,'W',25,40);cabinet(835,313,101,20);label('酒窖',886,366,20);line(630,404,720,404);line(770,404,945,404);door(770,404,50,180);
+ label('地下樓梯廳',551,462,24);floor(708,480,233,256,'tile');line(703,475,703,527);line(703,572,703,650);line(703,695,703,740);door(703,572,45,270);door(703,695,45,270);line(703,475,945,475);round(716,493,55,108,7,'#53514f');round(722,507,43,68,3,'#8c8c8a');round(768,496,76,55,5,'#53514f');circle(871,532,22,'#8e8982');label('健身房',800,580,24);line(703,607,945,607);floor(708,612,233,124,'tile');cabinet(713,621,219,27);for(let k=0;k<2;k++){rect(719+k*44,665,38,38,'#f8f6ed','#9c9b96');circle(738+k*44,684,12,'#b7c0c0')}label('洗衣／機電收納',806,716,21);core(0);cabinet(467,489,27,102);label('鞋衣收納',518,527,19)});for(let k=0;k<4;k++)gate(61+k*97,790,78)
+ }
+ function third(){
+ c.save();poly(main);c.fillStyle='#e1d9cc';c.fill();c.clip();floor(45,130,900,660,'tile');c.restore();poly(main);c.strokeStyle='#9b8e80';c.lineWidth=3;c.stroke();
+ rug(57,211,103,148,'#e7e2d9');arm(87,219);coffee(76,271,65,30);arm(86,312);dining(55,440,102,55);plant(88,199,19);plant(94,544,16);plant(184,143,16);plant(871,206,17);plant(920,403,18);plant(924,698,18);label('西側露台',110,390,22);label('露台',906,383,20);
+ base(top,()=>{floor(239,164,294,284);walls(235,160,300,292,'S',205,47);cabinet(245,172,279,26);cabinet(245,203,25,200);round(293,222,203,92,5,'#eee9e2','#91785f');rect(306,234,54,24,'#b7a093');rect(375,242,74,31,'#d3b498');rect(453,276,30,23,'#a8a3a0');for(let k=0;k<3;k++)stool(324+k*63,329);desk(294,361,120);label('媽媽時尚工作室',378,432,27);
+ floor(540,164,261,284);walls(535,160,270,292,'S',60,47);cabinet(546,172,248,25);cabinet(770,208,26,158);for(let k=0;k<6;k++){rect(553+k*35,226,22,48,['#e2d5bb','#877466','#eee6db'][k%3]);line(564+k*35,221,564+k*35,228,'#514d49',2)}round(608,308,110,49,5,'#cab6a1');for(let k=0;k<2;k++){circle(580+k*178,344,12,'#eee8df','#7c6a5a');line(580+k*178,356,580+k*178,383,'#8b7765',3)}label('樣衣展示室',669,425,25);line(535,343,535,392,wood,8);door(535,343,49,0);
+ floor(174,471,223,230);walls(170,466,232,239,'E',74,45);cabinet(178,475,215,24);cabinet(178,509,24,178);desk(227,525,125);arm(223,624);arm(327,624);label('共同書房',286,683,25);
+ floor(660,470,211,226);walls(655,466,220,234,'W',61,45);lounge(662,475,204,190,'家庭休閒室');floor(662,668,208,27,'tile');label('閱讀／遊戲',765,682,18);floor(406,505,65,91,'tile');toilet(414,511);sink(415,565,40,25);label('客衛',438,558,17);walls(402,500,73,100,'E',32,40);core(3);label('樓梯廳',561,540,22)});
+ win(260,160,510,160);win(556,160,783,160);win(170,485,170,662);win(875,485,875,670);line(170,567,170,616,wood,8);door(170,616,49,270);line(875,560,875,609,wood,8);door(875,560,49,180);label('戶外露台',125,681,20);label('戶外露台',905,722,20)
+ }
+ const titles=['B1 / 娛樂・車庫','1F / 家庭生活・接待','2F / 私人套房','3F / 創作・休閒'];
+ const details=['四道獨立車庫門、家庭電影院、遊戲室、健身房、私人酒吧與酒窖。','開放式客餐廚、爸爸書房、備餐廚房、洗衣室及遮雨曬衣區。','丹泰的衛浴與更衣室各有獨立入口，熙瑾有私人小陽台，父母擁有最大的套房。','媽媽的時尚工作室直通樣衣展示室，另有共同書房、家庭休閒室及露台。'];
+ function draw(n){const large=n===1||n===2;cv.width=large?2260:2000;cv.height=1880;c.setTransform(2,0,0,2,large?260:0,0);rect(large?-130:0,0,large?1130:1000,940,'#f5f1e9');[basement,first,second,third][n]();root.querySelector('#residence-floor-title').textContent=titles[n];root.querySelector('#residence-floor-note').textContent=details[n];cv.setAttribute('aria-label',titles[n]+' '+details[n]);root.querySelectorAll('[data-residence-floor]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.residenceFloor===n)))}
+ root.querySelectorAll('[data-residence-floor]').forEach(b=>b.addEventListener('click',()=>draw(+b.dataset.residenceFloor)));draw(1);
+}
+
 function storyPage(parts,sub){
+ if(sub==="places")return parts[2]==="ny"?residenceNY():residencePlaces();
  const s=[...D.stories,...D.daily].find(x=>x.id===sub);
  if(s)return storyRead(s,["horizontal","vertical"].includes(parts[2])?timelineRoute(parts[2],storyCats.some(x=>x[0]===parts[3])?parts[3]:"all"):D.daily.includes(s)?"story/daily":storyCollectionRoute(storyCollection(s)));
  if(sub==="event"){const e=D.timeline.find(x=>x.id===parts[2]&&x.body);if(e&&parts[3]==="collection")return storyRead(e,storyCollectionRoute(storyCollection(e)));if(e)return storyRead(e,timelineRoute(parts[3]==="horizontal"?"horizontal":"vertical",storyCats.some(x=>x[0]===parts[4])?parts[4]:"all"));}
@@ -4251,7 +4356,7 @@ function render(){
   html=heading("搜尋結果")+'<p>'+esc(q)+' · '+results.length+' 筆</p>'+(results.length?'<div class="entries">'+results.map(x=>'<a class="entry" href="#'+x.to+'" '+(x.open?'data-open="'+esc(x.open)+'"':'')+'><h2>'+esc(x.title)+'</h2><p>'+esc(x.desc)+'</p></a>').join("")+'</div>':empty(q?"沒有符合的資料。":"請輸入關鍵字。"));
  }else{html=heading("找不到頁面")+empty("請從上方選單返回。")}
  restoreAdmin();
- content.innerHTML=YHAdmin.inline(raw,html);if(page==="album"){albumLayout();requestAnimationFrame(galleryRailSync);}archiveSync(!restricted&&!artistPreview&&page!=="admin"&&page!=="commission-local",homeScreen);content.scrollTop=refKeepScroll?oldScroll:0;if(archiveDesktop.classList.contains("archive-full"))window.scrollTo(0,refKeepScroll?oldPageScroll:0);refKeepScroll=false;content.classList.remove("fade");void content.offsetWidth;content.classList.add("fade");
+ content.innerHTML=YHAdmin.inline(raw,html);if(page==="story"&&sub==="places"&&parts[2]==="ny")mountResidenceNY();if(page==="album"){albumLayout();requestAnimationFrame(galleryRailSync);}archiveSync(!restricted&&!artistPreview&&page!=="admin"&&page!=="commission-local",homeScreen);content.scrollTop=refKeepScroll?oldScroll:0;if(archiveDesktop.classList.contains("archive-full"))window.scrollTo(0,refKeepScroll?oldPageScroll:0);refKeepScroll=false;content.classList.remove("fade");void content.offsetWidth;content.classList.add("fade");
 }
 addEventListener("hashchange",()=>{if(!refKeepScroll)window.scrollTo(0,0);render()});
 const annotationDialog=$("#annotationDialog");
