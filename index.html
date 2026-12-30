@@ -1979,6 +1979,54 @@ html:has(.desktop.archive-full){scroll-padding-top:52px;scroll-padding-bottom:42
 .annotation-admin-note{border:1px solid #c9b7cb;margin:12px 0;padding:12px}
 .annotation-admin-note legend{font-weight:700;color:#78508b}
 
+/* Warm days. — fixed reading typography; editorial display titles stay responsive. */
+:root{--yh-body-size:12px;--yh-caption-size:11px;--yh-subheading-size:15px;--yh-section-size:26px}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+#content,#modalBody,#annotationDialog{font-size:var(--yh-body-size)}
+/* People: keep the selected B spread, with a genuine distinction between labels and prose. */
+.cocoa-editorial .magazine-profile .profile-editorial-details .file-detail p{
+ font-size:var(--yh-body-size);line-height:1.78;font-weight:400
+}
+.cocoa-editorial .magazine-profile .profile-editorial-details .file-detail h3{
+ font-size:var(--yh-subheading-size);font-weight:750;line-height:1.45
+}
+.cocoa-editorial .magazine-profile .profile-editorial-details .file-section summary{
+ font-size:var(--yh-section-size)
+}
+.cocoa-editorial .magazine-profile .profile-editorial-details .detail-color .hex-value{font-size:inherit}
+.cocoa-editorial .magazine-profile .profile-editorial-details .file-detail{padding-block:16px}
+.mag-feature p,.mag-colors p,.mag-fact dd,.mag-subname,.cocoa-editorial .magazine-profile .compact-pair-stats>div>strong{
+ font-size:var(--yh-body-size)
+}
+.mag-feature p,.mag-colors p{line-height:1.78}
+.mag-feature h2,.mag-colors h2{font-size:23px}
+.mag-fact dt,.mag-stat span,.mag-mbti span{font-size:var(--yh-caption-size)}
+/* Journal, art descriptions, closet, guide and public commission pages. */
+.chapter-copy p,.entry p,.journal-collection-head p,.cocoa-editorial .journal-index-description,
+.profile p,.article p,.timeline-hint,.album-detail-note p,.album-detail-facts>div,
+.outfit-detail-note p,.outfit-detail-facts>div,.ref-field p,.ref-color-card p,
+.ref-profile-facts dd,.ref-style-list figure p,.ref-full-caption p,.commission-view-request p,
+.social-bio,.social-caption,.social-comments p,.social-dialog .social-caption,.social-dialog .social-comment p,
+.inbox-bubble,#annotationBody{
+ font-size:var(--yh-body-size);line-height:1.78
+}
+.chapter-copy h2,.entry h2,.event-content h3,.track-label h3,
+.album-detail-note h3,.outfit-detail-note h3,.ref-field h3,.ref-style-group h3,
+.ref-color-card h4,.commission-view-request h3{font-size:var(--yh-subheading-size)}
+.album-detail-info h2,.outfit-detail-info h2,.ref-full-caption h2{font-size:18px}
+.social-dialog .social-post-handle{font-size:var(--yh-subheading-size)}
+.social-dialog .social-caption .social-post-handle{font-size:inherit}
+.social-translation>div,.social-dialog .social-translation>div,.inbox-translation,
+.album-credit,.album-detail-credit,.outfit-source,.ref-credit,.ref-person-name,.event-monthday,
+.event-date,.story-ages,.meta,.track-label .meta,.inbox-sender,.social-credit{
+ font-size:var(--yh-caption-size)
+}
+#annotationQuote{font-size:var(--yh-body-size);line-height:1.65}
+#annotationBody{line-height:1.78}
+/* Default story reading matches the site, but all explicit reading preferences survive. */
+.story-reader,.story-reader.reader-regular{--reading-size:var(--yh-body-size)}
+.story-reader .story-text{font-size:var(--reading-size);line-height:1.85}
+
 </style></head>
 <body><main class="desktop">
 <div class="archive-folder-scene" hidden aria-hidden="true">
