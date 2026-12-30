@@ -2202,7 +2202,9 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 /* Lifestyle: flat editorial index, in the existing Warm days palette. */
 .cocoa-editorial:not(.warm-home) #tabs{grid-template-columns:repeat(6,minmax(0,1fr))}
 .cocoa-editorial:not(.warm-home) #tabs a{font-size:clamp(11px,2.6vw,22px);letter-spacing:-.035em;white-space:nowrap}
-.cocoa-editorial.warm-home #tabs .nav-lifestyle{grid-row:4;grid-column:1/3;background:#feeb9c}
+.cocoa-editorial.warm-home #tabs .nav-lifestyle{grid-row:2;grid-column:2;background:#feeb9c}
+.cocoa-editorial.warm-home #tabs .nav-album{grid-row:3;grid-column:1/3}
+.cocoa-editorial.warm-home #tabs .nav-outfit{grid-row:4;grid-column:1/3}
 .cocoa-editorial.warm-home #tabs .nav-ref{grid-row:5;grid-column:1/3}
 .lifestyle-page{max-width:960px;margin:0 auto;color:#442216;min-width:0}
 .lifestyle-heading{margin:12px 0 20px}
@@ -2229,6 +2231,25 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .residence-entry-pending:nth-child(even){background:#f9f5ee}
 .residence-pending{font-size:12px;white-space:nowrap;color:#725950;margin-left:12px}
 @media(max-width:350px){.cocoa-editorial:not(.warm-home) #tabs a{font-size:10px;padding-inline:1px}.lifestyle-tile strong{font-size:17px}.lifestyle-tile small{font-size:12px}}
+
+/* Living spaces: image-free, asymmetric magazine index. */
+.living-spaces-page .lifestyle-heading{margin:14px 0 20px}
+.living-spaces-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.living-card{position:relative;min-width:0;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:clamp(14px,3.5vw,28px);background:#f4efe1;color:#442216;border:0;border-radius:0;box-shadow:none}
+.living-card h2{font:800 clamp(20px,4.55vw,36px)/1.12 system-ui,"Noto Sans TC",sans-serif;letter-spacing:-.04em;margin:0;overflow-wrap:normal}
+.living-ny,.living-together{grid-column:1/-1;min-height:clamp(138px,34vw,210px)}
+.living-ny{background:#feeb9c}
+.living-ny h2,.living-together h2{font-size:clamp(27px,6vw,46px);margin:9px 0 0}
+.living-kicker{font-size:clamp(10px,2.9vw,15px);font-weight:600;letter-spacing:.025em;line-height:1.4}
+.living-caption{font-size:clamp(12px,3.1vw,16px);line-height:1.55;margin-top:auto;padding-top:20px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.living-arrow{font-size:23px;line-height:1;flex:none}
+.living-ollie,.living-yeyoung{min-height:clamp(148px,39vw,215px)}
+.living-yeyoung{background:#cba1d4}
+.living-status{font-size:11px;margin-top:6px;opacity:.85}
+.living-together{background:#442216;color:#feeb9c;padding-right:clamp(48px,12vw,84px)}
+.living-key{position:absolute;right:clamp(14px,3.5vw,28px);top:50%;transform:translateY(-50%);width:clamp(25px,6vw,42px);height:auto}
+.living-ny:focus-visible{outline:2px solid #78508b;outline-offset:-4px}
+@media(max-width:350px){.living-card h2{font-size:19px}.living-ny h2,.living-together h2{font-size:25px}}
 
 </style></head>
 <body><main class="desktop">
@@ -3393,7 +3414,7 @@ const YHAdmin=(()=>{
 <script>
 "use strict";
 const D=window.YH_DATA, $=s=>document.querySelector(s), content=$("#content"), tabs=$("#tabs"), win=$(".window");
-const names=["files","story","album","outfit","lifestyle","ref"];
+const names=["files","story","lifestyle","album","outfit","ref"];
 const navNames={files:"People",story:"Journal",album:"Gallery",outfit:"Closet",lifestyle:"Lifestyle",ref:"Guide"};
 const editorialHead=(title,subtitle="")=>'<header class="editorial-head"><h1>'+esc(title)+'</h1>'+(subtitle?'<p>'+esc(subtitle)+'</p>':"")+'</header>';
 const esc=v=>String(v??"").replace(/[&<>"']/g,s=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[s]));
@@ -3776,7 +3797,7 @@ function inboxNext(){
 }
 const lifestyleSections={
  bag:{title:"What's in my bag?",desc:"兩人的隨身物品公開"},
- places:{title:"Places.",desc:"他們生活的地方"},
+ places:{title:"Living spaces",desc:"他們生活的地方"},
  random:{title:"Random Drop!",desc:"隨機掉落的小秘密"},
  ollie:{title:"Ollie's Day Out!",desc:"柳丹泰的生活專欄"},
  quiet:{title:"The Quiet Edit.",desc:"韓奕煐的生活專欄"}
@@ -3792,10 +3813,10 @@ function lifestylePage(parts,sub){
  return '<section class="lifestyle-page"><header class="lifestyle-heading"><h1>Lifestyle.</h1></header><div class="lifestyle-grid">'+tile("bag")+tile("places")+tile("random")+'<section class="lifestyle-columns"><h2>Personal columns.</h2><div>'+tile("ollie")+tile("quiet")+'</div></section></div></section>';
 }
 function residencePlaces(){
- return '<section class="residence-page"><div class="journal-return"><a class="back-link" href="#lifestyle"><i class="warm-chevron left" aria-hidden="true"></i> Lifestyle</a></div><header class="editorial-head"><h1>Places.</h1><p>他們生活的地方</p></header><div class="residence-directory"><a class="residence-entry" href="#lifestyle/places/ny"><span><strong>Yu Residence.</strong><small>柳家・紐約住宅</small></span><i class="warm-chevron" aria-hidden="true"></i></a>'+[["Yu Residence.","柳家・韓國住宅"],["Han Residence.","韓家住宅"],["Our Place.","未來的共同住宅"]].map(([title,desc])=>'<div class="residence-entry residence-entry-pending"><span><strong>'+title+'</strong><small>'+desc+'</small></span><span class="residence-pending">規劃中</span></div>').join("")+'</div></section>';
+ return '<section class="residence-page living-spaces-page"><div class="journal-return"><a class="back-link" href="#lifestyle"><i class="warm-chevron left" aria-hidden="true"></i> Lifestyle</a></div><header class="lifestyle-heading"><h1>Living spaces.</h1></header><div class="living-spaces-grid"><a class="living-card living-ny" href="#lifestyle/places/ny"><div class="living-kicker">OLIVER YU / NEW YORK</div><h2>Where it all began.</h2><div class="living-caption"><span>柳丹泰・美國的家</span><span class="living-arrow" aria-hidden="true">↗</span></div></a><article class="living-card living-ollie"><h2>Ollie’s Place.</h2><div class="living-caption"><span>柳丹泰・韓國的家</span></div><small class="living-status">規劃中</small></article><article class="living-card living-yeyoung"><h2>Yeyoung’s Place.</h2><div class="living-caption"><span>韓奕煐・韓國的家</span></div><small class="living-status">規劃中</small></article><article class="living-card living-together"><div class="living-kicker">SOMEDAY, TOGETHER</div><h2>A home for two.</h2><div class="living-caption"><span>未來屬於柳韓的家</span></div><small class="living-status">規劃中</small><svg class="living-key" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 3a6.5 6.5 0 0 0-6.2 8.5L2 18v4h4v-3h3v-3l2.5-2.5A6.5 6.5 0 1 0 14.5 3Z"/><circle cx="16" cy="8" r="1.5"/></svg></article></div></section>';
 }
 function residenceNY(){
- return '<section class="residence-page"><div class="journal-return"><a class="back-link" href="#lifestyle/places"><i class="warm-chevron left" aria-hidden="true"></i> Places</a></div><header class="editorial-head"><h1>Yu Residence.</h1><p>柳家・紐約｜現代美式獨棟</p></header><div class="residence-floor-head"><strong id="residence-floor-title">1F / 家庭生活・接待</strong></div><figure class="residence-plan"><canvas id="residence-ny-canvas" width="2260" height="1880" role="img" aria-label="柳家紐約住宅平面圖"></canvas></figure><div class="residence-floors" role="group" aria-label="樓層切換">'+["B1","1F","2F","3F"].map((x,i)=>'<button type="button" data-residence-floor="'+i+'" aria-pressed="'+(i===1)+'">'+x+'</button>').join("")+'</div><div id="residence-floor-note" class="residence-floor-note" aria-live="polite"></div></section>';
+ return '<section class="residence-page"><div class="journal-return"><a class="back-link" href="#lifestyle/places"><i class="warm-chevron left" aria-hidden="true"></i> Living spaces</a></div><header class="editorial-head"><h1>Where it all began.</h1><p>柳家・紐約｜現代美式獨棟</p></header><div class="residence-floor-head"><strong id="residence-floor-title">1F / 家庭生活・接待</strong></div><figure class="residence-plan"><canvas id="residence-ny-canvas" width="2260" height="1880" role="img" aria-label="柳家紐約住宅平面圖"></canvas></figure><div class="residence-floors" role="group" aria-label="樓層切換">'+["B1","1F","2F","3F"].map((x,i)=>'<button type="button" data-residence-floor="'+i+'" aria-pressed="'+(i===1)+'">'+x+'</button>').join("")+'</div><div id="residence-floor-note" class="residence-floor-note" aria-live="polite"></div></section>';
 }
 function mountResidenceNY(){
  const cv=document.getElementById('residence-ny-canvas');if(!cv)return;const c=cv.getContext('2d'),root=cv.closest('.residence-page');
