@@ -2183,6 +2183,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .cocoa-editorial .gallery-exhibit-mat{width:100%;height:100%;padding:0;background:transparent;display:flex;align-items:center;justify-content:center}
 .cocoa-editorial .gallery-exhibit-mat .gallery-exhibit-image{width:min(100%,calc(var(--exhibit-inner-height) * var(--exhibit-ratio-value,.8) + 14px));height:auto;aspect-ratio:var(--exhibit-ratio,4/5);max-height:100%;border:7px solid white;box-sizing:border-box;background:#fff}
 .cocoa-editorial .gallery-exhibit-mat .gallery-exhibit-image img{width:100%;height:100%;max-height:var(--exhibit-inner-height);object-fit:contain}
+
 /* Places: editorial residence archive */
 .cocoa-editorial .archive-places{display:flex;align-items:center;gap:16px;padding:17px 14px;border-top:1px solid #b9a69b;border-bottom:1px solid #b9a69b;background:#f9f2d7;margin-top:4px}
 .cocoa-editorial .archive-places strong,.residence-entry strong{display:block;font:700 italic clamp(28px,6vw,42px)/1.05 Georgia,serif;letter-spacing:-.035em}
@@ -2198,6 +2199,37 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .residence-floors button[aria-pressed="true"]{color:#fae9a5;background:#442216}
 .residence-floor-note{font-size:13px;line-height:1.7;padding:13px 4px;margin-bottom:16px;border-bottom:1px solid #b9a69b}
 
+/* Lifestyle: flat editorial index, in the existing Warm days palette. */
+.cocoa-editorial:not(.warm-home) #tabs{grid-template-columns:repeat(6,minmax(0,1fr))}
+.cocoa-editorial:not(.warm-home) #tabs a{font-size:clamp(11px,2.6vw,22px);letter-spacing:-.035em;white-space:nowrap}
+.cocoa-editorial.warm-home #tabs .nav-lifestyle{grid-row:4;grid-column:1/3;background:#feeb9c}
+.cocoa-editorial.warm-home #tabs .nav-ref{grid-row:5;grid-column:1/3}
+.lifestyle-page{max-width:960px;margin:0 auto;color:#442216;min-width:0}
+.lifestyle-heading{margin:12px 0 20px}
+.lifestyle-heading h1{font:800 clamp(31px,6.5vw,56px)/1.1 system-ui,"Noto Sans TC",sans-serif;letter-spacing:-.045em;margin:0}
+.lifestyle-heading p{font-size:14px;margin:10px 0;color:#725950}
+.lifestyle-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.lifestyle-tile{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:20px;min-width:0;padding:clamp(13px,3.5vw,28px);border:0;border-radius:0;box-shadow:none;color:#442216;text-align:left;background:#feeb9c;min-height:clamp(142px,37vw,240px)}
+.lifestyle-tile strong{display:block;font:800 clamp(18px,4.6vw,34px)/1.2 system-ui,"Noto Sans TC",sans-serif;letter-spacing:-.035em;overflow-wrap:normal}
+.lifestyle-tile small{display:block;font-size:clamp(12px,3.3vw,16px);line-height:1.5;margin-top:12px}
+.lifestyle-icon{width:clamp(24px,5.8vw,40px);height:auto;flex:none}
+.lifestyle-bag{grid-column:1/-1;flex-direction:row-reverse;align-items:center;min-height:clamp(78px,20vw,130px);gap:8px}
+.lifestyle-bag>div{flex:1;min-width:0}
+.lifestyle-places,.lifestyle-quiet{background:#cba1d4}
+.lifestyle-random{background:#442216;color:#feeb9c}
+.lifestyle-columns{grid-column:1/-1;padding:clamp(10px,3vw,22px);border:1px solid #b9a69b}
+.lifestyle-columns h2{font:800 clamp(19px,4.4vw,32px)/1.2 system-ui,"Noto Sans TC",sans-serif;letter-spacing:-.03em;margin:0 0 20px;padding:0 0 22px;border-bottom:1px solid #b9a69b}
+.lifestyle-columns>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.lifestyle-columns .lifestyle-tile{min-height:clamp(107px,27vw,180px);padding:clamp(12px,3vw,24px);justify-content:flex-start}
+.lifestyle-columns .lifestyle-tile small{margin-top:16px}
+.lifestyle-tile:focus-visible{outline:2px solid #78508b;outline-offset:-4px}
+.lifestyle-blank{min-height:36vh}
+.residence-directory{display:grid;gap:10px}
+.residence-entry-pending{background:#f0e7f1}
+.residence-entry-pending:nth-child(even){background:#f9f5ee}
+.residence-pending{font-size:12px;white-space:nowrap;color:#725950;margin-left:12px}
+@media(max-width:350px){.cocoa-editorial:not(.warm-home) #tabs a{font-size:10px;padding-inline:1px}.lifestyle-tile strong{font-size:17px}.lifestyle-tile small{font-size:12px}}
+
 </style></head>
 <body><main class="desktop">
 <div class="archive-folder-scene" hidden aria-hidden="true">
@@ -2211,7 +2243,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 </div>
 <button class="archive-pull-cover" type="button" aria-label="向上拖曳或點擊抽出刊物" hidden></button>
 <button class="archive-pull-hint" type="button" hidden><i class="warm-chevron" aria-hidden="true"></i><span>向上抽出 / 點一下開啟</span></button>
-</main><dialog id="modal" aria-labelledby="dialogTitle"><div class="dialog-head"><span id="dialogTitle">ALBUM</span><button id="modalClose" class="icon" aria-label="關閉圖片">×</button></div><div id="modalBody"></div></dialog><dialog id="annotationDialog" aria-labelledby="annotationTitle"><div class="annotation-sheet"><header><h2 id="annotationTitle">A little note.</h2><button id="annotationClose" type="button" aria-label="關閉註記">×</button></header><blockquote id="annotationQuote"></blockquote><p id="annotationPrivate" hidden>僅自己可見</p><p id="annotationBody"></p><div id="annotationMedia"></div></div></dialog><script>
+</main><dialog id="modal" aria-labelledby="dialogTitle"><div class="dialog-head"><span id="dialogTitle">ALBUM</span><button id="modalClose" class="icon" aria-label="關閉圖片">×</button></div><div id="modalBody"></div></dialog><dialog id="annotationDialog" aria-labelledby="annotationTitle"><div class="annotation-sheet"><header><h2 id="annotationTitle">A little note.</h2><button id="annotationClose" type="button" aria-label="關閉註記">×</button></header><blockquote id="annotationQuote"></blockquote><p id="annotationPrivate" hidden>僅自己可見</p><p id="annotationBody"></p><div id="annotationMedia"></div></div></dialog>
+<script>
 window.YH_DATA = {
   "cover": [
     {
@@ -2762,6 +2795,7 @@ function yhProfileEarlyHairImages(profile){
  if(profile?.id!=="dantae"||!Array.isArray(profile.profileEarlyHairImages))return [];
  return profile.profileEarlyHairImages.filter(x=>x&&typeof x.image==="string"&&x.image).slice(0,2).map(x=>({image:x.image,credit:String(x.credit||""),sourceUrl:typeof x.sourceUrl==="string"&&/^https?:\/\//i.test(x.sourceUrl)?x.sourceUrl:""}));
 }
+
 </script>
 <script>
 /* YH cloud production: public client configuration only. No administrator secrets. */
@@ -3126,6 +3160,7 @@ const YHCloud=(()=>{
  addEventListener("hashchange",()=>{if(!hash().startsWith("share/")){sharedToken="";shared=null;sharedLoading=false}});
  return {get ready(){return ready},get owner(){return owner},get publicReady(){return publicReady},get busy(){return busy},get orderCount(){return orders.length},init,loginView,waitView,closedView,controls,saveDraft,submit,change,click,imageURL,upload,sharedView,orderList};
 })();
+
 </script>
 <script>
 /* YH cloud draft editor: owner verification and RLS-protected saves. */
@@ -3353,12 +3388,13 @@ const YHAdmin=(()=>{
  function reset(){selection=null;draft=null;origin="";preview=false;notice="";owner=false;}
  return {batch,page,get saving(){return saving},inline,before,change,click,localView,records,reset};
 })();
+
 </script>
 <script>
 "use strict";
 const D=window.YH_DATA, $=s=>document.querySelector(s), content=$("#content"), tabs=$("#tabs"), win=$(".window");
-const names=["files","story","album","outfit","ref"];
-const navNames={files:"People",story:"Journal",album:"Gallery",outfit:"Closet",ref:"Guide"};
+const names=["files","story","album","outfit","lifestyle","ref"];
+const navNames={files:"People",story:"Journal",album:"Gallery",outfit:"Closet",lifestyle:"Lifestyle",ref:"Guide"};
 const editorialHead=(title,subtitle="")=>'<header class="editorial-head"><h1>'+esc(title)+'</h1>'+(subtitle?'<p>'+esc(subtitle)+'</p>':"")+'</header>';
 const esc=v=>String(v??"").replace(/[&<>"']/g,s=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[s]));
 const tone=v=>["gold","purple","cream"].includes(v)?v:"cream";
@@ -3690,7 +3726,7 @@ function storyChapterList(k){
 function journalArchive(){
  const arrow='<i class="warm-chevron" aria-hidden="true"></i>';
  const card=([k,n,desc,label])=>'<a class="archive-story-card story-card-'+k+'" href="#'+storyCollectionRoute(k)+'"><span class="archive-card-label">'+label+'</span><strong>'+esc(n)+'</strong><small>'+esc(desc)+'</small>'+arrow+'</a>';
- return '<section class="journal-contents journal-archive journal-spread"><header class="journal-spread-heading"><h1>Our<br>stories.</h1><span lang="ko">유 &amp; 한</span></header><nav class="journal-archive-index" aria-label="Journal 目錄"><a class="archive-timeline" href="#story/timeline"><div><strong>Timeline.</strong><small>一起走過的時間</small></div>'+arrow+'</a><div class="archive-story-group"><h2>Story collection</h2>'+card(storyCollections[0])+'<div class="archive-friend-grid">'+storyCollections.slice(1).map(card).join("")+'</div></div><div class="archive-extra-grid"><a class="archive-daily" href="#story/daily"><strong>Daily notes.</strong><small>兩個人的日常片段</small>'+arrow+'</a><a class="archive-inbox" href="#story/inbox"><span class="archive-mail" aria-hidden="true"><span class="inbox-mail"></span></span><strong>Inbox.</strong><small>日常聊天紀錄</small>'+arrow+'</a></div><a class="archive-places" href="#story/places"><div><strong>Places.</strong><small>他們生活的地方</small></div>'+arrow+'</a></nav></section>';
+ return '<section class="journal-contents journal-archive journal-spread"><header class="journal-spread-heading"><h1>Our<br>stories.</h1><span lang="ko">유 &amp; 한</span></header><nav class="journal-archive-index" aria-label="Journal 目錄"><a class="archive-timeline" href="#story/timeline"><div><strong>Timeline.</strong><small>一起走過的時間</small></div>'+arrow+'</a><div class="archive-story-group"><h2>Story collection</h2>'+card(storyCollections[0])+'<div class="archive-friend-grid">'+storyCollections.slice(1).map(card).join("")+'</div></div><div class="archive-extra-grid"><a class="archive-daily" href="#story/daily"><strong>Daily notes.</strong><small>兩個人的日常片段</small>'+arrow+'</a><a class="archive-inbox" href="#story/inbox"><span class="archive-mail" aria-hidden="true"><span class="inbox-mail"></span></span><strong>Inbox.</strong><small>日常聊天紀錄</small>'+arrow+'</a></div></nav></section>';
 }
 function timelineRoute(view,cat){return "story/timeline/"+view+"/"+cat;}
 function eventTitle(e,view,cat){
@@ -3738,11 +3774,28 @@ function inboxNext(){
  render();
  content.querySelector("[data-inbox-next]")?.focus({preventScroll:true});
 }
+const lifestyleSections={
+ bag:{title:"What's in my bag?",desc:"兩人的隨身物品公開"},
+ places:{title:"Places.",desc:"他們生活的地方"},
+ random:{title:"Random Drop!",desc:"隨機掉落的小秘密"},
+ ollie:{title:"Ollie's Day Out!",desc:"柳丹泰的生活專欄"},
+ quiet:{title:"The Quiet Edit.",desc:"韓奕煐的生活專欄"}
+};
+function lifestyleIcon(type){
+ const paths={bag:'<rect x="4" y="8" width="16" height="13" rx="2"/><path d="M8 8V6a4 4 0 0 1 8 0v2"/>',places:'<path d="M3 10 12 3l9 7v10H3z"/><path d="M9 20v-7h6v7"/>',random:'<path d="M10 3c1.4 5.5 2.5 6.6 8 8-5.5 1.4-6.6 2.5-8 8-1.4-5.5-2.5-6.6-8-8 5.5-1.4 6.6-2.5 8-8Z"/><circle cx="20" cy="4" r="2"/>'};
+ return paths[type]?'<svg class="lifestyle-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+paths[type]+'</svg>':"";
+}
+function lifestylePage(parts,sub){
+ if(sub==="places")return parts[2]==="ny"?residenceNY():residencePlaces();
+ if(lifestyleSections[sub]){const item=lifestyleSections[sub];return '<section class="lifestyle-page lifestyle-blank"><div class="journal-return"><a class="back-link" href="#lifestyle"><i class="warm-chevron left" aria-hidden="true"></i> Lifestyle</a></div><header class="lifestyle-heading"><h1>'+esc(item.title)+'</h1><p>'+esc(item.desc)+'</p></header></section>';}
+ const tile=id=>{const item=lifestyleSections[id];return '<a class="lifestyle-tile lifestyle-'+id+'" href="#lifestyle/'+id+'">'+lifestyleIcon(id)+'<div><strong>'+esc(item.title)+'</strong><small>'+esc(item.desc)+'</small></div></a>';};
+ return '<section class="lifestyle-page"><header class="lifestyle-heading"><h1>Lifestyle.</h1></header><div class="lifestyle-grid">'+tile("bag")+tile("places")+tile("random")+'<section class="lifestyle-columns"><h2>Personal columns.</h2><div>'+tile("ollie")+tile("quiet")+'</div></section></div></section>';
+}
 function residencePlaces(){
- return '<section class="residence-page"><div class="journal-return"><a class="back-link" href="#story"><i class="warm-chevron left" aria-hidden="true"></i> Journal</a></div><header class="editorial-head"><h1>Places.</h1><p>他們生活的地方</p></header><a class="residence-entry" href="#story/places/ny"><span><strong>Yu Residence.</strong><small>柳家・紐約住宅</small></span><i class="warm-chevron" aria-hidden="true"></i></a></section>';
+ return '<section class="residence-page"><div class="journal-return"><a class="back-link" href="#lifestyle"><i class="warm-chevron left" aria-hidden="true"></i> Lifestyle</a></div><header class="editorial-head"><h1>Places.</h1><p>他們生活的地方</p></header><div class="residence-directory"><a class="residence-entry" href="#lifestyle/places/ny"><span><strong>Yu Residence.</strong><small>柳家・紐約住宅</small></span><i class="warm-chevron" aria-hidden="true"></i></a>'+[["Yu Residence.","柳家・韓國住宅"],["Han Residence.","韓家住宅"],["Our Place.","未來的共同住宅"]].map(([title,desc])=>'<div class="residence-entry residence-entry-pending"><span><strong>'+title+'</strong><small>'+desc+'</small></span><span class="residence-pending">規劃中</span></div>').join("")+'</div></section>';
 }
 function residenceNY(){
- return '<section class="residence-page"><div class="journal-return"><a class="back-link" href="#story/places"><i class="warm-chevron left" aria-hidden="true"></i> Places</a></div><header class="editorial-head"><h1>Yu Residence.</h1><p>柳家・紐約｜現代美式獨棟</p></header><div class="residence-floor-head"><strong id="residence-floor-title">1F / 家庭生活・接待</strong></div><figure class="residence-plan"><canvas id="residence-ny-canvas" width="2260" height="1880" role="img" aria-label="柳家紐約住宅平面圖"></canvas></figure><div class="residence-floors" role="group" aria-label="樓層切換">'+["B1","1F","2F","3F"].map((x,i)=>'<button type="button" data-residence-floor="'+i+'" aria-pressed="'+(i===1)+'">'+x+'</button>').join("")+'</div><div id="residence-floor-note" class="residence-floor-note" aria-live="polite"></div></section>';
+ return '<section class="residence-page"><div class="journal-return"><a class="back-link" href="#lifestyle/places"><i class="warm-chevron left" aria-hidden="true"></i> Places</a></div><header class="editorial-head"><h1>Yu Residence.</h1><p>柳家・紐約｜現代美式獨棟</p></header><div class="residence-floor-head"><strong id="residence-floor-title">1F / 家庭生活・接待</strong></div><figure class="residence-plan"><canvas id="residence-ny-canvas" width="2260" height="1880" role="img" aria-label="柳家紐約住宅平面圖"></canvas></figure><div class="residence-floors" role="group" aria-label="樓層切換">'+["B1","1F","2F","3F"].map((x,i)=>'<button type="button" data-residence-floor="'+i+'" aria-pressed="'+(i===1)+'">'+x+'</button>').join("")+'</div><div id="residence-floor-note" class="residence-floor-note" aria-live="polite"></div></section>';
 }
 function mountResidenceNY(){
  const cv=document.getElementById('residence-ny-canvas');if(!cv)return;const c=cv.getContext('2d'),root=cv.closest('.residence-page');
@@ -4326,6 +4379,7 @@ function render(){
  const oldScroll=content.scrollTop,oldPageScroll=window.scrollY||0;
  let raw=hash(), parts=raw.split("/"), page=parts[0], sub;
  try{sub=decodeURIComponent(parts[1]||"")}catch{sub=""}
+ if(page==="story"&&sub==="places"){parts=["lifestyle","places",...parts.slice(2)];page="lifestyle";sub="places";}
  if(!(page==="story"&&sub==="inbox"))inboxState.route="";
  let html="";
  const artistPreview=page==="ref"&&sub==="commission"&&parts[2]==="preview"||page==="share";
@@ -4348,6 +4402,8 @@ function render(){
   html=albumPage(parts);
  }else if(page==="outfit"){
   html=outfitPage(parts,sub);
+ }else if(page==="lifestyle"){
+  html=lifestylePage(parts,sub);
  }else if(page==="ref"){
   html=refPage(parts,sub);
  }else if(page==="search"){
@@ -4356,7 +4412,7 @@ function render(){
   html=heading("搜尋結果")+'<p>'+esc(q)+' · '+results.length+' 筆</p>'+(results.length?'<div class="entries">'+results.map(x=>'<a class="entry" href="#'+x.to+'" '+(x.open?'data-open="'+esc(x.open)+'"':'')+'><h2>'+esc(x.title)+'</h2><p>'+esc(x.desc)+'</p></a>').join("")+'</div>':empty(q?"沒有符合的資料。":"請輸入關鍵字。"));
  }else{html=heading("找不到頁面")+empty("請從上方選單返回。")}
  restoreAdmin();
- content.innerHTML=YHAdmin.inline(raw,html);if(page==="story"&&sub==="places"&&parts[2]==="ny")mountResidenceNY();if(page==="album"){albumLayout();requestAnimationFrame(galleryRailSync);}archiveSync(!restricted&&!artistPreview&&page!=="admin"&&page!=="commission-local",homeScreen);content.scrollTop=refKeepScroll?oldScroll:0;if(archiveDesktop.classList.contains("archive-full"))window.scrollTo(0,refKeepScroll?oldPageScroll:0);refKeepScroll=false;content.classList.remove("fade");void content.offsetWidth;content.classList.add("fade");
+ content.innerHTML=YHAdmin.inline(raw,html);if(page==="lifestyle"&&sub==="places"&&parts[2]==="ny")mountResidenceNY();if(page==="album"){albumLayout();requestAnimationFrame(galleryRailSync);}archiveSync(!restricted&&!artistPreview&&page!=="admin"&&page!=="commission-local",homeScreen);content.scrollTop=refKeepScroll?oldScroll:0;if(archiveDesktop.classList.contains("archive-full"))window.scrollTo(0,refKeepScroll?oldPageScroll:0);refKeepScroll=false;content.classList.remove("fade");void content.offsetWidth;content.classList.add("fade");
 }
 addEventListener("hashchange",()=>{if(!refKeepScroll)window.scrollTo(0,0);render()});
 const annotationDialog=$("#annotationDialog");
@@ -4445,4 +4501,6 @@ for(const event of ["contextmenu","dragstart"]){
  },true);
 }
 render();YHCloud.init();
-</script></body></html>
+
+</script>
+</body></html>
