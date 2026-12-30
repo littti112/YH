@@ -1793,6 +1793,93 @@ dialog.social-dialog{width:min(94vw,560px);max-height:90svh;border:1px solid #c5
  .cocoa-editorial .archive-extra-grid{gap:8px}
 }
 
+/* Editorial trial — preserve the established serif voice and the existing profile facts. */
+.magazine-profile.mag-mirrored .mag-spread{grid-template-columns:minmax(0,54%) minmax(0,46%)}
+.magazine-profile.mag-mirrored .mag-photo{grid-column:2;grid-row:1;margin:10px 4px 0 12px;transform:rotate(4deg)}
+.magazine-profile.mag-mirrored .mag-photo-back{inset:3px 5px -5px 0;transform:rotate(-8deg)}
+.magazine-profile.mag-mirrored .mag-profile-info{grid-column:1;grid-row:1;padding-left:0;padding-right:13px}
+.magazine-profile.mag-mirrored .mag-profile-info h2{right:auto;left:0}
+.magazine-profile.mag-mirrored .mag-birthday{left:auto;right:-16px;transform:rotate(-8deg)}
+@media(max-width:600px){.magazine-profile.mag-mirrored .mag-photo{margin-left:8px}.magazine-profile.mag-mirrored .mag-profile-info{padding-right:8px}}
+
+/* Journal: a distinct typographic spread, with room for three story collections. */
+.cocoa-editorial .journal-spread-heading{position:relative;min-width:0;display:flex;align-items:flex-end;justify-content:space-between;gap:9px;border-block:1px solid #442216;padding:17px 0 20px;margin-bottom:13px}
+.cocoa-editorial .journal-spread-heading h1{font:900 italic clamp(54px,13vw,112px)/.79 Georgia,serif;letter-spacing:-.075em;margin:0;color:#442216}
+.cocoa-editorial .journal-spread-heading>span{font:700 clamp(13px,3vw,20px)/1.2 system-ui,sans-serif;flex:none;padding:7px 12px;background:#cba1d4;color:#442216;transform:rotate(3deg);margin-bottom:4px}
+.cocoa-editorial .journal-spread .archive-timeline{background:#fff8dc;color:#442216;border-left:9px solid #442216;padding:14px 38px 14px 13px;min-height:70px}
+.cocoa-editorial .journal-spread .archive-timeline small{color:#725950}
+.cocoa-editorial .journal-spread .archive-story-card.story-card-couple{margin-right:0;min-height:clamp(132px,28vw,192px);padding:18px 22% 18px 15px;background:linear-gradient(90deg,#feeb9c 0 89%,#cba1d4 89%);border:1px solid #442216}
+.cocoa-editorial .journal-spread .archive-story-card.story-card-couple:after{content:none}
+.cocoa-editorial .journal-spread .archive-story-card.story-card-couple strong{font-size:clamp(37px,9vw,72px)}
+.cocoa-editorial .journal-spread .archive-friend-grid{grid-template-columns:1.12fr .88fr;margin-top:13px;gap:12px}
+.cocoa-editorial .journal-spread .archive-friend-grid .archive-story-card{min-height:134px;padding-top:14px}
+.cocoa-editorial .journal-spread .archive-friend-grid .story-card-aoliu{background:#fffdf5;border-top:1px solid #442216;border-bottom:5px solid #78508b;margin-top:15px}
+.cocoa-editorial .journal-spread .archive-friend-grid .archive-story-card strong{font-size:clamp(21px,5.7vw,42px)}
+.cocoa-editorial .journal-spread .archive-extra-grid{align-items:start;grid-template-columns:.92fr 1.08fr;gap:10px}
+.cocoa-editorial .journal-spread .archive-extra-grid .archive-daily{border-left:5px solid #feeb9c}
+.cocoa-editorial .journal-spread .archive-extra-grid .archive-inbox{margin-top:9px}
+
+/* Gallery: keep the adaptive photo proportions; add occasional printed color backing and overlap. */
+.cocoa-editorial .gallery-issue .editorial-head{background:linear-gradient(90deg,transparent 0 76%,#feeb9c 76%);align-items:baseline;padding:8px 6px 12px 0}
+.cocoa-editorial .gallery-issue .editorial-head h1{font-size:clamp(36px,9vw,78px)}
+.cocoa-editorial .gallery-issue .album-editorial-index{grid-template-columns:1.1fr .8fr .8fr 1.2fr 1.1fr}
+.cocoa-editorial .gallery-issue .album-editorial-spread{gap:clamp(9px,2.2vw,18px);padding-top:10px}
+.cocoa-editorial .gallery-issue .album-editorial-spread .album-stack:nth-child(2){margin-top:clamp(3px,1.2vw,10px)}
+.cocoa-editorial .gallery-issue .album-editorial-spread .spread-row .album-stack+.album-stack{margin-left:-3px}
+.cocoa-editorial .gallery-issue .album-editorial-spread .spread-feature .album-spread-side{margin-left:-4px;margin-top:7px}
+.cocoa-editorial .gallery-issue .album-editorial-spread .album-spread-row:nth-child(3n+1)>.album-stack:first-child:before{content:"";position:absolute;inset:3px -3px -4px 3px;z-index:-1;background:#cba1d4;border:1px solid #866e63;transform:rotate(2deg);pointer-events:none}
+.cocoa-editorial .gallery-issue .album-editorial-spread .album-spread-row:nth-child(3n+1)>.print-gold:first-child:before{background:#feeb9c}
+.cocoa-editorial .gallery-issue .album-editorial-spread .album-spread-row:nth-child(4n+2)>.album-stack:first-child:after{content:"✧";display:grid;place-items:center;position:absolute;right:-4px;bottom:2px;width:24px;aspect-ratio:1;border-radius:50%;background:#feeb9c;border:1px solid #442216;color:#442216;font:700 18px/1 Georgia,serif;pointer-events:none}
+
+/* Lookbook: offset character spreads, existing wardrobe art and controls. */
+.cocoa-editorial .lookbook-home .editorial-head{margin-bottom:10px}
+.cocoa-editorial .lookbook-home .outfit-header{margin-bottom:9px}
+.cocoa-editorial .lookbook-home .wardrobe-entries{grid-template-columns:1.05fr .95fr;align-items:start;gap:11px;padding-bottom:20px}
+.cocoa-editorial .lookbook-home .wardrobe-entry{display:block;position:relative;padding:7px;background:#feeb9c;border:1px solid #442216;box-shadow:none;overflow:visible;transition:none}
+.cocoa-editorial .lookbook-home .wardrobe-entry.purple{margin-top:29px;background:#cba1d4}
+.cocoa-editorial .lookbook-home .wardrobe-entry:hover{transform:none;box-shadow:none;outline:1px solid #442216;outline-offset:2px}
+.cocoa-editorial .lookbook-home .wardrobe-art{background:#fffdf5;aspect-ratio:3/4;max-height:none;padding:6px;border:0}
+.cocoa-editorial .lookbook-home .wardrobe-art:has(img){padding:0}
+.cocoa-editorial .lookbook-home .wardrobe-art:has(img)>img{height:100%;width:100%;object-fit:contain}
+.cocoa-editorial .lookbook-home .wardrobe-drawing{box-shadow:none;border-radius:0;width:64%}
+.cocoa-editorial .lookbook-home .wardrobe-label{display:flex;flex-direction:column;align-items:flex-start;background:none;padding:10px 1px 4px;color:#442216;gap:8px}
+.cocoa-editorial .lookbook-home .wardrobe-label h2{color:#442216;font:700 italic clamp(19px,4.7vw,38px)/1 Georgia,serif;letter-spacing:-.055em}
+.cocoa-editorial .lookbook-home .wardrobe-label span{color:#442216;font-size:11px}
+.cocoa-editorial .lookbook-home .outfit-compare-link{background:#442216;color:#feeb9c;border:1px solid #442216;border-radius:0}
+.cocoa-editorial .lookbook-detail .outfit-card{border-radius:0;box-shadow:none;border:1px solid #a88d81;background:#fff}
+.cocoa-editorial .lookbook-detail .outfit-caption{border-top:1px solid #a88d81}
+.cocoa-editorial .lookbook-detail .outfit-caption strong{font-family:Georgia,serif;color:#442216}
+.cocoa-editorial .lookbook-detail .outfit-person-nav a{border-radius:0}
+
+/* Guide: a functional reference index rather than a row of identical folders. */
+.cocoa-editorial .guide-issue .ref-entry-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:12px}
+.cocoa-editorial .guide-issue .ref-entry{min-width:0;display:flex;position:relative;flex-direction:column;align-items:flex-start;justify-content:flex-end;text-align:left;min-height:130px;padding:12px 24px 13px 12px;border:1px solid #442216;box-shadow:none;background:#fffdf5;color:#442216;gap:10px}
+.cocoa-editorial .guide-issue .ref-entry.guide-entry-characters{grid-column:1/-1;min-height:130px;background:#feeb9c;display:grid;grid-template-columns:70px minmax(0,1fr);align-items:center;gap:16px}
+.cocoa-editorial .guide-issue .guide-entry-styling{background:#cba1d4}
+.cocoa-editorial .guide-issue .guide-entry-commission{background:#442216;color:#feeb9c}
+.cocoa-editorial .guide-issue .ref-entry h2{font:700 italic clamp(20px,5vw,35px)/1 Georgia,serif;margin:0;color:inherit;letter-spacing:-.045em;overflow-wrap:anywhere}
+.cocoa-editorial .guide-issue .guide-entry-characters h2{font-size:clamp(30px,7vw,45px)}
+.cocoa-editorial .guide-issue .guide-entry-copy span{display:block;font-size:12px;margin-top:6px}
+.cocoa-editorial .guide-issue .ref-entry>.warm-chevron{position:absolute;right:13px;bottom:18px}
+.cocoa-editorial .guide-issue .ref-entry-icon{max-width:60px;max-height:55px}
+.cocoa-editorial .guide-issue .ref-entry:hover{transform:none;box-shadow:none;outline:1px solid #442216;outline-offset:2px}
+@media(max-width:370px){
+ .cocoa-editorial .journal-spread-heading h1{font-size:51px}
+ .cocoa-editorial .journal-spread-heading>span{padding:7px 8px}
+ .cocoa-editorial .journal-spread .archive-story-card.story-card-couple{padding-right:16%}
+ .cocoa-editorial .guide-issue .ref-entry-grid{gap:8px}
+ .cocoa-editorial .guide-issue .ref-entry{padding-left:9px}
+}
+/* Keep the chosen reading typeface and size intact; style only the surrounding page furniture. */
+.cocoa-editorial .journal-collection-list .chapter-item .chapter-number{font:800 clamp(11px,2.5vw,16px)/1.2 system-ui,sans-serif;letter-spacing:.055em;color:#78508b;align-self:start;padding-top:5px}
+.cocoa-editorial .journal-collection-list .chapter-item:nth-child(3n+1){background:#fff8dc66}
+.cocoa-editorial .journal-collection-list .chapter-item:nth-child(3n+1):hover{background:#fff8dc}
+.cocoa-editorial .story-reader .reader-head{border-block:1px solid #bfa79a;padding-block:20px;margin-top:8px}
+.cocoa-editorial .story-reader .reader-head .meta{color:#725950}
+.cocoa-editorial .story-reader .reader-nav a{color:#78508b}
+.cocoa-editorial .guide-issue .ref-entry h2{text-align:left}
+.cocoa-editorial .guide-issue .ref-entry-icon{border-radius:0;box-shadow:none}
+
 </style></head>
 <body><main class="desktop">
 <div class="archive-folder-scene" hidden aria-hidden="true">
@@ -2867,7 +2954,7 @@ function profile(p){
  const pairTags=[dantae,yeyoung].map(q=>{const height=factValue(q,"身高"),m=String(height).match(/^\s*(\d+(?:\.\d+)?)\s*(.*)$/);return height?'<div class="'+tone(q.tone)+'"><strong>'+esc(q.korean)+'</strong><span class="pair-height">'+esc(m?m[1]:height)+(m?'<small>'+esc(m[2]||"cm")+'</small>':"")+'</span></div>':""}).join("");
  const visual=isCouple?'<div class="mag-pair-hero"><div class="mag-pair-photo">'+art({...p,title:p.chinese||"雙人稿件"})+'</div>'+(pairTags?'<div class="mag-pair-stats compact-pair-stats">'+pairTags+'</div>':"")+'</div>':'<div class="mag-spread"><div class="mag-photo"><div class="mag-photo-back"></div><div class="mag-photo-frame">'+art({...p,title:"個人稿件"})+'</div></div><div class="mag-profile-info">'+(birthday?'<div class="mag-birthday"><span>BIRTHDAY</span><strong>'+esc(birthdayMD(birthday))+'</strong><em>'+esc(zodiacNames[zodiac]||zodiac)+'</em></div>':"")+'<h2>Profile</h2><dl class="mag-facts">'+field("Nationality",factValue(p,"國籍"))+'</dl><div class="mag-stat-row">'+stature("HEIGHT",factValue(p,"身高"),"cm")+stature("WEIGHT",factValue(p,"體重"),"kg")+'</div>'+(mbti?'<div class="mag-mbti"><b>'+esc(mbti)+'</b><span>MBTI</span></div>':"")+'<dl class="mag-facts">'+field("Animal",animal)+extra+'</dl></div></div>';
  const feature=isCouple?(p.intro?'<section class="mag-feature"><h2>Relationship.</h2><p>'+profileText(p.intro)+'</p></section>':""):(shortIntro||colorText?'<div class="mag-feature-grid">'+(shortIntro?'<section class="mag-feature"><h2>Personality.</h2><p>'+profileText(shortIntro)+'</p></section>':"")+(colorText?'<section class="mag-colors"><h2>Colors.</h2><div class="mag-swatches">'+colors.map(c=>'<i title="'+c+'" style="--swatch:'+c+'"></i>').join("")+'</div><p>'+profileText(colorText.replace(/#[\da-fA-F]{6}\b/g,"").replace(/\s+/g," ").trim())+'</p></section>':"")+'</div>':"");
- return '<article class="character-manual magazine-profile '+(isCouple?"pair-tone":tone(p.tone))+'"><div class="manual-nav"><a class="back-link" href="#files"><i class="warm-chevron left" aria-hidden="true"></i> People</a></div>'+name+visual+feature+profileSections(p)+'<nav class="file-footer" aria-label="角色檔案切換">'+left+right+'</nav></article>';
+ return '<article class="character-manual magazine-profile '+(isCouple?"pair-tone":tone(p.tone))+(p.id==="yeyoung"?" mag-mirrored":"")+'"><div class="manual-nav"><a class="back-link" href="#files"><i class="warm-chevron left" aria-hidden="true"></i> People</a></div>'+name+visual+feature+profileSections(p)+'<nav class="file-footer" aria-label="角色檔案切換">'+left+right+'</nav></article>';
 }
 const storyCats=[["all","ALL"],["couple","柳韓"],["dantae","丹泰"],["yeyoung","奕煐"],["hanhwan","韓煥"],["aoliu","奧柳"],["other","其他"]];
 const fmtDate=d=>String(d||"").replace(/-/g,".");
@@ -3052,7 +3139,7 @@ function storyChapterList(k){
 function journalArchive(){
  const arrow='<i class="warm-chevron" aria-hidden="true"></i>';
  const card=([k,n,desc,label])=>'<a class="archive-story-card story-card-'+k+'" href="#'+storyCollectionRoute(k)+'"><span class="archive-card-label">'+label+'</span><strong>'+esc(n)+'</strong><small>'+esc(desc)+'</small>'+arrow+'</a>';
- return '<section class="journal-contents journal-archive"><header class="journal-archive-mast"><h1>Story <em>archive.</em></h1><span class="journal-mast-note">Our little stories.</span></header><nav class="journal-archive-index" aria-label="Journal 目錄"><a class="archive-timeline" href="#story/timeline"><div><strong>Timeline.</strong><small>一起走過的時間</small></div>'+arrow+'</a><div class="archive-story-group"><h2>Story collection</h2>'+card(storyCollections[0])+'<div class="archive-friend-grid">'+storyCollections.slice(1).map(card).join("")+'</div></div><div class="archive-extra-grid"><a class="archive-daily" href="#story/daily"><strong>Daily notes.</strong><small>兩個人的日常片段</small>'+arrow+'</a><a class="archive-inbox" href="#story/inbox"><span class="archive-mail" aria-hidden="true"><span class="inbox-mail"></span></span><strong>Inbox.</strong><small>日常聊天紀錄</small>'+arrow+'</a></div></nav></section>';
+ return '<section class="journal-contents journal-archive journal-spread"><header class="journal-spread-heading"><h1>Our<br>stories.</h1><span lang="ko">유 &amp; 한</span></header><nav class="journal-archive-index" aria-label="Journal 目錄"><a class="archive-timeline" href="#story/timeline"><div><strong>Timeline.</strong><small>一起走過的時間</small></div>'+arrow+'</a><div class="archive-story-group"><h2>Story collection</h2>'+card(storyCollections[0])+'<div class="archive-friend-grid">'+storyCollections.slice(1).map(card).join("")+'</div></div><div class="archive-extra-grid"><a class="archive-daily" href="#story/daily"><strong>Daily notes.</strong><small>兩個人的日常片段</small>'+arrow+'</a><a class="archive-inbox" href="#story/inbox"><span class="archive-mail" aria-hidden="true"><span class="inbox-mail"></span></span><strong>Inbox.</strong><small>日常聊天紀錄</small>'+arrow+'</a></div></nav></section>';
 }
 function timelineRoute(view,cat){return "story/timeline/"+view+"/"+cat;}
 function eventTitle(e,view,cat){
@@ -3149,7 +3236,7 @@ function albumRatio(x){return /^\d+\/[1-9]\d*$/.test(x.ratio||"")&&Number(x.rati
 function albumCard(x,i=0){
  const angles=[-.7,-1.6,1.5,-1.1,1.2,-1.4,.9];
  const [w,h]=albumRatio(x).split("/").map(Number);
- return '<button type="button" class="album-tile album-stack" data-open="album:'+esc(x.id)+'" data-photo-ratio="'+(w/h)+'" aria-label="'+esc(x.title||"委託稿件")+'" style="--art-ratio:'+albumRatio(x)+';--photo-angle:'+angles[i%angles.length]+'deg;--photo-layer:'+(i+1)+'">'+
+ return '<button type="button" class="album-tile album-stack print-'+tone(x.tone)+'" data-open="album:'+esc(x.id)+'" data-photo-ratio="'+(w/h)+'" aria-label="'+esc(x.title||"委託稿件")+'" style="--art-ratio:'+albumRatio(x)+';--photo-angle:'+angles[i%angles.length]+'deg;--photo-layer:'+(i+1)+'">'+
  '<div class="album-polaroid"><div class="album-frame '+tone(x.tone)+'">'+(x.image?'<img draggable="false" src="'+path(x.image)+'" alt="'+esc(x.title||"委託稿件")+'" loading="lazy" decoding="async">':'<div class="album-placeholder"><span class="photoicon" aria-hidden="true"></span></div>')+'</div></div>'+'</button>';
 }
 function albumSpreadPlan(ratios){
@@ -3206,7 +3293,7 @@ content.addEventListener("load",e=>{
 },true);
 function albumPage(parts){
  const f=albumFilters(parts),shown=albumShown(f),styles=["all","dantae","yeyoung","pair","other"];
- return '<section class="album-page">'+editorialHead("The gallery.","委託稿件收藏")+
+ return '<section class="album-page gallery-issue">'+editorialHead("The gallery.","委託稿件收藏")+
  '<nav class="album-character album-editorial-index" aria-label="角色分類">'+albumCharacters.map(([k,v],i)=>'<a class="index-'+styles[i]+'" href="#'+albumRoute({character:k})+'" aria-label="'+esc(k==="all"?"全部作品":k)+'" '+(f.character===k?'aria-current="true"':'')+'>'+esc(v)+'</a>').join("")+'</nav>'+
  (shown.length?albumCollage(shown):empty("這個分類目前沒有作品。"))+'</section>';
 }
@@ -3259,7 +3346,7 @@ function outfitHeader(title,compare=true){
 }
 function wardrobeEntry(p){
  const icon=D.wardrobes?.[p.id]?.image||"";
- return '<a class="wardrobe-entry '+p.tone+'" href="#outfit/'+p.id+'"><div class="wardrobe-art">'+(icon?'<img draggable="false" src="'+path(icon)+'" alt="">':'<div class="wardrobe-drawing" aria-hidden="true"><span class="wardrobe-top"></span><span class="wardrobe-door left"></span><span class="wardrobe-door right"></span><span class="wardrobe-base"></span></div>')+'</div><div class="wardrobe-label"><h2>'+p.name+'</h2><span>'+outfitsFor(p).length+' 件服裝</span></div></a>';
+ return '<a class="wardrobe-entry '+p.tone+'" href="#outfit/'+p.id+'"><div class="wardrobe-art">'+(icon?'<img draggable="false" src="'+path(icon)+'" alt="">':'<div class="wardrobe-drawing" aria-hidden="true"><span class="wardrobe-top"></span><span class="wardrobe-door left"></span><span class="wardrobe-door right"></span><span class="wardrobe-base"></span></div>')+'</div><div class="wardrobe-label"><div><h2>'+(p.id==="dantae"?"Yu Dantae.":"Han Yeyoung.")+'</h2><span lang="ko">'+p.name+'</span></div><span>'+outfitsFor(p).length+' 件服裝</span></div></a>';
 }
 function outfitCompare(parts){
  const selected={};
@@ -3280,9 +3367,9 @@ function outfitCompare(parts){
 function outfitPage(parts,sub){
  if(sub==="compare")return outfitCompare(parts);
  const p=outfitPerson(sub);
- if(!p)return '<section class="outfit-page">'+editorialHead("The closet.","衣櫃與日常穿搭")+outfitHeader("OUTFIT")+'<div class="wardrobe-entries">'+wardrobePeople.map(wardrobeEntry).join("")+'</div></section>';
+ if(!p)return '<section class="outfit-page lookbook-home">'+editorialHead("Lookbook.","衣櫃與日常穿搭")+outfitHeader("OUTFIT")+'<div class="wardrobe-entries">'+wardrobePeople.map(wardrobeEntry).join("")+'</div></section>';
  const list=outfitsFor(p),other=wardrobePeople.find(v=>v.id!==p.id);
- return '<section class="outfit-page">'+outfitHeader(p.name)+'<nav class="outfit-person-nav" aria-label="衣櫃切換">'+wardrobePeople.map(v=>'<a class="'+v.tone+'" href="#outfit/'+v.id+'" '+(v.id===p.id?'aria-current="page"':'')+'>'+v.name+'</a>').join("")+'</nav>'+(list.length?'<div class="outfit-grid">'+list.map(outfitCard).join("")+'</div>':empty("這個衣櫃尚未收錄服裝。"))+'</section>';
+ return '<section class="outfit-page lookbook-detail">'+outfitHeader(p.name)+editorialHead(p.id==="dantae"?"Yu Dantae.":"Han Yeyoung.",p.name)+'<nav class="outfit-person-nav" aria-label="衣櫃切換">'+wardrobePeople.map(v=>'<a class="'+v.tone+'" href="#outfit/'+v.id+'" '+(v.id===p.id?'aria-current="page"':'')+'>'+v.name+'</a>').join("")+'</nav>'+(list.length?'<div class="outfit-grid">'+list.map(outfitCard).join("")+'</div>':empty("這個衣櫃尚未收錄服裝。"))+'</section>';
 }
 function outfitOpen(id){
  const x=D.outfits.find(v=>v.id===id);if(!x)return;
@@ -3350,7 +3437,7 @@ function refPage(parts,sub){
  if(sub==="styling")return refStyling();
  if(sub==="commission")return YHCloud.owner?(parts[2]==="preview"?commissionViewer(parts[3]==="two"?"yeyoung":"dantae"):commissionEditor()):empty("此頁僅供管理員使用。");
  if(sub==="characters"||["dantae","yeyoung","couple"].includes(sub))return refCharacterPage(sub==="yeyoung"||parts[2]==="two"?"yeyoung":"dantae");
- return '<section class="ref-home">'+editorialHead("The guide.","委託參考資料")+'<div class="ref-entry-grid">'+D.refs.filter(x=>x.id!=="commission"||YHCloud.owner).map(x=>'<a class="ref-entry '+tone(x.tone)+'" href="#ref/'+esc(x.id)+'"><span class="ref-entry-icon '+(x.id==="styling"?"ref-style-icon":"ref-person-icon")+'" aria-hidden="true"><i></i><i></i><i></i></span><h2>'+esc(x.title)+'</h2></a>').join("")+(YHCloud.owner&&!D.refs.some(x=>x.id==="commission")?'<a class="ref-entry cream" href="#ref/commission"><h2>建立委託單</h2></a>':'')+'</div></section>';
+ return '<section class="ref-home guide-issue">'+editorialHead("The guide.","委託參考資料")+'<div class="ref-entry-grid">'+D.refs.filter(x=>x.id!=="commission"||YHCloud.owner).map(x=>'<a class="ref-entry '+tone(x.tone)+' guide-entry-'+esc(x.id)+'" href="#ref/'+esc(x.id)+'"><span class="ref-entry-icon '+(x.id==="styling"?"ref-style-icon":"ref-person-icon")+'" aria-hidden="true"><i></i><i></i><i></i></span><div class="guide-entry-copy"><h2>'+esc(x.id==="characters"?"Characters.":x.id==="styling"?"Styling.":x.id==="commission"?"Commission.":x.title)+'</h2><span>'+esc(x.title)+'</span></div><i class="warm-chevron" aria-hidden="true"></i></a>').join("")+(YHCloud.owner&&!D.refs.some(x=>x.id==="commission")?'<a class="ref-entry cream guide-entry-commission" href="#ref/commission"><div class="guide-entry-copy"><h2>Commission.</h2><span>建立委託單</span></div><i class="warm-chevron" aria-hidden="true"></i></a>':'')+'</div></section>';
 }
 function refOpen(key){
  const x=refImages[key];if(!x)return;
