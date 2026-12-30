@@ -2360,6 +2360,20 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .admin-sort-row button:disabled{opacity:.36;cursor:default}
 @media(max-width:365px){.admin-sort-row{gap:5px;padding:6px 4px}.admin-sort-thumb{width:45px;height:57px}.admin-sort-number{min-width:18px}.admin-sort-copy strong{font-size:12px}}
 
+/* In-page mobile-safe publishing confirmation. */
+.cloud-publish-confirm{background:#fff8dc;border:1px solid #b99c8d;padding:14px;margin:10px 0;color:#442216}
+.cloud-publish-confirm strong{font-size:16px}
+.cloud-publish-confirm p{font-size:13px;line-height:1.6;margin:8px 0}
+.cloud-publish-confirm>div{display:flex;gap:8px;justify-content:flex-end}
+.cloud-publish-confirm button{min-height:44px;padding:8px 16px}
+.admin-page #yhPublishConfirm{background:#442216;color:#ffeb9e;border-color:#442216}
+.cloud-result:not(:empty){background:#fff8dc;color:#442216;padding:10px 12px;border-left:3px solid #c69f54;min-height:28px;overflow-wrap:anywhere}
+.admin-title small{font-size:10px;font-weight:normal;white-space:nowrap}
+.cocoa-editorial .journal-collection-cover{min-height:100%;align-self:stretch}
+.cocoa-editorial .journal-collection-cover img{object-fit:contain;width:100%;height:100%}
+.journal-cover-error{display:none}
+.journal-collection-cover:has(img[data-yh-pending="failed"]) .journal-cover-error{display:block;position:relative;z-index:1;color:#fff8dc;font-size:12px;text-align:center;padding:10px}
+
 </style></head>
 <body><main class="desktop">
 <div class="archive-folder-scene" hidden aria-hidden="true">
@@ -2941,6 +2955,7 @@ const YHCloud=(()=>{
  const clone=x=>JSON.parse(JSON.stringify(x));
  const blank=clone(window.YH_DATA);
  let session=null,owner=false,ready=false,publicReady=false,version=null,busy=false,status="",refreshing=null;
+ let publishPending=false;
  let orders=[], shared=null, sharedToken="", sharedLoading=false, activeOrder=null, published=null;
  const images=new Map();
  const mediaPath=v=>typeof v==="string"&&/^yh-private\/[a-f0-9-]+\.(?:png|jpg|webp|gif)$/.test(v);
@@ -2962,7 +2977,7 @@ const YHCloud=(()=>{
     const rows=await request("/storage/v1/object/sign/yh-private",{method:"POST",auth,body:{paths:chunk.map(v=>v.slice(11)),expiresIn:3600}});
     if(epoch!==mediaEpoch||auth&&!owner)return;
     for(const row of rows||[]){
-     const path="yh-private/"+row.path;let u=row.signedURL||row.signedUrl;
+     const path=String(row.path||"").startsWith("yh-private/")?row.path:"yh-private/"+row.path;let u=row.signedURL||row.signedUrl;
      if(!wanted.has(path)||typeof u!=="string"||!u)continue;
      const url=u.startsWith("https://")?u:PROJECT+"/storage/v1"+(u.startsWith("/")?u:"/"+u);
      if(url.startsWith(PROJECT+"/"))images.set(cacheKey(path,auth),{url,until:Date.now()+3500000});
@@ -3037,8 +3052,11 @@ const YHCloud=(()=>{
   const ext={"image/png":"png","image/jpeg":"jpg","image/webp":"webp","image/gif":"gif"}[file.type];
   if(!ext||file.size>20*1024*1024||!file.size)throw Error("請選擇 20 MB 以下的 PNG、JPG、WebP 或 GIF。");
   const filename=crypto.randomUUID()+"."+ext, ref="yh-private/"+filename;
-  const r=await fetch(PROJECT+"/storage/v1/object/"+ref,{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+await token(),"Content-Type":file.type,"x-upsert":"false"},body:file});
-  if(!r.ok)throw Error("圖片上傳失敗（HTTP "+r.status+"）");
+  const access=await token(),controller=new AbortController(),timer=setTimeout(()=>controller.abort(),60000);
+  try{
+   const r=await fetch(PROJECT+"/storage/v1/object/"+ref,{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+access,"Content-Type":file.type,"x-upsert":"false"},body:file,signal:controller.signal});
+   if(!r.ok)throw Error("圖片上傳失敗（HTTP "+r.status+"）");
+  }catch(err){if(controller.signal.aborted)throw Error("圖片上傳逾時，請重新選取圖片再試。");throw err}finally{clearTimeout(timer)}
   await hydrate({image:ref},true);return ref;
  }
  const esc=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -3062,7 +3080,7 @@ const YHCloud=(()=>{
   return visit(d);
  }
  function keep(s){session=s;try{sessionStorage.setItem(SESSION,JSON.stringify(s))}catch{}}
- function clear(){session=null;owner=false;version=null;orders=[];activeOrder=null;published=null;images.clear();mediaEpoch++;mediaQueue.clear();if(mediaTimer){clearTimeout(mediaTimer);mediaTimer=0}shared=null;sharedToken="";try{sessionStorage.removeItem(SESSION)}catch{}}
+ function clear(){publishPending=false;session=null;owner=false;version=null;orders=[];activeOrder=null;published=null;images.clear();mediaEpoch++;mediaQueue.clear();if(mediaTimer){clearTimeout(mediaTimer);mediaTimer=0}shared=null;sharedToken="";try{sessionStorage.removeItem(SESSION)}catch{}}
  async function request(path,{method="GET",body,auth=false,headers={}}={}){
   if(auth)await token();
   const h={apikey:KEY,"Content-Type":"application/json",...headers};if(auth)h.Authorization="Bearer "+session.access_token;
@@ -3182,7 +3200,7 @@ const YHCloud=(()=>{
  function loginView(){return '<section class="cloud-login"><h1>YH 管理員登入</h1><p>請使用在 Supabase 建立的管理員帳號。</p><form id="yhCloudLogin"><label>電子郵件<input type="email" name="email" autocomplete="username" required></label><label>密碼<input type="password" name="password" autocomplete="current-password" required></label><button class="admin-primary" '+(busy?'disabled':'')+'>登入</button></form><p role="status">'+esc(status)+'</p><a href="#cover">返回網站</a></section>'}
  function waitView(){return '<section class="cloud-login"><h1>YH</h1><p>正在連線至資料庫…</p></section>'}
  function closedView(){return '<section class="cloud-login"><h1>YH</h1><p>網站尚未公開。</p></section>'}
- function controls(){const locked=busy||YHAdmin.saving,disable=locked?" disabled":"";return '<div class="cloud-strip"><span>目前編輯私人草稿</span><span class="cloud-operation-state" role="status">'+(locked?"處理中，完成後即可發布…":"可以匯入／發布")+'</span><label class="cloud-upload">匯入網站初始資料 JSON<input type="file" accept=".json,application/json" id="yhCloudImport"'+disable+'></label><label class="cloud-upload">僅更新個人資料 JSON<input type="file" accept=".json,application/json" id="yhProfileImport"'+disable+'></label><label class="cloud-upload">僅更新雙人資料 JSON<input type="file" accept=".json,application/json" id="yhCoupleImport"'+disable+'></label><label class="cloud-upload">僅匯入主線故事 JSON<input type="file" accept=".json,application/json" id="yhStoryImport"'+disable+'></label><label class="cloud-upload">僅新增 Inbox 聊天 JSON<input type="file" accept=".json,application/json" id="yhInboxImport"'+disable+'></label><button id="yhPublish"'+disable+'>發布網站</button><button id="yhUnpublish"'+disable+'>停止公開</button><button id="yhCloudLogout"'+disable+'>登出</button></div><p role="status" class="admin-status">'+esc(status)+'</p>'}
+ function controls(){const locked=busy||YHAdmin.saving,disable=locked?" disabled":"";return '<div class="cloud-strip"><span>目前編輯私人草稿</span><span class="cloud-operation-state" role="status">'+(locked?"處理中，完成後即可發布…":"可以匯入／發布")+'</span><label class="cloud-upload">匯入網站初始資料 JSON<input type="file" accept=".json,application/json" id="yhCloudImport"'+disable+'></label><label class="cloud-upload">僅更新個人資料 JSON<input type="file" accept=".json,application/json" id="yhProfileImport"'+disable+'></label><label class="cloud-upload">僅更新雙人資料 JSON<input type="file" accept=".json,application/json" id="yhCoupleImport"'+disable+'></label><label class="cloud-upload">僅匯入主線故事 JSON<input type="file" accept=".json,application/json" id="yhStoryImport"'+disable+'></label><label class="cloud-upload">僅新增 Inbox 聊天 JSON<input type="file" accept=".json,application/json" id="yhInboxImport"'+disable+'></label><button type="button" id="yhPublish"'+disable+'>發布網站</button><button id="yhUnpublish"'+disable+'>停止公開</button><button id="yhCloudLogout"'+disable+'>登出</button></div>'+ (publishPending?'<section class="cloud-publish-confirm" role="group" aria-label="確認發布網站"><strong>確認發布網站？</strong><p>將公開目前已儲存的草稿與圖片。任何人都可以瀏覽公開內容。</p><div><button type="button" id="yhPublishCancel"'+disable+'>取消</button><button type="button" id="yhPublishConfirm"'+disable+'>確認發布</button></div></section>':'')+'<p role="status" class="admin-status cloud-result">'+esc(status)+'</p>'}
  async function submit(e){if(e.target.id!=="yhCloudLogin")return;e.preventDefault();if(busy)return;const f=new FormData(e.target),email=String(f.get("email")),password=String(f.get("password"));busy=true;status="登入中…";render();try{await login(email,password)}catch(err){status="登入失敗："+err.message}finally{busy=false;render()}}
  function applyStoryUpdate(current,pack){
   if(pack?.type!=="yh-story-update-v1"||!Array.isArray(pack.stories)||!pack.stories.length||pack.stories.some(s=>!s||!/^ep[0-9]+$/.test(s.id)||typeof s.title!=="string"||!s.title.trim()||!/^\d{4}-\d{2}-\d{2}$/.test(s.date)||!Number.isFinite(Date.parse(s.date))||typeof s.body!=="string"||!s.body.trim()||typeof s.place!=="string"||typeof s.time!=="string"||typeof s.summary!=="string")||new Set(pack.stories.map(s=>s.id)).size!==pack.stories.length)throw Error("不是可用的主線故事更新檔");
@@ -3272,23 +3290,25 @@ const YHCloud=(()=>{
   }catch(err){status="匯入失敗："+err.message;alert(status)}finally{clearTimeout(fileTimer);busy=false;render()}
  }
  async function click(e){
-  const el=e.target.closest("#yhCloudLogout,#yhPublish,#yhUnpublish,#yhCreateOrder,[data-order-action]");
+  const el=e.target.closest("#yhCloudLogout,#yhPublish,#yhPublishCancel,#yhPublishConfirm,#yhUnpublish,#yhCreateOrder,[data-order-action]");
   if(!el||busy||!owner||YHAdmin.saving)return;
   const action=el.dataset.orderAction,x=orders.find(o=>o.id===el.dataset.orderId);
   if(action==="new"||action==="load"){activeOrder=action==="load"&&!x?.revoked?x.id:null;commissionDraft=action==="load"&&x?clone(x.payload.draft):defaultCommission();go("ref/commission");return}
   if(action==="copy"&&x){await copyLink(x.token);return}
-  if(el.id==="yhPublish"&&!confirm("公開目前已儲存的網站草稿與圖片？公開內容任何人皆可看見。"))return;
+  if(el.id==="yhPublish"){e.preventDefault?.();publishPending=true;status="請確認是否公開已儲存的內容。";refKeepScroll=true;render();document.querySelector(".cloud-publish-confirm")?.scrollIntoView({block:"nearest"});return}
+  if(el.id==="yhPublishCancel"){publishPending=false;status="已取消發布；草稿保留。";refKeepScroll=true;render();return}
+  if(el.id==="yhPublishConfirm"&&!publishPending)return;
   if(el.id==="yhUnpublish"&&!confirm("停止公開網站？已分享的委託單仍需個別撤銷。"))return;
   if(action==="revoke"&&!confirm("撤銷此委託連結？"))return;
   busy=true;
   try{
-   status=el.id==="yhPublish"?"正在發布已儲存的草稿…":"處理中…";render();
+   status=el.id==="yhPublishConfirm"?"正在發布已儲存的草稿…":"處理中…";refKeepScroll=true;render();
    if(el.id==="yhCloudLogout"){await logout();commissionDraft=defaultCommission();YHAdmin.reset();status="已登出。";location.hash="admin"}
-   if(el.id==="yhPublish"){await publish();status="網站已發布。"}
+   if(el.id==="yhPublishConfirm"){await publish();publishPending=false;status="網站已發布。"}
    if(el.id==="yhUnpublish"){await unpublish();status="網站已停止公開。"}
    if(el.id==="yhCreateOrder")await makeOrder();
    if(action==="revoke"&&x){await request("/rest/v1/yh_commissions?id=eq."+x.id,{method:"PATCH",auth:true,body:{revoked:true,updated_at:new Date().toISOString()}});if(activeOrder===x.id)activeOrder=null;await loadOrders();status="委託連結已撤銷。"}
-  }catch(err){status="操作失敗："+err.message;alert(status)}finally{busy=false;render()}
+  }catch(err){status="操作失敗："+err.message;}finally{busy=false;refKeepScroll=true;render()}
  }
  setInterval(()=>{if(hash().startsWith("share/")&&sharedToken)refreshShare(sharedToken)},30000);
  // No all-site image prefetch timer: navigation and viewport determine load.
@@ -3395,7 +3415,7 @@ const YHAdmin=(()=>{
  function open(r,inPlace=false){sortFeedback="";pendingAlbumDelete=null;albumDeleteFeedback="";selection=r;draft=clone(get(window.YH_DATA,r.p));if(r.g==="profiles"&&profileHairEnabled(draft)){draft.profileSticker={image:typeof draft.profileSticker?.image==="string"?draft.profileSticker.image:""};const images=yhProfileHairImages(draft);draft.profileHairImages=[images[0]||hairSlot(),images[1]||hairSlot()];if(draft.id==="dantae"){const early=yhProfileEarlyHairImages(draft);draft.profileEarlyHairImages=[early[0]||hairSlot(),early[1]||hairSlot()];}}if(r.g==="stories")draft.collection=storyCollection(draft);if(r.g==="socialPosts"){draft.body??="";draft.translation??="";draft.commentThreads=clone(yhCommentThreads(draft));delete draft.comments;const entries=Object.entries(draft);draft=Object.fromEntries(entries.flatMap(([k,v])=>k==="translation"?[]:k==="body"?[[k,v],["translation",draft.translation]]:[[k,v]]));}if(r.g==="inbox")draft.messages??=[];if(hasVariants(r.g)&&!Array.isArray(draft.variants))draft.variants=[];origin=inPlace?hash():"";preview=false;notice="";render()}
  function close(){pendingAlbumDelete=null;selection=null;draft=null;origin="";preview=false;notice="";render()}
  function editor(inPlace=false){
-  return '<section class="admin-editor"><div class="admin-editor-head"><h2>'+e(selection.label)+'</h2><button data-yh-action="cancel" type="button">關閉編輯</button></div>'+fields()+albumEditorDeleteControl()+'<div class="admin-actions"><button class="admin-primary" data-yh-action="save" '+(saving?'disabled':'')+'>儲存修改</button>'+(inPlace?'<button data-yh-action="preview">套用暫時預覽</button>':'<button data-yh-action="front">到前台直接編輯</button>')+'<button data-yh-action="cancel">取消</button></div><p class="admin-status" role="status">'+e(notice||"儲存至 Supabase 私人草稿，不會公開。")+'</p></section>';
+  return '<section class="admin-editor"><div class="admin-editor-head"><h2>'+e(selection.label)+'</h2><button data-yh-action="cancel" type="button">關閉編輯</button></div>'+fields()+albumEditorDeleteControl()+'<div class="admin-actions"><button class="admin-primary" data-yh-action="save" '+(saving?'disabled':'')+'>儲存修改</button>'+(inPlace?'<button data-yh-action="preview">套用暫時預覽</button>':selection.g==="storyCovers"?'<button type="button" data-yh-action="front">查看故事頁</button>':'<button data-yh-action="front">到前台直接編輯</button>')+'<button data-yh-action="cancel">取消</button></div><p class="admin-status" role="status">'+e(notice||"儲存至 Supabase 私人草稿，不會公開。")+'</p></section>';
  }
  function route(r){const x=get(window.YH_DATA,r.p);switch(r.g){case "cover":case "homeQQ":return "cover";case "profiles":return "files/"+x.id;case "socialAccounts":return "files/social/"+x.id;case "socialPosts":return "files/social/"+x.category;case "inbox":return "story/inbox/"+x.id;case "storyCovers":return storyCollectionRoute(x.id);case "stories":case "daily":return "story/"+x.id;case "timeline":return x.body?"story/event/"+x.id+"/vertical/all":"story/timeline";case "album":return "album";case "outfits":return "outfit/"+(x.category==="柳丹泰"?"dantae":"yeyoung");case "wardrobes":return "outfit";case "refchars":return "ref/characters/"+(r.i===2?"two":"one");case "refstyles":return "ref/styling";default:return "files"}}
  function frontRecords(r){const [page,sub,third]=r.split("/");if(page==="cover"||page==="files"&&!sub)return records("cover").concat(records("homeQQ"),records("profiles"),records("socialAccounts"));if(page==="files"){if(sub==="social")return records("socialAccounts").filter(r=>get(window.YH_DATA,r.p).id===third).concat(records("socialPosts").filter(r=>get(window.YH_DATA,r.p).category===third));return records("profiles").filter(x=>!sub||get(window.YH_DATA,x.p).id===sub);}if(page==="story"){if(sub==="inbox")return records("inbox");if(sub==="chapters")return records("storyCovers").filter(x=>get(window.YH_DATA,x.p).id===(third||"couple")).concat(records("stories").filter(x=>storyCollection(get(window.YH_DATA,x.p))===(third||"couple")));const idx=records("stories").concat(records("daily")).filter(x=>get(window.YH_DATA,x.p).id===sub);return idx.length?idx:sub==="event"?records("timeline").filter(x=>get(window.YH_DATA,x.p).id===third):records(!sub||sub==="timeline"?"timeline":sub==="daily"?"daily":"stories")}if(page==="album")return records("album").filter(x=>!sub||sub==="all"||get(window.YH_DATA,x.p).category===decodeURIComponent(sub));if(page==="outfit")return records("wardrobes").concat(records("outfits"));if(page==="ref"&&sub!=="commission")return records(sub==="styling"?"refstyles":"refchars");return []}
@@ -3602,7 +3622,7 @@ const YHAdmin=(()=>{
  const sorting=sortState?.g===g;
  const sortButton=sortableGroup(g)&&!sorting&&!(selection?.g===g&&!origin)?'<button type="button" data-yh-sort-start '+(saving||YHCloud.busy?'disabled':'')+'>調整排序</button>':"";
  const feedback=sortableGroup(g)&&sortFeedback?'<p class="admin-sort-saved" role="status">'+e(sortFeedback)+'</p>':"";
- return '<article class="admin-page"><div class="admin-title"><div><h1>YH 管理後台</h1><p>雲端管理 · 私人草稿</p></div><a href="#files">返回網站 ↗</a></div>'+(sorting?'<p class="admin-hint">先儲存排序，再發布網站。</p>':YHCloud.controls())+'<div class="admin-layout">'+nav+'<div class="admin-main">'+(!g?dashboard:'<div class="admin-section-title"><h2>'+e(title(g))+'</h2><div class="admin-title-actions">'+sortButton+(!sorting&&["stories","timeline","daily","album","outfits","refstyles","socialPosts","inbox"].includes(g)?'<button data-yh-action="add">＋ 新增</button>':"")+'</div></div>'+feedback+(sorting?sortPanel():g==="commissions"?commissionList():selection?.g===g&&!origin?editor():(g==="album"?batchForm():"")+recordCards(g)))+'</div></div><p class="admin-status" role="status">'+e(notice)+'</p>'+(g==="album"?albumDeleteFeedbackView():"")+'</article>';
+ return '<article class="admin-page"><div class="admin-title"><div><h1>YH 管理後台</h1><p>雲端管理 · 私人草稿 <small>版本 2026.12.31-r2</small></p></div><a href="#files">返回網站 ↗</a></div>'+(sorting?'<p class="admin-hint">先儲存排序，再發布網站。</p>':YHCloud.controls())+'<div class="admin-layout">'+nav+'<div class="admin-main">'+(!g?dashboard:'<div class="admin-section-title"><h2>'+e(title(g))+'</h2><div class="admin-title-actions">'+sortButton+(!sorting&&["stories","timeline","daily","album","outfits","refstyles","socialPosts","inbox"].includes(g)?'<button data-yh-action="add">＋ 新增</button>':"")+'</div></div>'+feedback+(sorting?sortPanel():g==="commissions"?commissionList():selection?.g===g&&!origin?editor():(g==="album"?batchForm():"")+recordCards(g)))+'</div></div><p class="admin-status" role="status">'+e(notice)+'</p>'+(g==="album"?albumDeleteFeedbackView():"")+'</article>';
  }
  function template(g){const id=uid();if(g==="stories")return {id,collection:"couple",title:"",date:"",place:"",time:"",summary:"",body:""};if(g==="inbox")return {id,title:"",date:"",time:"",messages:[newMessage()],hidden:false};if(g==="socialPosts")return {id,category:"dantae",kind:"post",title:"",date:"",image:"",variants:[],artist:"",likes:"",body:"",translation:"",commentThreads:[],order:100,hidden:false};if(g==="album")return {id,title:"",category:"雙人",artist:"",artistUrl:"",date:"",image:"",variants:[],ratio:"4/5",tone:"cream",order:100,note:"",placeholder:false,hidden:false};if(g==="outfits")return {id,title:"",category:"柳丹泰",source:"委託",artist:"",sourceUrl:"",image:"",tone:"gold",order:100,note:"",placeholder:false,hidden:false};if(g==="timeline")return {id,title:"",category:"couple",date:"2023-01-01",end:"",chapter:"",place:"",body:""};if(g==="refstyles")return {id,title:"",image:"",credit:"",sourceUrl:"",note:""};return {id,title:"",date:"",place:"",time:"",summary:"",body:""}}
  function add(g){sortFeedback="";let p=[g];if(g==="refstyles"){const person=prompt("新增給誰？輸入 1 丹泰／2 奕煐","1");if(!["1","2"].includes(person))return;const kind=prompt("輸入 1 服裝／2 髮型","1");if(!["1","2"].includes(kind))return;p=["refGuide","styling",person==="1"?"dantae":"yeyoung",kind==="1"?"outfits":"hair"]}const a=get(window.YH_DATA,p);selection=desc(g,a.length,[...p,a.length],"新增"+title(g));draft=template(g);origin="";notice="";preview=false;render()}
@@ -3623,7 +3643,7 @@ const YHAdmin=(()=>{
   if(selection.g==="profiles"&&profileHairEnabled(draft)&&[...draft.profileHairImages,...(draft.profileEarlyHairImages||[])].some(x=>x.sourceUrl&&!/^https?:\/\//i.test(x.sourceUrl))){notice="髮型參考圖的繪師連結請使用 http 或 https。";render();return}
   old[k]=clone(draft);
   if(selection.g==="album")pendingAlbumDelete=null;
-  saving=true;notice="儲存中…";render();try{await YHCloud.saveDraft(window.YH_DATA);preview=false;draft=clone(old[k]);notice="已儲存至雲端私人草稿。";if(selection?.g==="album")albumDeleteFeedback="已儲存修改，請再發布網站。";}catch(err){if(isNew)old.pop();else old[k]=current;notice="儲存失敗："+err.message;if(selection?.g==="album")albumDeleteFeedback=notice;}finally{saving=false;render();}
+  saving=true;notice="儲存中…";render();try{await YHCloud.saveDraft(window.YH_DATA);preview=false;draft=clone(old[k]);notice=selection?.g==="storyCovers"?"標題圖片已儲存至私人草稿。可點「查看故事頁」確認，公開前請發布網站。":"已儲存至雲端私人草稿。";if(selection?.g==="album")albumDeleteFeedback="已儲存修改，請再發布網站。";}catch(err){if(isNew)old.pop();else old[k]=current;notice="儲存失敗："+err.message;if(selection?.g==="album")albumDeleteFeedback=notice;}finally{saving=false;render();}
  }
  async function change(ev){
   if(!YHCloud.owner||saving||YHCloud.busy)return;
@@ -3653,7 +3673,7 @@ const YHAdmin=(()=>{
     notice="已加入 "+count+" 張差分，請儲存修改。"+(fails.length?" 失敗："+fails.join("；"):"");
    }finally{saving=false;render()}return
   }
-  if(el.hasAttribute("data-yh-upload")&&draft){if(ev.type!=="change")return;const f=el.files[0];if(!f)return;const p=JSON.parse(el.dataset.yhUpload),target=draft;saving=true;notice="圖片上傳中…";render();try{const ref=await YHCloud.upload(f);if(draft===target){setDraftImage(p,ref);}notice="圖片已上傳，請儲存修改。"}catch(err){notice="上傳失敗："+err.message}finally{saving=false;render()}}
+  if(el.hasAttribute("data-yh-upload")&&draft){if(ev.type!=="change")return;const f=el.files[0];if(!f)return;const p=JSON.parse(el.dataset.yhUpload),target=draft;saving=true;notice="圖片上傳中…";const statusEl=document.querySelector(".admin-editor .admin-status");if(statusEl)statusEl.textContent=notice;for(const b of document.querySelectorAll?.(".admin-editor button,.cloud-strip button,.cloud-strip input")||[])b.disabled=true;try{const ref=await YHCloud.upload(f);if(draft===target){setDraftImage(p,ref);}notice="圖片已上傳，請儲存修改。"}catch(err){notice="上傳失敗："+err.message}finally{saving=false;render()}}
 
  }
  function saveList(next){if(!write(orders,next)){notice="委託單儲存失敗，請檢查儲存空間。";render();return false}list=next;return true}
@@ -4407,7 +4427,7 @@ function storyPage(parts,sub){
  if(sub==="chapters"){
   const k=storyCollections.some(x=>x[0]===parts[2])?parts[2]:"couple", [,name,desc,label]=storyCollections.find(x=>x[0]===k);
   const cover=D.storyCovers?.find(x=>x.id===k)?.image||"";
-  return back+'<header class="journal-collection-head story-card-'+k+(cover?' has-story-cover':'')+'"><div class="journal-collection-copy"><span class="archive-card-label">'+label+'</span><h1>'+esc(name)+'</h1><p>'+esc(desc)+'</p></div>'+(cover?'<div class="journal-collection-cover"><img draggable="false" src="'+path(cover)+'" alt="'+esc(name+' 封面圖片')+'" decoding="async"></div>':'')+'</header><nav class="journal-collection-tabs" aria-label="故事分類">'+storyCollections.map(([id,n])=>'<a href="#'+storyCollectionRoute(id)+'" '+(id===k?'aria-current="page"':'')+'>'+esc(n)+'</a>').join("")+'</nav>'+storyChapterList(k);
+  return back+'<header class="journal-collection-head story-card-'+k+(cover?' has-story-cover':'')+'"><div class="journal-collection-copy"><span class="archive-card-label">'+label+'</span><h1>'+esc(name)+'</h1><p>'+esc(desc)+'</p></div>'+(cover?'<div class="journal-collection-cover"><img draggable="false" src="'+path(cover)+'" alt="'+esc(name+' 封面圖片')+'" decoding="async"><span class="journal-cover-error" role="status">圖片暫時無法載入，請重新整理。</span></div>':'')+'</header><nav class="journal-collection-tabs" aria-label="故事分類">'+storyCollections.map(([id,n])=>'<a href="#'+storyCollectionRoute(id)+'" '+(id===k?'aria-current="page"':'')+'>'+esc(n)+'</a>').join("")+'</nav>'+storyChapterList(k);
  }
  if(sub==="daily")return title+(D.daily.length?D.daily.map(s=>entry(s,"story/"+s.id)).join(""):empty("交往後日常目前尚未收錄。"));
  const view=parts[2]==="horizontal"?"horizontal":"vertical",cat=storyCats.some(x=>x[0]===parts[3])?parts[3]:"all";
