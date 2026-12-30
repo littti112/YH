@@ -2130,6 +2130,59 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 /* Keep print frames and artwork watermarks intact. */
 .cocoa-editorial .magazine-profile .profile-editorial-details .ed-early-hair .ed-hair-photos{max-width:560px;padding:7px 3px}
 .cocoa-editorial .magazine-profile .profile-editorial-details .ed-early-hair .ed-hair-count-1{max-width:min(62%,220px)}
+
+/* Gallery / Exhibition + Collection — one source, two ways to browse. */
+.cocoa-editorial .gallery-exhibition-page{min-width:0;max-width:100%}
+.cocoa-editorial .gallery-exhibition-page .editorial-head{background:none;border-bottom:0;padding:8px 0 10px;margin-bottom:0}
+.cocoa-editorial .gallery-index{display:grid;grid-template-columns:1fr .85fr .85fr 1.2fr 1fr;gap:0;border-top:1px solid #b9a69b;border-bottom:1px solid #442216;margin:0 0 23px;padding:0;align-items:stretch}
+.cocoa-editorial .gallery-index a{display:flex;align-items:center;justify-content:center;min-width:0;min-height:46px;padding:6px 2px;color:#442216;text-decoration:none;position:relative;border:0;border-radius:0;background:none;font:700 italic clamp(15px,4vw,22px)/1.1 Georgia,"Noto Serif KR",serif;white-space:nowrap}
+.cocoa-editorial .gallery-index a span{position:relative;z-index:1;padding:2px 6px}
+.cocoa-editorial .gallery-index a[aria-current=true] span{background:#feeb9c}
+.cocoa-editorial .gallery-index a[aria-current=true]::after{content:"";position:absolute;bottom:-1px;left:16%;right:16%;height:3px;background:#442216}
+.cocoa-editorial .gallery-index a.index-yeyoung[aria-current=true] span{background:#cba1d4}
+.cocoa-editorial .gallery-index a.index-pair[aria-current=true] span{background:#442216;color:#feeb9c}
+.cocoa-editorial .gallery-index a.index-other[aria-current=true] span{background:#eee3d9}
+.cocoa-editorial .gallery-index a:focus-visible{outline:2px solid #78508b;outline-offset:-2px}
+.cocoa-editorial .gallery-section-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px;color:#442216}
+.cocoa-editorial .gallery-section-heading h2{margin:0;font:700 italic clamp(25px,5.8vw,42px)/1.12 Georgia,serif;letter-spacing:-.045em}
+.cocoa-editorial .gallery-section-heading>span{font-size:11px;color:#725950}
+.cocoa-editorial .gallery-slide-controls{display:flex;gap:2px}
+.cocoa-editorial .gallery-slide-controls button{display:grid;place-items:center;width:40px;min-height:44px;border:0;border-radius:0;background:none;color:#442216;box-shadow:none;font-size:25px;line-height:1;padding:0}
+.cocoa-editorial .gallery-slide-controls button:disabled{opacity:.28}
+.cocoa-editorial .gallery-slide-controls button:focus-visible{outline:2px solid #78508b}
+.cocoa-editorial .gallery-rail{display:flex;flex-wrap:nowrap;gap:10px;min-width:0;width:100%;max-width:100%;overflow-x:auto;overflow-y:hidden;overscroll-behavior-inline:contain;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#a98c9e #eee6df;padding:0 0 10px;box-sizing:border-box;-webkit-overflow-scrolling:touch;align-items:stretch}
+.cocoa-editorial .gallery-exhibit{display:flex;flex:0 0 min(76%,390px);min-width:0;height:clamp(230px,65vw,360px);padding:clamp(15px,4vw,30px);align-items:center;justify-content:center;scroll-snap-align:start;background:#feeb9c;border:0;border-radius:0;box-shadow:none;transform:none;overflow:hidden;color:#442216}
+.cocoa-editorial .gallery-exhibit.exhibit-wide{flex-basis:min(88%,520px)}
+.cocoa-editorial .gallery-exhibit.exhibit-cocoa{background:#442216}
+.cocoa-editorial .gallery-exhibit.exhibit-lavender{background:#cba1d4}
+.cocoa-editorial .gallery-exhibit.exhibit-paper{background:#eee6de}
+.cocoa-editorial .gallery-exhibit:only-child{flex-basis:100%}
+.cocoa-editorial .gallery-exhibit-mat{display:flex;align-items:center;justify-content:center;max-width:100%;max-height:100%;padding:7px;background:white;border:0;min-width:0;box-sizing:border-box}
+.cocoa-editorial .gallery-exhibit-image{display:flex;align-items:center;justify-content:center;max-width:100%;max-height:100%;min-width:0;border-radius:0!important;background:#f5f0ec;overflow:hidden;position:relative}
+.cocoa-editorial .gallery-exhibit-image img{display:block;width:auto;height:auto;max-width:100%;max-height:calc(clamp(230px,65vw,360px) - 2 * clamp(15px,4vw,30px) - 14px);object-fit:contain;border-radius:0}
+.cocoa-editorial .gallery-exhibit-image:has(img[data-yh-pending]),.cocoa-editorial .gallery-exhibit-image:has(img[src*="#yh-private/"]),.cocoa-editorial .gallery-exhibit-image:has(.gallery-exhibit-placeholder){width:min(100%,230px);aspect-ratio:var(--exhibit-ratio,4/5);max-height:calc(clamp(230px,65vw,360px) - 2 * clamp(15px,4vw,30px) - 14px)}
+.cocoa-editorial .gallery-exhibit-image img[data-yh-pending],.cocoa-editorial .gallery-exhibit-image img[src*="#yh-private/"]{width:100%;height:100%;object-fit:contain}
+.cocoa-editorial .gallery-exhibit-placeholder{display:grid;place-items:center;width:100%;height:100%;min-height:90px;color:#a68b80}
+.cocoa-editorial .gallery-exhibit-image:has(img[data-yh-pending="failed"])::before{content:"圖片暫時無法載入";position:absolute;inset:0;display:grid;place-items:center;font-size:11px;z-index:2;color:#725950}
+.cocoa-editorial .gallery-exhibit:focus-visible{outline:2px solid #78508b;outline-offset:-4px}
+.cocoa-editorial .gallery-archive{margin-top:25px;padding-top:16px;border-top:1px solid #b9a69b}
+.cocoa-editorial .gallery-exhibition-page .album-editorial-spread{padding:0 0 18px;gap:clamp(12px,3vw,24px)}
+.cocoa-editorial .gallery-exhibition-page .album-editorial-spread .album-stack{transform:none;margin:0}
+.cocoa-editorial .gallery-exhibition-page .album-editorial-spread .album-spread-row{gap:clamp(7px,2vw,15px)}
+.cocoa-editorial .gallery-exhibition-page .album-editorial-spread .album-stack:nth-child(2),
+.cocoa-editorial .gallery-exhibition-page .album-editorial-spread .spread-row .album-stack+.album-stack,
+.cocoa-editorial .gallery-exhibition-page .album-editorial-spread .spread-feature .album-spread-side{margin:0}
+.cocoa-editorial .gallery-exhibition-page .album-editorial-spread .album-polaroid{padding:4px;background:white;border:1px solid #d7c7bd;box-shadow:none}
+.cocoa-editorial .gallery-exhibition-page .album-editorial-spread .spread-feature:nth-child(3n+1){padding:clamp(6px,2vw,12px);background:#f9efca}
+.cocoa-editorial .gallery-exhibition-page .album-editorial-spread .spread-feature:nth-child(3n+2){padding:clamp(6px,2vw,12px);background:#eee2f0}
+.cocoa-editorial .gallery-exhibition-page .album-editorial-spread .spread-solo{justify-content:flex-start}
+.cocoa-editorial .gallery-exhibition-page .album-editorial-spread .spread-solo:nth-child(even){justify-content:flex-end}
+@media(min-width:800px){.cocoa-editorial .gallery-exhibit{flex-basis:min(48%,390px)}.cocoa-editorial .gallery-exhibit.exhibit-wide{flex-basis:min(63%,520px)}.cocoa-editorial .gallery-exhibit:only-child{flex-basis:100%}}
+/* Definite available dimensions keep very tall and wide images inside their colored mount. */
+.cocoa-editorial .gallery-exhibit{--exhibit-inner-height:calc(clamp(230px,65vw,360px) - 2 * clamp(15px,4vw,30px) - 14px)}
+.cocoa-editorial .gallery-exhibit-mat{width:100%;height:100%;padding:0;background:transparent;display:flex;align-items:center;justify-content:center}
+.cocoa-editorial .gallery-exhibit-mat .gallery-exhibit-image{width:min(100%,calc(var(--exhibit-inner-height) * var(--exhibit-ratio-value,.8) + 14px));height:auto;aspect-ratio:var(--exhibit-ratio,4/5);max-height:100%;border:7px solid white;box-sizing:border-box;background:#fff}
+.cocoa-editorial .gallery-exhibit-mat .gallery-exhibit-image img{width:100%;height:100%;max-height:var(--exhibit-inner-height);object-fit:contain}
 </style></head>
 <body><main class="desktop">
 <div class="archive-folder-scene" hidden aria-hidden="true">
@@ -3778,11 +3831,45 @@ content.addEventListener("load",e=>{
  if(!e.target.closest?.(".album-editorial-spread")||e.target.hasAttribute("data-yh-pending")||(e.target.getAttribute("src")||"").includes("#yh-private/"))return;
  clearTimeout(albumLayoutTimer);albumLayoutTimer=setTimeout(albumLayout,80);
 },true);
+// A single album collection drives both the swipeable exhibition and the archive below.
+function albumExhibition(shown){
+ const colors=["butter","cocoa","lavender","paper"];
+ return '<section class="gallery-exhibition" aria-labelledby="galleryExhibitionTitle"><div class="gallery-section-heading"><h2 id="galleryExhibitionTitle">Exhibition.</h2>'+(shown.length>1?'<div class="gallery-slide-controls" aria-label="展覽切換"><button type="button" data-gallery-slide="-1" aria-label="上一張展品" aria-controls="galleryRail" disabled>←</button><button type="button" data-gallery-slide="1" aria-label="下一張展品" aria-controls="galleryRail">→</button></div>':'')+'</div>'+
+ '<div class="gallery-rail" id="galleryRail" aria-label="橫向滑動瀏覽作品" tabindex="0">'+shown.map((x,i)=>{
+  const [w,h]=albumRatio(x).split("/").map(Number);
+  return '<button type="button" class="gallery-exhibit exhibit-'+colors[i%colors.length]+(w/h>=1.35?' exhibit-wide':'')+'" data-open="album:'+esc(x.id)+'" aria-label="'+esc(x.title||"委託稿件")+'"><div class="gallery-exhibit-mat"><div class="album-watermarked gallery-exhibit-image" style="--exhibit-ratio:'+albumRatio(x)+';--exhibit-ratio-value:'+w/h+'">'+(x.image?'<img draggable="false" src="'+path(x.image)+'" alt="'+esc(x.title||"委託稿件")+'" loading="lazy" decoding="async">':'<div class="gallery-exhibit-placeholder" aria-hidden="true"><span class="photoicon"></span></div>')+'</div></div></button>';
+ }).join("")+'</div></section>';
+}
+function galleryRailSync(){
+ const rail=content.querySelector(".gallery-rail");if(!rail)return;
+ const max=Math.max(0,rail.scrollWidth-rail.clientWidth),section=rail.closest(".gallery-exhibition");
+ const prev=section.querySelector('[data-gallery-slide="-1"]'),next=section.querySelector('[data-gallery-slide="1"]');
+ if(prev)prev.disabled=rail.scrollLeft<=2;
+ if(next)next.disabled=rail.scrollLeft>=max-2;
+}
+content.addEventListener("scroll",e=>{if(e.target.classList?.contains("gallery-rail"))galleryRailSync()},true);
+content.addEventListener("load",e=>{
+ const image=e.target,frame=image.closest?.(".gallery-exhibit-image");
+ if(frame&&image.naturalWidth&&image.naturalHeight&&!image.hasAttribute("data-yh-pending")&&!(image.getAttribute("src")||"").includes("#yh-private/")){
+  frame.style.setProperty("--exhibit-ratio-value",image.naturalWidth/image.naturalHeight);
+  frame.style.setProperty("--exhibit-ratio",image.naturalWidth+"/"+image.naturalHeight);
+ }
+},true);
+addEventListener("resize",galleryRailSync);
+content.addEventListener("click",e=>{
+ const button=e.target.closest("[data-gallery-slide]");if(!button||button.disabled)return;
+ const rail=button.closest(".gallery-exhibition").querySelector(".gallery-rail");
+ const start=rail.scrollLeft,base=rail.getBoundingClientRect().left;
+ const offsets=[...rail.children].map(el=>el.getBoundingClientRect().left-base+start);
+ const max=Math.max(0,rail.scrollWidth-rail.clientWidth);
+ const target=Number(button.dataset.gallerySlide)>0?offsets.find(x=>x>start+3)??max:offsets.reverse().find(x=>x<start-3)??0;
+ rail.scrollTo({left:Math.max(0,Math.min(max,target)),behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+});
 function albumPage(parts){
- const f=albumFilters(parts),shown=albumShown(f),styles=["all","dantae","yeyoung","pair","other"];
- return '<section class="album-page gallery-issue">'+editorialHead("The gallery.","委託稿件收藏")+
- '<nav class="album-character album-editorial-index" aria-label="角色分類">'+albumCharacters.map(([k,v],i)=>'<a class="index-'+styles[i]+'" href="#'+albumRoute({character:k})+'" aria-label="'+esc(k==="all"?"全部作品":k)+'" '+(f.character===k?'aria-current="true"':'')+'>'+esc(v)+'</a>').join("")+'</nav>'+
- (shown.length?albumCollage(shown):empty("這個分類目前沒有作品。"))+'</section>';
+ const f=albumFilters(parts),shown=albumShown(f),styles=["all","dantae","yeyoung","pair","other"],labels=["All","유","한","유&한","Other"];
+ return '<section class="album-page gallery-issue gallery-exhibition-page">'+editorialHead("The gallery.","委託稿件收藏")+
+ '<nav class="gallery-index" aria-label="角色分類">'+albumCharacters.map(([k],i)=>'<a class="index-'+styles[i]+'" href="#'+albumRoute({character:k})+'" aria-label="'+esc(k==="all"?"全部作品":k)+'" '+(f.character===k?'aria-current="true"':'')+'><span>'+esc(labels[i])+'</span></a>').join("")+'</nav>'+
+ (shown.length?albumExhibition(shown)+'<section class="gallery-archive" aria-labelledby="galleryArchiveTitle"><div class="gallery-section-heading"><h2 id="galleryArchiveTitle">Collection.</h2><span>'+shown.length+' 件作品</span></div>'+albumCollage(shown)+'</section>':empty("這個分類目前沒有作品。"))+'</section>';
 }
 function albumVersions(x){
  return [{image:x.image},...(Array.isArray(x.variants)?x.variants.filter(v=>v&&typeof v.image==="string"&&v.image):[])];
@@ -4164,7 +4251,7 @@ function render(){
   html=heading("搜尋結果")+'<p>'+esc(q)+' · '+results.length+' 筆</p>'+(results.length?'<div class="entries">'+results.map(x=>'<a class="entry" href="#'+x.to+'" '+(x.open?'data-open="'+esc(x.open)+'"':'')+'><h2>'+esc(x.title)+'</h2><p>'+esc(x.desc)+'</p></a>').join("")+'</div>':empty(q?"沒有符合的資料。":"請輸入關鍵字。"));
  }else{html=heading("找不到頁面")+empty("請從上方選單返回。")}
  restoreAdmin();
- content.innerHTML=YHAdmin.inline(raw,html);if(page==="album")albumLayout();archiveSync(!restricted&&!artistPreview&&page!=="admin"&&page!=="commission-local",homeScreen);content.scrollTop=refKeepScroll?oldScroll:0;if(archiveDesktop.classList.contains("archive-full"))window.scrollTo(0,refKeepScroll?oldPageScroll:0);refKeepScroll=false;content.classList.remove("fade");void content.offsetWidth;content.classList.add("fade");
+ content.innerHTML=YHAdmin.inline(raw,html);if(page==="album"){albumLayout();requestAnimationFrame(galleryRailSync);}archiveSync(!restricted&&!artistPreview&&page!=="admin"&&page!=="commission-local",homeScreen);content.scrollTop=refKeepScroll?oldScroll:0;if(archiveDesktop.classList.contains("archive-full"))window.scrollTo(0,refKeepScroll?oldPageScroll:0);refKeepScroll=false;content.classList.remove("fade");void content.offsetWidth;content.classList.add("fade");
 }
 addEventListener("hashchange",()=>{if(!refKeepScroll)window.scrollTo(0,0);render()});
 const annotationDialog=$("#annotationDialog");
@@ -4220,7 +4307,7 @@ content.addEventListener("toggle",e=>{
 },true);
 content.addEventListener("click",e=>{
  const tile=e.target.closest("[data-profile-chapter]");
- if(tile){const panel=document.getElementById(tile.getAttribute("aria-controls"));if(!panel)return;panel.open=!panel.open;syncProfileChapter(panel);if(panel.open)requestAnimationFrame(()=>{if(panel.isConnected)panel.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"})});return;}
+ if(tile){const panel=document.getElementById(tile.getAttribute("aria-controls"));if(!panel)return;panel.open=!panel.open;syncProfileChapter(panel);if(panel.open)requestAnimationFrame(()=>{if(panel.isConnected)panel.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})});return;}
  const summary=e.target.closest(".profile-contents-b [data-profile-panel] > summary");
  if(summary&&summary.parentElement.open){e.preventDefault();const panel=summary.parentElement;panel.open=false;syncProfileChapter(panel);const target=panel.closest(".profile-contents-b").querySelector('[data-profile-chapter="'+panel.dataset.profilePanel+'"]');target?.focus({preventScroll:false});}
 });
