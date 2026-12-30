@@ -2255,6 +2255,13 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .residence-plan canvas{cursor:pointer;touch-action:pan-y}
 .living-ollie:focus-visible{outline:2px solid #78508b;outline-offset:-4px}
 
+/* Optional profile sticker follows the original image alpha, rather than a fixed mask. */
+.magazine-profile .mag-animal-fact{position:relative;min-height:clamp(54px,13vw,100px);padding-right:clamp(50px,13vw,103px);align-content:center;overflow:visible}
+.magazine-profile .mag-animal-sticker{position:absolute;right:5px;top:50%;width:clamp(42px,11vw,88px);height:clamp(42px,11vw,88px);object-fit:contain;transform:translateY(-50%) rotate(5deg);filter:drop-shadow(2px 0 0 white) drop-shadow(-2px 0 0 white) drop-shadow(0 2px 0 white) drop-shadow(0 -2px 0 white);pointer-events:none}
+.magazine-profile.mag-mirrored .mag-animal-fact{padding-right:0;padding-left:clamp(50px,13vw,103px)}
+.magazine-profile.mag-mirrored .mag-animal-sticker{right:auto;left:5px;transform:translateY(-50%) rotate(-5deg)}
+.admin-profile-sticker{border:1px solid #cba1d4!important;background:#faf5ed;padding:14px;margin-bottom:17px;min-width:0}
+
 </style></head>
 <body><main class="desktop">
 <div class="archive-folder-scene" hidden aria-hidden="true">
@@ -2945,6 +2952,7 @@ const YHCloud=(()=>{
   if(d.inbox!==undefined&&(!Array.isArray(d.inbox)||d.inbox.some(t=>!t||typeof t.id!=="string"||!Array.isArray(t.messages)||t.messages.some(m=>!m||!["dantae","yeyoung"].includes(m.sender)||typeof m.text!=="string"||typeof m.translation!=="string"||typeof m.image!=="string"))))return false;
   const noteValid=n=>n&&typeof n.id==="string"&&/^[a-zA-Z0-9_-]+$/.test(n.id)&&["section","field","anchor","text","image","url"].every(k=>typeof n[k]==="string")&&n.anchor.trim()&&typeof n.hidden==="boolean"&&Number.isInteger(n.occurrence)&&n.occurrence>=1&&n.occurrence<=1000&&(!n.url||/^https?:\/\//i.test(n.url))&&(n.text.trim()||n.image||n.url);
   for(const key of ["profiles","stories","daily","timeline"])if(d[key].some(p=>p.notes!==undefined&&(!Array.isArray(p.notes)||p.notes.some(n=>!noteValid(n))||new Set(p.notes.map(n=>n.id)).size!==p.notes.length)))return false;
+  if(d.profiles.some(p=>p.profileSticker!==undefined&&(!p.profileSticker||typeof p.profileSticker!=="object"||Array.isArray(p.profileSticker)||typeof p.profileSticker.image!=="string")))return false;
   if(d.profiles.some(p=>p.profileHairImages!==undefined&&(!Array.isArray(p.profileHairImages)||p.profileHairImages.length>2||p.profileHairImages.some(x=>!x||["image","credit","sourceUrl"].some(k=>typeof x[k]!=="string")||x.sourceUrl&&!/^https?:\/\//i.test(x.sourceUrl)))))return false;
   if(d.profiles.some(p=>p.profileEarlyHairImages!==undefined&&(!Array.isArray(p.profileEarlyHairImages)||p.profileEarlyHairImages.length>2||p.profileEarlyHairImages.some(x=>!x||["image","credit","sourceUrl"].some(k=>typeof x[k]!=="string")||x.sourceUrl&&!/^https?:\/\//i.test(x.sourceUrl)))))return false;
   // Reject embedded HTML as property keys and unsafe external image sources.
@@ -3032,7 +3040,7 @@ const YHCloud=(()=>{
   const d=rows?.[0]?.payload;
   if(!d||!safeData(d))throw Error("先發布網站，才能建立繪師連結。");
   const selection=clone(commissionDraft),copy=clone(blank);
-  copy.profiles=d.profiles.map(p=>({...p,sections:p.sections.filter(s=>["外觀設定","其他"].includes(s.title)).map(s=>({...s,items:s.items.filter(([k])=>["髮型/髮色","代表色","瞳色","五官感覺","身形","身形/身材","動物塑"].includes(k))}))}));copy.profiles.forEach(p=>{delete p.notes;delete p.profileHairImages;delete p.profileEarlyHairImages;});copy.refGuide=clone(d.refGuide);
+  copy.profiles=d.profiles.map(p=>({...p,sections:p.sections.filter(s=>["外觀設定","其他"].includes(s.title)).map(s=>({...s,items:s.items.filter(([k])=>["髮型/髮色","代表色","瞳色","五官感覺","身形","身形/身材","動物塑"].includes(k))}))}));copy.profiles.forEach(p=>{delete p.notes;delete p.profileHairImages;delete p.profileEarlyHairImages;delete p.profileSticker;});copy.refGuide=clone(d.refGuide);
   const matched=new Set();
   for(const person of ["dantae","yeyoung"])for(const key of ["outfits","hair"]){
    copy.refGuide.styling[person][key]=copy.refGuide.styling[person][key].map((x,i)=>({...x,id:x.id||person+"-"+key+"-"+(i+1)})).filter(x=>selection.selected.includes(x.id)&&x.image);
@@ -3261,6 +3269,10 @@ const YHAdmin=(()=>{
  }
  const hairSlot=()=>({image:"",credit:"",sourceUrl:""});
  const profileHairEnabled=p=>p&&["dantae","yeyoung"].includes(p.id);
+ function profileStickerEditor(){
+  if(selection.g!=="profiles"||!profileHairEnabled(draft))return "";
+  return '<fieldset class="admin-variants admin-profile-sticker"><legend>Profile｜角色小貼紙</legend><p>上傳一張圖片，即會在 Animal 欄位旁顯示白邊小貼紙。透明 PNG / WebP 會依透明輪廓描白邊；一般照片保留原本外框。未上傳則不顯示。</p>'+formField(draft.profileSticker.image,["profileSticker","image"],"profiles","image","貼紙圖片")+'</fieldset>';
+ }
  function profileHairEditor(){
   if(selection.g!=="profiles"||!profileHairEnabled(draft))return "";
   return '<fieldset class="admin-variants admin-profile-hair"><legend>Appearance｜髮型參考圖（最多兩張）</legend><p>這裡是 People 個人檔案中的髮型照片，與 Guide 的參考圖分開管理。可一次選擇一張或兩張來取代整組照片，也可逐張新增或更換。上傳後再填繪師，署名僅在點開圖片時顯示。</p><label class="admin-upload">選擇 1–2 張圖片（取代整組）<input type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple data-yh-profile-hair-upload '+(saving?'disabled':'')+'></label><div class="admin-profile-hair-slots">'+draft.profileHairImages.map((x,i)=>'<fieldset><legend>參考圖 '+(i+1)+(i===1?"（選填）":"")+'</legend><div class="admin-fields">'+formField(x.image,["profileHairImages",i,"image"],"profiles","image","圖片")+formField(x.credit,["profileHairImages",i,"credit"],"profiles","credit","繪師署名")+formField(x.sourceUrl,["profileHairImages",i,"sourceUrl"],"profiles","sourceUrl","繪師連結（選填）")+'</div></fieldset>').join("")+'</div><small>移除所有照片即不顯示照片；不會影響 Guide 圖片。</small></fieldset>';
@@ -3273,8 +3285,8 @@ const YHAdmin=(()=>{
   if(["profileHairImages","profileEarlyHairImages"].includes(p[0])&&p[2]==="image"){const old=draft[p[0]][p[1]];if(old.image!==ref){draft[p[0]][p[1]]={...hairSlot(),image:ref};}return;}
   set(draft,p,ref);if(ref&&"placeholder" in draft)draft.placeholder=false;
  }
- function fields(){return profileHairEditor()+earlyHairEditor()+'<div class="admin-fields">'+Object.entries(draft).filter(([k])=>!["variants","messages","commentThreads","notes","profileHairImages","profileEarlyHairImages"].includes(k)&&!(selection.g==="socialPosts"&&k==="comments")).map(([k,v])=>formField(v,[k],selection.g,k,hasVariants(selection.g)&&k==="image"?"主圖／封面":selection.g==="socialPosts"&&k==="body"?"貼文原文":undefined)).join("")+'</div>'+(hasVariants(selection.g)?variantEditor():"")+(selection.g==="inbox"?inboxMessageEditor():"")+(selection.g==="socialPosts"?commentEditor():"")+(["profiles","stories","daily","timeline"].includes(selection.g)?notesEditor():"")}
- function open(r,inPlace=false){selection=r;draft=clone(get(window.YH_DATA,r.p));if(r.g==="profiles"&&profileHairEnabled(draft)){const images=yhProfileHairImages(draft);draft.profileHairImages=[images[0]||hairSlot(),images[1]||hairSlot()];if(draft.id==="dantae"){const early=yhProfileEarlyHairImages(draft);draft.profileEarlyHairImages=[early[0]||hairSlot(),early[1]||hairSlot()];}}if(r.g==="stories")draft.collection=storyCollection(draft);if(r.g==="socialPosts"){draft.body??="";draft.translation??="";draft.commentThreads=clone(yhCommentThreads(draft));delete draft.comments;const entries=Object.entries(draft);draft=Object.fromEntries(entries.flatMap(([k,v])=>k==="translation"?[]:k==="body"?[[k,v],["translation",draft.translation]]:[[k,v]]));}if(r.g==="inbox")draft.messages??=[];if(hasVariants(r.g)&&!Array.isArray(draft.variants))draft.variants=[];origin=inPlace?hash():"";preview=false;notice="";render()}
+ function fields(){return profileStickerEditor()+profileHairEditor()+earlyHairEditor()+'<div class="admin-fields">'+Object.entries(draft).filter(([k])=>!["variants","messages","commentThreads","notes","profileHairImages","profileEarlyHairImages","profileSticker"].includes(k)&&!(selection.g==="socialPosts"&&k==="comments")).map(([k,v])=>formField(v,[k],selection.g,k,hasVariants(selection.g)&&k==="image"?"主圖／封面":selection.g==="socialPosts"&&k==="body"?"貼文原文":undefined)).join("")+'</div>'+(hasVariants(selection.g)?variantEditor():"")+(selection.g==="inbox"?inboxMessageEditor():"")+(selection.g==="socialPosts"?commentEditor():"")+(["profiles","stories","daily","timeline"].includes(selection.g)?notesEditor():"")}
+ function open(r,inPlace=false){selection=r;draft=clone(get(window.YH_DATA,r.p));if(r.g==="profiles"&&profileHairEnabled(draft)){draft.profileSticker={image:typeof draft.profileSticker?.image==="string"?draft.profileSticker.image:""};const images=yhProfileHairImages(draft);draft.profileHairImages=[images[0]||hairSlot(),images[1]||hairSlot()];if(draft.id==="dantae"){const early=yhProfileEarlyHairImages(draft);draft.profileEarlyHairImages=[early[0]||hairSlot(),early[1]||hairSlot()];}}if(r.g==="stories")draft.collection=storyCollection(draft);if(r.g==="socialPosts"){draft.body??="";draft.translation??="";draft.commentThreads=clone(yhCommentThreads(draft));delete draft.comments;const entries=Object.entries(draft);draft=Object.fromEntries(entries.flatMap(([k,v])=>k==="translation"?[]:k==="body"?[[k,v],["translation",draft.translation]]:[[k,v]]));}if(r.g==="inbox")draft.messages??=[];if(hasVariants(r.g)&&!Array.isArray(draft.variants))draft.variants=[];origin=inPlace?hash():"";preview=false;notice="";render()}
  function close(){selection=null;draft=null;origin="";preview=false;notice="";render()}
  function editor(inPlace=false){
   return '<section class="admin-editor"><div class="admin-editor-head"><h2>'+e(selection.label)+'</h2><button data-yh-action="cancel" type="button">關閉編輯</button></div>'+fields()+'<div class="admin-actions"><button class="admin-primary" data-yh-action="save" '+(saving?'disabled':'')+'>儲存修改</button>'+(inPlace?'<button data-yh-action="preview">套用暫時預覽</button>':'<button data-yh-action="front">到前台直接編輯</button>')+'<button data-yh-action="cancel">取消</button></div><p class="admin-status" role="status">'+e(notice||"儲存至 Supabase 私人草稿，不會公開。")+'</p></section>';
@@ -3559,12 +3571,15 @@ function profile(p){
  const field=(label,value)=>value?'<div class="mag-fact"><dt>'+esc(label)+'</dt><dd>'+esc(value)+'</dd></div>':"";
  const stature=(label,value,units)=>{if(!value)return "";const m=String(value).match(/^\s*(\d+(?:\.\d+)?)\s*(.*)$/);return '<div class="mag-stat"><strong>'+esc(m?m[1]:value)+'</strong>'+(m?'<small>'+esc(m[2]||units)+'</small>':"")+'<span>'+label+'</span></div>';};
  const mbti=factValue(p,"MBTI"),animal=profileValue(p,"其他","動物塑");
+ const animalSticker=!isCouple&&p.profileSticker?.image?'<img class="mag-animal-sticker" src="'+path(p.profileSticker.image)+'" alt="角色貼紙" draggable="false">':"";
+ const animalField=animalSticker?'<div class="mag-fact mag-animal-fact"><dt>Animal</dt><dd>'+esc(animal||"")+'</dd>'+animalSticker+'</div>':field("Animal",animal);
+
  const extra=(p.facts||[]).filter(([k])=>!["國籍","生日","星座","身高","體重","MBTI"].includes(k)).map(([k,v])=>field(k,v)).join("");
  const colorText=profileValue(p,"外觀設定","代表色");
  const colors=[...new Set((colorText.match(/#[\da-fA-F]{6}\b/g)||[]))];
  const shortIntro=String(profileValue(p,"人格特質","簡述")||p.intro||"").split("\n").filter(Boolean).slice(0,3).join("\n");
  const pairTags=[dantae,yeyoung].map(q=>{const height=factValue(q,"身高"),m=String(height).match(/^\s*(\d+(?:\.\d+)?)\s*(.*)$/);return height?'<div class="'+tone(q.tone)+'"><strong>'+esc(q.korean)+'</strong><span class="pair-height">'+esc(m?m[1]:height)+(m?'<small>'+esc(m[2]||"cm")+'</small>':"")+'</span></div>':""}).join("");
- const visual=isCouple?'<div class="mag-pair-hero"><div class="mag-pair-photo">'+art({...p,title:p.chinese||"雙人稿件"})+'</div>'+(pairTags?'<div class="mag-pair-stats compact-pair-stats">'+pairTags+'</div>':"")+'</div>':'<div class="mag-spread"><div class="mag-photo"><div class="mag-photo-back"></div><div class="mag-photo-frame">'+art({...p,title:"個人稿件"})+'</div></div><div class="mag-profile-info">'+(birthday?'<div class="mag-birthday"><span>BIRTHDAY</span><strong>'+esc(birthdayMD(birthday))+'</strong><em>'+esc(zodiacNames[zodiac]||zodiac)+'</em></div>':"")+'<h2>Profile</h2><dl class="mag-facts">'+field("Nationality",factValue(p,"國籍"))+'</dl><div class="mag-stat-row">'+stature("HEIGHT",factValue(p,"身高"),"cm")+stature("WEIGHT",factValue(p,"體重"),"kg")+'</div>'+(mbti?'<div class="mag-mbti"><b>'+esc(mbti)+'</b><span>MBTI</span></div>':"")+'<dl class="mag-facts">'+field("Animal",animal)+extra+'</dl></div></div>';
+ const visual=isCouple?'<div class="mag-pair-hero"><div class="mag-pair-photo">'+art({...p,title:p.chinese||"雙人稿件"})+'</div>'+(pairTags?'<div class="mag-pair-stats compact-pair-stats">'+pairTags+'</div>':"")+'</div>':'<div class="mag-spread"><div class="mag-photo"><div class="mag-photo-back"></div><div class="mag-photo-frame">'+art({...p,title:"個人稿件"})+'</div></div><div class="mag-profile-info">'+(birthday?'<div class="mag-birthday"><span>BIRTHDAY</span><strong>'+esc(birthdayMD(birthday))+'</strong><em>'+esc(zodiacNames[zodiac]||zodiac)+'</em></div>':"")+'<h2>Profile</h2><dl class="mag-facts">'+field("Nationality",factValue(p,"國籍"))+'</dl><div class="mag-stat-row">'+stature("HEIGHT",factValue(p,"身高"),"cm")+stature("WEIGHT",factValue(p,"體重"),"kg")+'</div>'+(mbti?'<div class="mag-mbti"><b>'+esc(mbti)+'</b><span>MBTI</span></div>':"")+'<dl class="mag-facts">'+animalField+extra+'</dl></div></div>';
  const feature=isCouple?(p.intro?'<section class="mag-feature mag-pair-intro"><h2>Relationship.</h2><p>'+profileText(p.intro)+'</p></section>':""):(shortIntro||colorText?'<div class="mag-feature-grid">'+(shortIntro?'<section class="mag-feature"><h2>Personality.</h2><p>'+profileText(shortIntro)+'</p></section>':"")+(colorText?'<section class="mag-colors"><h2>Colors.</h2><div class="mag-swatches">'+colors.map(c=>'<i title="'+c+'" style="--swatch:'+c+'"></i>').join("")+'</div><p>'+profileText(colorText.replace(/#[\da-fA-F]{6}\b/g,"").replace(/\s+/g," ").trim())+'</p></section>':"")+'</div>':"");
  return '<article class="character-manual magazine-profile '+(isCouple?"pair-tone":tone(p.tone))+(p.id==="yeyoung"?" mag-mirrored":"")+'"><div class="manual-nav"><a class="back-link" href="#files"><i class="warm-chevron left" aria-hidden="true"></i> People</a></div>'+name+visual+feature+profileSections(p)+'<nav class="file-footer" aria-label="角色檔案切換">'+left+right+'</nav></article>';
 }
@@ -3872,11 +3887,12 @@ function mountResidenceNY(){
  }
  function second(){
  floor(-125,500,80,136,'tile');line(-125,500,-45,500,'#888078',3);line(-125,500,-125,636,'#888078',3);line(-125,636,-45,636,'#888078',3);for(let y=508;y<636;y+=12)circle(-122,y,2,'#888078');plant(-109,516,10);arm(-113,534);circle(-87,588,15,'#b99c80','#776458');label('私人陽台',-84,621,18);
- base(expanded,()=>{floor(-45,180,90,610);floor(-41,184,417,230);floor(149,134,227,50);line(380,130,380,329);line(380,375,380,420);door(380,375,46,180);line(-45,420,380,420);
+ base(expanded,()=>{floor(-45,180,90,610);floor(-41,184,417,230);floor(149,134,227,50);line(380,130,380,420);line(-45,420,135,420);line(181,420,380,420);door(181,420,46,180);
  floor(-41,184,136,140);rug(-34,189,123,132);bed(-22,194,94,110,'#c9ad73');cabinet(-39,197,15,22);cabinet(76,197,17,22);label('丹泰房間',26,316,22);
- floor(-41,332,136,83);cabinet(-37,336,22,75);cabinet(-10,336,96,20);cabinet(70,392,20,19);label('更衣室',29,379,22);line(-45,328,99,328);line(99,328,99,350);line(99,394,99,420);door(99,350,44,180);
- bath(224,135,152,178,'丹泰衛浴');walls(220,130,160,187,'S',55,44);
- rug(140,187,76,128,'#e4ded3');sofa(145,194,65,37);coffee(148,248,57,27);arm(159,276);label('休閒區',178,324,18);desk(217,345,123);label('書桌／吉他',279,404,19);line(122,358,143,385,'#7b573c',7);circle(142,387,13,'#bc9159','#6e4a32');circle(142,387,5,'#49362a');label('內廊',154,398,18);
+ floor(-41,332,136,83);desk(-32,336,92);line(75,350,86,378,'#7b573c',6);circle(86,382,11,'#bc9159','#6e4a32');circle(86,382,4,'#49362a');label('書桌／吉他',27,407,18);
+ bath(224,135,152,153,'丹泰衛浴');walls(220,130,160,162,'S',55,44);
+ floor(224,342,152,74);walls(220,338,160,82,'W',18,42);cabinet(229,344,142,18);cabinet(352,368,18,42);label('丹泰更衣室',297,391,21);
+ rug(140,187,76,128,'#e4ded3');sofa(145,194,65,37);coffee(148,248,57,27);arm(159,276);label('休閒區',178,324,18);label('內廊',154,398,18);
  floor(-41,479,417,307);walls(-45,475,425,315,'E',145,46);floor(224,479,152,135);line(220,475,220,535);line(220,579,220,618);line(220,618,380,618);door(220,579,44,270);cabinet(229,484,141,23);cabinet(348,511,23,101);label('更衣室',298,566,23);bath(224,670,152,116);walls(220,666,160,124,'N',52,44);
  rug(-14,489,202,162,'#eadfd8');bed(30,503,115,132,'#ba9c94');cabinet(0,505,25,29);cabinet(151,505,25,29);label('熙瑾房間',88,653,26);sofa(-28,682,134,44);coffee(12,737,61,27);arm(122,691);desk(127,749,81);label('梳妝區',165,735,18);label('休閒區',37,774,18);
  floor(525,134,311,50);floor(525,184,416,337);line(520,130,520,525);line(520,525,650,525);line(700,525,945,525);door(650,525,50,270);bath(525,137,165,172,'主衛浴');walls(520,130,174,184,'S',67,44);floor(525,318,165,202);cabinet(529,326,23,184);cabinet(661,326,23,55);cabinet(661,442,23,70);label('主更衣室',622,415,21);line(694,314,694,387);line(694,433,694,525);door(694,433,46,270);rug(722,186,199,192);bed(770,207,125,144,'#c0b4a6');cabinet(734,209,30,33);cabinet(901,209,30,33);label('父母主臥',831,379,26);sofa(729,407,176,44);coffee(787,465,80,32);arm(896,461);label('私人起居區',813,510,21);
@@ -3897,7 +3913,7 @@ function mountResidenceNY(){
  base(top,()=>{floor(239,164,294,222);walls(235,160,300,230,'S',205,47);cabinet(245,172,279,26);cabinet(245,203,25,164);round(293,213,203,72,5,'#eee9e2','#91785f');rect(306,223,54,20,'#b7a093');rect(375,229,74,25,'#d3b498');rect(453,255,30,20,'#a8a3a0');for(let k=0;k<3;k++)stool(324+k*63,294);round(295,310,120,26,3,'#94735c','#69554b');rect(305,315,32,16,'#d8d3c9');arm(336,339);label('媽媽時尚工作室',378,205,25);
  floor(540,164,261,222);walls(535,160,270,230,'S',60,47);cabinet(546,172,248,25);cabinet(770,208,26,130);for(let k=0;k<6;k++){rect(553+k*35,217,22,44,['#e2d5bb','#877466','#eee6db'][k%3]);line(564+k*35,212,564+k*35,220,'#514d49',2)}round(608,289,110,42,5,'#cab6a1');for(let k=0;k<2;k++){circle(580+k*178,314,12,'#eee8df','#7c6a5a');line(580+k*178,326,580+k*178,346,'#8b7765',3)}label('樣衣展示室',669,371,24);line(535,309,535,351,wood,8);door(535,309,42,0);label('露台通道',518,426,22);
  floor(174,471,223,230);walls(170,466,232,239,'E',74,45);cabinet(178,475,215,24);cabinet(178,509,24,178);desk(227,525,125);arm(223,624);arm(327,624);label('共同書房',286,683,25);
- floor(660,470,211,226);walls(655,466,220,234,'W',61,45);lounge(662,475,204,190,'家庭休閒室');floor(662,668,208,27,'tile');label('閱讀／遊戲',765,682,18);floor(406,505,65,91,'tile');toilet(414,511);sink(415,565,40,25);label('客衛',438,558,17);walls(402,500,73,100,'E',32,40);core(3);label('樓梯廳',561,540,22)});
+ floor(660,470,211,226);walls(655,466,220,234,'W',61,45);lounge(662,475,204,190,'家庭休閒室');floor(662,668,208,27,'tile');label('閱讀／遊戲',765,682,18);floor(174,244,57,91,'tile');toilet(183,250);sink(182,302,40,25);label('客衛',203,289,16);walls(170,240,65,100,'S',14,38);core(3);label('樓梯廳',561,540,22)});
  win(260,160,510,160);win(556,160,783,160);line(170,405,170,449,wood,10);door(170,449,44,270);line(875,405,875,449,wood,10);door(875,405,44,90);win(170,485,170,662);win(875,485,875,670);line(170,567,170,616,wood,8);door(170,616,49,270);line(875,560,875,609,wood,8);door(875,560,49,180);label('戶外露台',125,681,20);label('戶外露台',905,722,20)
  }
  const titles=['B1 / 娛樂・車庫','1F / 家庭生活・接待','2F / 私人套房','3F / 創作・休閒'];
@@ -3942,11 +3958,11 @@ function mountResidenceNY(){
  [
  ['家庭廊道',-45,130,990,660,'二樓中央家庭廊道，連接姊弟、父母與客房。'],
  ['丹泰的床區',-45,180,144,148,'按照新格局，床移到原浴室的位置，與新浴室以休閒區分隔。'],
- ['丹泰的更衣室',-45,328,144,92,'保留獨立更衣室，從房內通道直接進入。'],
- ['丹泰的衛浴',220,130,160,187,'浴室移至原床區，入口設在南側，從房內直接進入，不必經過更衣室。'],
+ ['丹泰的更衣室',220,338,160,82,'更衣室位於浴室下方，入口朝左側內廊，衣物收納獨立。'],
+ ['丹泰的衛浴',220,130,160,162,'浴室移至原床區，入口設在南側，從房內直接進入，不必經過更衣室。'],
  ['丹泰休閒區',100,180,120,150,'沙發與小茶几位於床和浴室之間，讓臥室有獨立休息空間。'],
- ['丹泰書桌／吉他',195,317,185,103,'書桌與吉他收納，供丹泰處理自己的事、練琴及休息。'],
- ['丹泰內廊',100,330,95,90,'通往更衣室、休閒區和浴室的房內走道。'],
+ ['丹泰書桌／吉他',-45,328,144,92,'書桌與吉他收納，供丹泰處理自己的事、練琴及休息。'],
+ ['丹泰內廊',100,330,120,90,'通往更衣室、休閒區和浴室的房內走道。'],
  ['熙瑾房間',-45,475,265,315,'阿姐的私人臥室，包含大床、休息沙發及梳妝桌。'],
  ['熙瑾更衣室',220,475,160,143,'阿姐的獨立衣物、包包及配件收納。'],
  ['熙瑾浴室',220,666,160,124,'獨立浴室，與床區保持距離。'],
@@ -3973,7 +3989,7 @@ function mountResidenceNY(){
  ['樣衣展示室',535,160,270,230,'展示服裝樣衣及品牌設計，可從工作室或公共走道進入。'],
  ['共同書房',170,466,232,239,'供家人共同閱讀、工作與討論的書房，保留既有書桌與書櫃。'],
  ['家庭休閒室',655,466,220,234,'全家共用的休閒起居室，可閱讀、玩遊戲及聊天。'],
- ['客衛',402,500,73,100,'三樓的共用洗手間。'],
+ ['客衛',170,240,65,100,'三樓西北角的共用洗手間，從公共走道進入，讓樓梯廳保持寬敞。'],
  ['西側露台門',160,405,28,44,'從三樓公共通道直接通往西側露台。'],
  ['東側露台門',860,405,28,44,'從三樓公共通道直接通往東側露台。'],...sharedCore
  ]
@@ -3987,7 +4003,7 @@ function mountResidenceNY(){
 
 }
 
-function residenceSeoul(){return '<section class="residence-page"><div class="journal-return"><a class="back-link" href="#lifestyle/places"><i class="warm-chevron left" aria-hidden="true"></i> Living spaces</a></div>'+"<div id=\"yu-seoul-duplex\">\n  <style>\n    #yu-seoul-duplex{font-family:system-ui,\"PingFang TC\",sans-serif; color:#442216;background:#fcfaf6;padding:clamp(10px,2.5vw,22px);border:1px solid #d7c7b8}\n    #yu-seoul-duplex *{box-sizing:border-box}\n    #yu-seoul-duplex .head{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin:0 0 14px;padding-bottom:12px;border-bottom:1px solid #b6a497}\n    #yu-seoul-duplex .head strong{font:700 italic 29px/1 Georgia,serif;letter-spacing:-.04em}\n    #yu-seoul-duplex .head span{font-size:12px;color:#795d50;text-align:right}\n    #yu-seoul-duplex .floor-title{padding:9px 12px;background:#f7e9ac;font-size:14px;font-weight:600}\n    #yu-seoul-duplex canvas{display:block;width:100%;height:auto;background:#fffdf9;touch-action:pan-y}\n    #yu-seoul-duplex .switch{display:flex;border-block:1px solid #b6a497;gap:0}\n    #yu-seoul-duplex button{flex:1;border:0;padding:12px 8px;background:transparent;color:#442216;font:700 italic 21px/1.2 Georgia,serif;min-height:44px}\n    #yu-seoul-duplex button[aria-pressed=\"true\"]{background:#442216;color:#feeb9c}\n    #yu-seoul-duplex .details{padding:15px 1px 4px;line-height:1.7;font-size:13px;min-height:90px}\n    #yu-seoul-duplex .details strong{display:block;font-size:16px;margin-bottom:4px}\n    #yu-seoul-duplex .foot{border-top:1px solid #d7c7b8;padding-top:9px;font-size:11px;color:#795d50}\n  </style>\n  <div class=\"head\"><strong>Ollie's Place.</strong><span>柳家・首爾漢南洞<br>雙層住宅</span></div>\n  <div class=\"floor-title\" id=\"ys-floor-title\">12F / 家庭生活與接待</div>\n  <canvas id=\"ys-plan\" width=\"1760\" height=\"1500\" role=\"img\" aria-label=\"柳家韓國雙層住宅一樓家具配置概念圖\"></canvas>\n  <div class=\"switch\" aria-label=\"切換樓層\"><button type=\"button\" data-floor=\"0\" aria-pressed=\"true\">12F</button><button type=\"button\" data-floor=\"1\" aria-pressed=\"false\">13F</button></div>\n  <div class=\"details\" aria-live=\"polite\"><strong id=\"ys-room-title\">家庭生活區</strong><span id=\"ys-room-desc\">挑高客廳、餐廳與中島廚房連成開放大空間。點選平面圖的房間查看設計細節。</span></div>\n  <div class=\"foot\">概念平面圖・非施工圖｜上下樓梯與電梯位置對齊</div>\n</div>\n"+ '</section>';}
+function residenceSeoul(){return '<section class="residence-page"><div class="journal-return"><a class="back-link" href="#lifestyle/places"><i class="warm-chevron left" aria-hidden="true"></i> Living spaces</a></div><header class="editorial-head"><h1>Ollie’s Place.</h1><p>柳家・首爾漢南洞｜雙層住宅</p></header><div id="yu-seoul-duplex"><div class="residence-floor-head"><strong id="ys-floor-title">12F / 家庭生活與接待</strong></div><figure class="residence-plan"><canvas id="ys-plan" width="1760" height="1500" role="img" aria-label="柳家韓國住宅平面圖"></canvas></figure><div class="residence-floors" role="group" aria-label="樓層切換"><button type="button" data-floor="0" aria-pressed="true">12F</button><button type="button" data-floor="1" aria-pressed="false">13F</button></div><div class="residence-floor-note" aria-live="polite"><strong class="residence-room-name" id="ys-room-title">點選任一空間</strong><div id="ys-room-desc">挑高客廳、餐廳與中島廚房連成開放大空間。點選平面圖中的房間／區域，即可查看文字介紹。</div></div></div></section>'}
 function mountResidenceSeoul(){if(!document.getElementById('yu-seoul-duplex'))return;
 
 (()=>{
@@ -4069,9 +4085,9 @@ function upper(){
 }
 function draw(){c.setTransform(S,0,0,S,0,0);rect(0,0,880,750,'#fffdf9');hit=[];level===0?lower():upper();if(selected){c.save();c.setLineDash([6,4]);c.strokeStyle='#85608d';c.lineWidth=3;c.strokeRect(selected.x+3,selected.y+3,selected.w-6,selected.h-6);c.restore()}}
 const title=root.querySelector('#ys-room-title'),desc=root.querySelector('#ys-room-desc');
-function setFloor(i){level=i;selected=null;root.querySelectorAll('[data-floor]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.floor===i)));root.querySelector('#ys-floor-title').textContent=i?'13F / 姊弟私人套房・家庭起居室':'12F / 家庭生活與接待';cv.setAttribute('aria-label','柳家韓國住宅'+(i?'二樓':'一樓')+'家具配置概念圖');title.textContent=i?'私人生活樓層':'家庭生活區';desc.textContent=i?'姊弟套房的大小及格局相近，各自保留獨立更衣室與浴室。點選房間查看細節。':'挑高客廳、餐廳與中島廚房連成開放大空間。點選房間查看細節。';draw()}
+function setFloor(i){level=i;selected=null;root.querySelectorAll('[data-floor]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.floor===i)));root.querySelector('#ys-floor-title').textContent=i?'13F / 姊弟私人套房・家庭起居室':'12F / 家庭生活與接待';cv.setAttribute('aria-label','柳家韓國住宅'+(i?'二樓':'一樓')+'家具配置概念圖');title.textContent='點選任一空間';desc.textContent=(i?'姊弟套房的大小及格局相近，各自保留獨立更衣室與浴室。':'挑高客廳、餐廳與中島廚房連成開放大空間。')+' 點選平面圖中的房間／區域，即可查看文字介紹。';draw()}
 root.querySelectorAll('[data-floor]').forEach(b=>b.addEventListener('click',()=>setFloor(+b.dataset.floor)));
-cv.addEventListener('click',e=>{const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*880/r.width,y=(e.clientY-r.top)*750/r.height;selected=[...hit].reverse().find(a=>x>=a.x&&x<=a.x+a.w&&y>=a.y&&y<=a.y+a.h)||null;if(selected){title.textContent=selected.name;desc.textContent=selected.desc}draw()});
+cv.addEventListener('click',e=>{const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*880/r.width,y=(e.clientY-r.top)*750/r.height;selected=[...hit].reverse().find(a=>x>=a.x&&x<=a.x+a.w&&y>=a.y&&y<=a.y+a.h)||null;if(selected){title.textContent=selected.name;desc.textContent=selected.desc;draw()}else setFloor(level)});
 setFloor(0);
 })();
 
