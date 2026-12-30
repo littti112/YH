@@ -1891,21 +1891,23 @@ dialog.social-dialog{width:min(94vw,560px);max-height:90svh;border:1px solid #c5
 .cocoa-editorial .magazine-profile .profile-editorial-details .file-section[open] summary>span:first-child{background:linear-gradient(transparent 69%,var(--tone) 69% 94%,transparent 94%)}
 .cocoa-editorial .magazine-profile .profile-editorial-details .file-section[open] summary{border-bottom:1px solid #d2c3b8;background:transparent}
 .cocoa-editorial .magazine-profile .profile-editorial-details .file-section summary .expand-mark{color:#78508b}
-.cocoa-editorial .magazine-profile .profile-editorial-details{--detail-heading-tint:#cba1d4;--detail-marker:#a57ab1}
-.cocoa-editorial .magazine-profile.gold .profile-editorial-details{--detail-heading-tint:#feeb9c;--detail-marker:#d8ac4f}
-.cocoa-editorial .magazine-profile.pair-tone .profile-editorial-details{--detail-heading-tint:#f8e9b9;--detail-marker:#b99867}
-.cocoa-editorial .magazine-profile .profile-editorial-details .file-section-body{padding:0 0 10px}
+.cocoa-editorial .magazine-profile .profile-editorial-details{--detail-heading-tint:#e7d2eb}
+.cocoa-editorial .magazine-profile.gold .profile-editorial-details{--detail-heading-tint:#feeb9c}
+.cocoa-editorial .magazine-profile.pair-tone .profile-editorial-details{--detail-heading-tint:#f5e5ae}
+.cocoa-editorial .magazine-profile .profile-editorial-details .file-section-body{padding:0 0 6px}
 .cocoa-editorial .magazine-profile .profile-editorial-details .editorial-detail-row{display:block;min-width:0}
-.cocoa-editorial .magazine-profile .profile-editorial-details .editorial-detail-row+.editorial-detail-row{border-top:0}
-.cocoa-editorial .magazine-profile .profile-editorial-details .file-detail{display:block;min-width:0;padding:16px 2px 21px;border:0}
-.cocoa-editorial .magazine-profile .profile-editorial-details .file-detail h3{position:relative;isolation:isolate;display:block;font:800 clamp(20px,5.4vw,28px)/1.4 "Songti TC","Noto Serif TC","Noto Serif CJK TC",serif;color:#442216;letter-spacing:.02em;margin:0 0 13px;padding:0;border:0}
-.cocoa-editorial .magazine-profile .profile-editorial-details .file-detail h3::after{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:.18em;height:.23em;background:var(--detail-heading-tint)}
+.cocoa-editorial .magazine-profile .profile-editorial-details .editorial-detail-row+.editorial-detail-row{border-top:1px solid #dfd5ce}
+.cocoa-editorial .magazine-profile .profile-editorial-details .file-detail{display:grid;grid-template-columns:minmax(0,26%) minmax(0,1fr);align-items:start;gap:clamp(11px,3.4vw,22px);min-width:0;padding:19px 2px 20px;border:0}
+.cocoa-editorial .magazine-profile .profile-editorial-details .file-detail h3{display:block;min-width:0;font:750 clamp(14px,3.8vw,19px)/1.48 system-ui,sans-serif;color:#442216;letter-spacing:0;margin:0;padding:6px 7px;border:0;background:var(--detail-heading-tint);overflow-wrap:anywhere;word-break:normal}
 .cocoa-editorial .magazine-profile .profile-editorial-details .file-detail h3 span{background:none;padding:0}
-.cocoa-editorial .magazine-profile .profile-editorial-details .file-detail p{font-size:clamp(14px,3.65vw,17px);line-height:1.85;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;color:#442216}
+.cocoa-editorial .magazine-profile .profile-editorial-details .file-detail p{min-width:0;max-width:100%;font-size:clamp(14px,3.65vw,17px);line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;color:#442216}
 .cocoa-editorial .magazine-profile .profile-editorial-details .detail-text-line{display:block;min-width:0}
-.cocoa-editorial .magazine-profile .profile-editorial-details .detail-blank{min-height:.8em}
-.cocoa-editorial .magazine-profile .profile-editorial-details .detail-bullet{position:relative;padding-left:15px;margin-top:3px}
-.cocoa-editorial .magazine-profile .profile-editorial-details .detail-bullet::before{content:"";position:absolute;left:0;top:.43em;width:5px;height:.95em;background:var(--detail-marker)}
+.cocoa-editorial .magazine-profile .profile-editorial-details .detail-paragraph:not(:first-child){margin-top:.60em}
+.cocoa-editorial .magazine-profile .profile-editorial-details .detail-blank{min-height:.65em}
+@media(max-width:350px){
+ .cocoa-editorial .magazine-profile .profile-editorial-details .file-detail{grid-template-columns:minmax(0,27%) minmax(0,1fr);gap:9px;padding-inline:0}
+ .cocoa-editorial .magazine-profile .profile-editorial-details .file-detail h3{font-size:13px;padding:5px 4px}
+}
 .cocoa-editorial .magazine-profile .profile-editorial-details .detail-color .hex-value{display:inline-flex;align-items:center;flex-wrap:nowrap;white-space:nowrap;max-width:100%;font-size:.95em}
 .cocoa-editorial .magazine-profile .file-footer{margin-top:21px;padding:8px 0 2px;border-top:1px solid #b9a69b;gap:10px}
 .cocoa-editorial .magazine-profile .file-footer .file-jump{border:0;border-radius:0;background:transparent;box-shadow:none;padding:10px 3px;min-height:44px;color:#442216;font-size:14px;font-weight:700;gap:10px}
@@ -3123,7 +3125,7 @@ function annotatedStory(record){
  return el.innerHTML;
 }
 const profileSectionNames={"外觀設定":"Appearance","人格特質":"Personality","家庭背景":"Background","互動相處":"Interactions","其他":"Little details","兩人關係":"Relationship","感情發展":"Their story","稱呼方式":"Nicknames"};
-// Display leading list dashes as editorial markers without changing stored text.
+// Present list entries as clean editorial paragraphs, leaving stored text intact.
 function profileDetailText(value,notes,style){
  const raw=String(value??""),html=annotatedText(raw,notes,style);
  // A multiline annotation must stay intact as a single clickable target.
@@ -3134,10 +3136,10 @@ function profileDetailText(value,notes,style){
   // Recognise punctuation used as a bullet, not negative numbers or hyphenated words.
   const prefix=line.match(/^[ \t\u3000]*(?:[-–—－−]+[ \t\u3000]+|[-–—－−]+(?=[\u2E80-\u9FFF\uAC00-\uD7AF]))/)?.[0];
   const marked=prefix&&rendered[i].startsWith(prefix);
-  return '<span class="detail-text-line'+(marked?' detail-bullet':'')+(line.trim()?'':' detail-blank')+'">'+(marked?rendered[i].slice(prefix.length):rendered[i])+'</span>';
+  return '<span class="detail-text-line'+(marked?' detail-paragraph':'')+(line.trim()?'':' detail-blank')+'">'+(marked?rendered[i].slice(prefix.length):rendered[i])+'</span>';
  }).join("");
 }
-// All profile fields share one editorial column, regardless of text length.
+// Consistent heading column and prose column on every detail row.
 function profileDetailRows(items,p,section){
  const style=p.id==="dantae"?"gold":p.id==="yeyoung"?"purple":"pair";
  const notes=visibleNotes(p);
