@@ -2027,6 +2027,56 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .story-reader,.story-reader.reader-regular{--reading-size:var(--yh-body-size)}
 .story-reader .story-text{font-size:var(--reading-size);line-height:1.85}
 
+/* Warm days: mixed editorial layouts, shared typography and two-character colour system. */
+.cocoa-editorial .magazine-profile .profile-editorial-details{--ed-accent:#cba1d4;--ed-pale:#f1e8f3;--ed-ink:#442216}
+.cocoa-editorial .magazine-profile.gold .profile-editorial-details{--ed-accent:#dfba60;--ed-pale:#fcf4d6}
+.cocoa-editorial .magazine-profile.pair-tone .profile-editorial-details{--ed-accent:#dfba60;--ed-pale:#fcf4d6}
+.cocoa-editorial .magazine-profile .profile-editorial-details .file-section-body{padding:8px 0 14px}
+.cocoa-editorial .magazine-profile .profile-editorial-details .editorial-detail-row{padding:13px 0}
+.cocoa-editorial .magazine-profile .profile-editorial-details .editorial-detail-row+.editorial-detail-row{border-color:#ddd4ce}
+.cocoa-editorial .magazine-profile .profile-editorial-details .file-detail{display:block;padding:0;min-width:0;overflow-wrap:anywhere}
+.cocoa-editorial .magazine-profile .profile-editorial-details .file-detail h3{font:750 var(--yh-subheading-size)/1.45 system-ui,sans-serif;background:none;padding:0;margin:0 0 7px;color:var(--ed-ink)}
+.cocoa-editorial .magazine-profile .profile-editorial-details .file-detail h3 span{background:none;padding:0}
+.cocoa-editorial .magazine-profile .profile-editorial-details .file-detail p{font-size:var(--yh-body-size);line-height:1.8;font-weight:400}
+.cocoa-editorial .magazine-profile .profile-editorial-details .detail-paragraph:not(:first-child){margin-top:.65em}
+.cocoa-editorial .magazine-profile .profile-editorial-details .ed-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0}
+.cocoa-editorial .magazine-profile .profile-editorial-details .ed-grid>.file-detail:first-child{padding-right:14px}
+.cocoa-editorial .magazine-profile .profile-editorial-details .ed-grid>.file-detail+ .file-detail{border-left:1px solid #ddd4ce;padding-left:14px}
+.cocoa-editorial .magazine-profile .profile-editorial-details .ed-grid h3{margin-bottom:9px}
+.cocoa-editorial .magazine-profile .profile-editorial-details .ed-likes h3::after,.cocoa-editorial .magazine-profile .profile-editorial-details .ed-pair-grid h3::after{content:"";display:block;width:25px;height:3px;background:var(--ed-accent);margin-top:5px}
+.cocoa-editorial .magazine-profile .profile-editorial-details .ed-pair-grid .ed-purple h3::after{background:#cba1d4}
+.cocoa-editorial .magazine-profile .profile-editorial-details .file-detail.ed-feature{padding:15px;background:var(--ed-pale)}
+.cocoa-editorial .magazine-profile .profile-editorial-details .ed-hair-layout{display:grid;grid-template-columns:minmax(0,35%) minmax(0,1fr);gap:14px;align-items:start}
+.cocoa-editorial .magazine-profile .profile-editorial-details .ed-hair-photo{margin:0;min-width:0}
+.cocoa-editorial .magazine-profile .profile-editorial-details .ed-hair-photo img{display:block;width:100%;height:auto;max-height:170px;object-fit:contain;background:white}
+.cocoa-editorial .magazine-profile .profile-editorial-details .ed-hair-photo figcaption{font-size:var(--yh-caption-size);color:#725950;margin-top:4px;overflow-wrap:anywhere}
+.cocoa-editorial .magazine-profile .profile-editorial-details .file-detail.ed-eye{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;padding:11px 13px;background:var(--ed-pale)}
+.cocoa-editorial .magazine-profile .profile-editorial-details .file-detail.ed-eye h3{margin:0;flex:none}
+.cocoa-editorial .magazine-profile .profile-editorial-details .file-detail.ed-eye p{flex:1 1 150px}
+.cocoa-editorial .magazine-profile .profile-editorial-details .file-detail.ed-family{border-left:3px solid var(--ed-accent);padding-left:13px}
+.cocoa-editorial .magazine-profile .profile-editorial-details .file-detail.ed-place{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding:10px 12px;background:var(--ed-pale)}
+.cocoa-editorial .magazine-profile .profile-editorial-details .file-detail.ed-place h3{margin:0}
+.cocoa-editorial .magazine-profile .profile-editorial-details .file-detail.ed-palette h3::after{content:"";display:block;width:25px;height:3px;background:var(--ed-accent);margin-top:5px}
+.cocoa-editorial .magazine-profile.pair-tone .mag-pair-intro{padding:15px 0 15px 14px;border-left:4px solid #dfba60;border-right:4px solid #cba1d4;border-block:1px solid #d1bfb4;margin:18px 0;background:#faf7f2}
+.cocoa-editorial .magazine-profile.pair-tone .mag-pair-intro p{padding-right:14px}
+.cocoa-editorial .magazine-profile .profile-editorial-details .file-detail.ed-pair-feature{padding:14px;background:#f7edce;border-right:5px solid #cba1d4}
+.cocoa-editorial .magazine-profile .profile-editorial-details .file-detail.ed-contrast h3::after{content:"";display:block;width:48px;height:3px;background:linear-gradient(90deg,#dfba60 50%,#cba1d4 50%);margin-top:5px}
+.cocoa-editorial .magazine-profile .profile-editorial-details .ed-timeline{position:relative;margin-left:6px;padding:12px 0 13px 18px;border-left:1px solid #bdaaa0;border-top:0!important}
+.cocoa-editorial .magazine-profile .profile-editorial-details .ed-timeline::before{content:"";position:absolute;left:-5px;top:17px;width:9px;height:9px;background:#feeb9c;border:1px solid #a88d81;border-radius:50%;box-sizing:border-box}
+.cocoa-editorial .magazine-profile .profile-editorial-details .ed-timeline:nth-child(even)::before{background:#cba1d4}
+.cocoa-editorial .magazine-profile .profile-editorial-details .ed-nicknames{gap:8px}
+.cocoa-editorial .magazine-profile .profile-editorial-details .ed-nicknames>.file-detail,.cocoa-editorial .magazine-profile .profile-editorial-details .file-detail.ed-nickname{padding:13px;border:0}
+.cocoa-editorial .magazine-profile .profile-editorial-details .ed-nicknames>.file-detail.ed-yellow,.cocoa-editorial .magazine-profile .profile-editorial-details .file-detail.ed-nickname.ed-yellow{background:#fcf1c7}
+.cocoa-editorial .magazine-profile .profile-editorial-details .ed-nicknames>.file-detail.ed-purple{background:#f0e3f3}
+.cocoa-editorial .magazine-profile.pair-tone .compact-pair-stats{transform:none;gap:4px}
+.cocoa-editorial .magazine-profile.pair-tone .compact-pair-stats>div{border:0;padding:7px 10px;border-bottom:2px solid #dfba60}
+.cocoa-editorial .magazine-profile.pair-tone .compact-pair-stats>div.purple{border-bottom-color:#a879b4}
+@media(max-width:350px){
+ .cocoa-editorial .magazine-profile .profile-editorial-details .ed-grid>.file-detail:first-child{padding-right:9px}
+ .cocoa-editorial .magazine-profile .profile-editorial-details .ed-grid>.file-detail+.file-detail{padding-left:9px}
+ .cocoa-editorial .magazine-profile .profile-editorial-details .ed-nicknames>.file-detail{padding:10px}
+}
+
 </style></head>
 <body><main class="desktop">
 <div class="archive-folder-scene" hidden aria-hidden="true">
@@ -3187,14 +3237,51 @@ function profileDetailText(value,notes,style){
   return '<span class="detail-text-line'+(marked?' detail-paragraph':'')+(line.trim()?'':' detail-blank')+'">'+(marked?rendered[i].slice(prefix.length):rendered[i])+'</span>';
  }).join("");
 }
-// Consistent heading column and prose column on every detail row.
+// Editorial compositions are chosen from actual field labels; unknown/custom fields remain visible.
 function profileDetailRows(items,p,section){
- const style=p.id==="dantae"?"gold":p.id==="yeyoung"?"purple":"pair";
- const notes=visibleNotes(p);
- return items.map(([label,value])=>'<div class="editorial-detail-row detail-single"><section class="file-detail'+(/色|眼睛|瞳孔/.test(String(label))?' detail-color':'')+'"><h3><span>'+esc(label)+'</span></h3><p>'+profileDetailText(value,notes.filter(n=>n.section===section&&n.field===label),style)+'</p></section></div>').join("");
+ const style=p.id==="dantae"?"gold":p.id==="yeyoung"?"purple":"pair",notes=visibleNotes(p);
+ const card=([label,value],cls="")=>'<section class="file-detail '+cls+(/色|眼睛|瞳孔/.test(String(label))?' detail-color':'')+'"><h3><span>'+esc(label)+'</span></h3><p>'+profileDetailText(value,notes.filter(n=>n.section===section&&n.field===label),style)+'</p></section>';
+ const row=(content,cls="")=>'<div class="editorial-detail-row '+cls+'">'+content+'</div>';
+ const short=(item,limit=110)=>item&&String(item[1]??"").length<=limit;
+ let out="";
+ for(let i=0;i<items.length;i++){
+  const item=items[i],next=items[i+1],label=String(item[0]),nextLabel=String(next?.[0]??"");
+  if(section==="外觀設定"){
+   if(/髮型.*髮色|^髮型$/.test(label)){
+    const hair=(D.refGuide?.styling?.[p.id]?.hair||[]).find(x=>x.image);
+    const figure=hair?'<figure class="ed-hair-photo"><img draggable="false" src="'+path(hair.image)+'" alt="'+esc(hair.title||label)+'">'+(hair.credit?'<figcaption>© '+esc(hair.credit)+'</figcaption>':"")+'</figure>':"";
+    out+=row(figure+card(item,"ed-hair"),figure?"ed-hair-layout":"");continue;
+   }
+   if(/瞳色|眼睛顏色/.test(label)){out+=row(card(item,"ed-eye"));continue}
+   if(/身形|身材/.test(label)&&/五官/.test(nextLabel)&&short(item,85)&&short(next,85)){out+=row(card(item)+card(next),"ed-grid");i++;continue}
+   if(/代表色/.test(label)){out+=row(card(item,"ed-palette"));continue}
+  }
+  if(section==="人格特質"){
+   if(label==="簡述"){out+=row(card(item,"ed-feature"));continue}
+   if(/喜歡|喜愛/.test(label)&&/厭惡|不喜歡|討厭/.test(nextLabel)&&short(item)&&short(next)){out+=row(card(item)+card(next),"ed-grid ed-likes");i++;continue}
+  }
+  if(section==="家庭背景"){
+   if(/家庭狀況/.test(label)){out+=row(card(item,"ed-family"));continue}
+   if(/出生地/.test(label)){out+=row(card(item,"ed-place"));continue}
+   if(/成長環境/.test(label)){out+=row(card(item,"ed-growth"));continue}
+  }
+  if(section==="感情發展"){out+=row(card(item),"ed-timeline");continue}
+  if(section==="稱呼方式"&&p.id==="couple"){
+   if(next){out+=row(card(item,"ed-nickname ed-yellow")+card(next,"ed-nickname ed-purple"),"ed-grid ed-nicknames");i++}
+   else out+=row(card(item,"ed-nickname ed-yellow"));continue;
+  }
+  if(section==="兩人關係"&&p.id==="couple"){
+   if(label==="定位"){out+=row(card(item,"ed-pair-feature"));continue}
+   if(/[｜|]/.test(label)){out+=row(card(item,"ed-contrast"));continue}
+   if(!/身高|年齡/.test(label)&&next&&!/[｜|]|身高|年齡/.test(nextLabel)&&short(item,90)&&short(next,90)){out+=row(card(item,"ed-yellow")+card(next,"ed-purple"),"ed-grid ed-pair-grid");i++;continue}
+  }
+  if((section==="互動相處"||section==="其他")&&short(item,100)&&short(next,100)){out+=row(card(item)+card(next),"ed-grid");i++;continue}
+  out+=row(card(item));
+ }
+ return out;
 }
 function profileSections(p){
- return '<div class="file-accordion profile-editorial-details"><div class="file-section-controls" role="group" aria-label="全部設定欄位"><button type="button" data-file-toggle="open">全部展開 <span aria-hidden="true">＋</span></button><button type="button" data-file-toggle="close">全部收起 <span aria-hidden="true">−</span></button></div>'+p.sections.map(section=>'<details class="file-section"><summary><span>'+esc(profileSectionNames[section.title]||section.title)+'</span><span class="expand-mark" aria-hidden="true"></span></summary><div class="file-section-body">'+profileDetailRows(section.items,p,section.title)+'</div></details>').join("")+'</div>';
+ return '<div class="file-accordion profile-editorial-details"><div class="file-section-controls" role="group" aria-label="全部設定欄位"><button type="button" data-file-toggle="open">全部展開 <span aria-hidden="true">＋</span></button><button type="button" data-file-toggle="close">全部收起 <span aria-hidden="true">−</span></button></div>'+p.sections.map((section,i)=>'<details class="file-section"'+(i===0?' open':'')+'><summary><span>'+esc(profileSectionNames[section.title]||section.title)+'</span><span class="expand-mark" aria-hidden="true"></span></summary><div class="file-section-body">'+profileDetailRows(section.items,p,section.title)+'</div></details>').join("")+'</div>';
 }
 function displayEnglish(p){const name=String(p.name||"").trim();return name?name.replace(/\b[A-Z]+\b/g,t=>t[0]+t.slice(1).toLowerCase()):p.id==="dantae"?"Yu Dantae":p.id==="yeyoung"?"Han Yeyoung":"Yu & Han";}
 function factValue(p,k){return (p.facts||[]).find(([label])=>label===k)?.[1]||"";}
@@ -3216,7 +3303,7 @@ function profile(p){
  const shortIntro=String(profileValue(p,"人格特質","簡述")||p.intro||"").split("\n").filter(Boolean).slice(0,3).join("\n");
  const pairTags=[dantae,yeyoung].map(q=>{const height=factValue(q,"身高"),m=String(height).match(/^\s*(\d+(?:\.\d+)?)\s*(.*)$/);return height?'<div class="'+tone(q.tone)+'"><strong>'+esc(q.korean)+'</strong><span class="pair-height">'+esc(m?m[1]:height)+(m?'<small>'+esc(m[2]||"cm")+'</small>':"")+'</span></div>':""}).join("");
  const visual=isCouple?'<div class="mag-pair-hero"><div class="mag-pair-photo">'+art({...p,title:p.chinese||"雙人稿件"})+'</div>'+(pairTags?'<div class="mag-pair-stats compact-pair-stats">'+pairTags+'</div>':"")+'</div>':'<div class="mag-spread"><div class="mag-photo"><div class="mag-photo-back"></div><div class="mag-photo-frame">'+art({...p,title:"個人稿件"})+'</div></div><div class="mag-profile-info">'+(birthday?'<div class="mag-birthday"><span>BIRTHDAY</span><strong>'+esc(birthdayMD(birthday))+'</strong><em>'+esc(zodiacNames[zodiac]||zodiac)+'</em></div>':"")+'<h2>Profile</h2><dl class="mag-facts">'+field("Nationality",factValue(p,"國籍"))+'</dl><div class="mag-stat-row">'+stature("HEIGHT",factValue(p,"身高"),"cm")+stature("WEIGHT",factValue(p,"體重"),"kg")+'</div>'+(mbti?'<div class="mag-mbti"><b>'+esc(mbti)+'</b><span>MBTI</span></div>':"")+'<dl class="mag-facts">'+field("Animal",animal)+extra+'</dl></div></div>';
- const feature=isCouple?(p.intro?'<section class="mag-feature"><h2>Relationship.</h2><p>'+profileText(p.intro)+'</p></section>':""):(shortIntro||colorText?'<div class="mag-feature-grid">'+(shortIntro?'<section class="mag-feature"><h2>Personality.</h2><p>'+profileText(shortIntro)+'</p></section>':"")+(colorText?'<section class="mag-colors"><h2>Colors.</h2><div class="mag-swatches">'+colors.map(c=>'<i title="'+c+'" style="--swatch:'+c+'"></i>').join("")+'</div><p>'+profileText(colorText.replace(/#[\da-fA-F]{6}\b/g,"").replace(/\s+/g," ").trim())+'</p></section>':"")+'</div>':"");
+ const feature=isCouple?(p.intro?'<section class="mag-feature mag-pair-intro"><h2>Relationship.</h2><p>'+profileText(p.intro)+'</p></section>':""):(shortIntro||colorText?'<div class="mag-feature-grid">'+(shortIntro?'<section class="mag-feature"><h2>Personality.</h2><p>'+profileText(shortIntro)+'</p></section>':"")+(colorText?'<section class="mag-colors"><h2>Colors.</h2><div class="mag-swatches">'+colors.map(c=>'<i title="'+c+'" style="--swatch:'+c+'"></i>').join("")+'</div><p>'+profileText(colorText.replace(/#[\da-fA-F]{6}\b/g,"").replace(/\s+/g," ").trim())+'</p></section>':"")+'</div>':"");
  return '<article class="character-manual magazine-profile '+(isCouple?"pair-tone":tone(p.tone))+(p.id==="yeyoung"?" mag-mirrored":"")+'"><div class="manual-nav"><a class="back-link" href="#files"><i class="warm-chevron left" aria-hidden="true"></i> People</a></div>'+name+visual+feature+profileSections(p)+'<nav class="file-footer" aria-label="角色檔案切換">'+left+right+'</nav></article>';
 }
 const storyCats=[["all","ALL"],["couple","柳韓"],["dantae","丹泰"],["yeyoung","奕煐"],["hanhwan","韓煥"],["aoliu","奧柳"],["other","其他"]];
