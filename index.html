@@ -2475,13 +2475,73 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 
 /* Move the original daily/chat cards together to the first full-width Lifestyle row. */
 .cocoa-editorial .lifestyle-grid>.lifestyle-daily-entries{grid-column:1/-1;margin:0 0 10px;min-width:0}
+
+/* R10 — Homepage masthead only. Folder entrance and all other pages retain their original layout. */
+.warm-mast-art{display:none}
+.desktop.archive-full .window.cocoa-editorial.warm-home .magazine-masthead{
+ justify-content:center;gap:clamp(12px,3.5vw,24px);border-bottom:0;isolation:isolate;
+}
+.desktop.archive-full .window.cocoa-editorial.warm-home .magazine-masthead::before{
+ content:"";position:absolute;pointer-events:none;left:50%;top:calc(50% + env(safe-area-inset-top,0px)/2);
+ width:clamp(258px,67%,540px);max-width:calc(100% - 28px);height:34px;
+ transform:translate(-50%,-50%);border:1px solid currentColor;border-radius:999px;box-sizing:border-box;z-index:-1;
+}
+.desktop.archive-full .window.cocoa-editorial.warm-home .magazine-masthead .brand{
+ font-size:clamp(12px,3.15vw,17px);position:relative;flex:none;letter-spacing:-.045em;
+}
+.desktop.archive-full .window.cocoa-editorial.warm-home .magazine-masthead .brand::after{
+ content:"·";position:absolute;left:calc(100% + clamp(5px,1.4vw,10px));top:0;color:inherit;
+}
+.desktop.archive-full .window.cocoa-editorial.warm-home .magazine-masthead .warm-date{
+ font-size:clamp(10px,2.65vw,15px);margin-left:0;letter-spacing:.025em;
+}
+.desktop.archive-full .window.cocoa-editorial.warm-home .warm-mast{
+ padding:clamp(8px,2.5vw,22px) clamp(16px,4vw,34px) clamp(18px,4vw,30px);text-align:left;
+}
+.desktop.archive-full .window.cocoa-editorial.warm-home .warm-mast>h1,
+.desktop.archive-full .window.cocoa-editorial.warm-home .warm-mast>p{display:none}
+.desktop.archive-full .window.cocoa-editorial.warm-home .warm-mast-art{
+ display:block;container-type:inline-size;color:var(--ink);padding:clamp(4px,1vw,12px) 0 0;
+ /* Near-invisible, neutral ink grain; existing page background and palette remain unchanged. */
+ background-image:radial-gradient(circle at 2px 3px,rgba(68,34,22,.023) .45px,transparent .7px),radial-gradient(circle at 4px 2px,rgba(68,34,22,.018) .36px,transparent .68px);
+ background-size:7px 11px,11px 13px;
+}
+.mast-art-composition{position:relative;min-width:0}
+.desktop.archive-full .window.cocoa-editorial.warm-home .warm-mast-art h1{
+ margin:0;display:flex;flex-direction:column;font:900 italic clamp(56px,20.5vw,190px)/.94 Georgia,"Times New Roman",serif;
+ font-size:clamp(48px,23cqw,190px);letter-spacing:-.075em;padding:0 4% 0 0;
+}
+.desktop.archive-full .window.cocoa-editorial.warm-home .warm-mast-art h1 span{display:block;white-space:nowrap}
+.mast-art-warm{text-align:center;padding-right:7%}
+.mast-art-days{text-align:right;padding-right:5%;margin-top:.06em;padding-bottom:.08em}
+.mast-art-spark{
+ position:absolute;right:8%;top:5%;font:500 clamp(22px,7.2vw,57px)/1 Georgia,serif;color:var(--purple);
+ font-size:clamp(19px,7.4cqw,57px);pointer-events:none;
+}
+.mast-art-subtitle{
+ position:absolute;left:3.5%;bottom:17%;max-width:32%;padding:3px 0 3px clamp(7px,2cqw,15px);
+ border-left:clamp(3px,1cqw,7px) solid var(--gold);display:flex;flex-direction:column;gap:clamp(4px,1.6cqw,13px);
+ font:500 clamp(10px,3vw,20px)/1.35 system-ui,"Noto Sans TC",sans-serif;
+ font-size:clamp(10px,3.1cqw,20px);letter-spacing:0;text-align:left;
+}
+.mast-art-subtitle strong{font-weight:800}
+.mast-art-subtitle span{font-weight:650;white-space:nowrap}
+.mast-art-copy{
+ margin:clamp(10px,3cqw,24px) 3.5% 0;padding-top:clamp(8px,2.2cqw,18px);border-top:1px solid #b19a91;
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;
+ font:500 clamp(10px,2.85vw,19px)/1.4 system-ui,"Noto Sans TC",sans-serif;
+ font-size:clamp(10px,2.85cqw,19px);letter-spacing:0;
+}
+.mast-art-copy>div{display:flex;flex-direction:column;min-width:0}
+.mast-art-copy strong{font-weight:750}.mast-art-copy>div:last-child{text-align:right}
+
 </style></head>
 <body><main class="desktop">
 <div class="archive-folder-scene" hidden aria-hidden="true">
  <div class="archive-folder-back"><span class="archive-folder-tab">YH.</span></div>
  <div class="archive-back-paper archive-paper-yellow"></div><div class="archive-back-paper archive-paper-purple"></div>
 </div>
-<div class="archive-sheet"><section class="window" aria-label="유한𖤐따뜻따뜻"><header class="toolbar magazine-masthead"><a class="brand" href="#cover" aria-label="유한 𖤐 따뜻따뜻">유한 <svg class="brand-star" aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M12 2.5 17.9 20.7 2.5 9.45 21.5 9.45 6.1 20.7Z"/></svg> 따뜻따뜻</a><a class="warm-date" href="#cover" aria-label="返回檔案夾首頁">03.21 ♡ 11.27</a></header><section id="warmMast" class="warm-mast" hidden><h1>Warm <span>days.</span></h1><p>유단태 &amp; 한예영</p></section><nav id="tabs" aria-label="分頁" hidden></nav><section id="content" class="content" aria-live="polite"></section></section><footer class="desktop-footer"><span>YH © 따뜻따뜻</span><a id="adminEntry" hidden href="#admin">管理後台</a><span>유단태 ♡ 한예영</span></footer></div>
+<div class="archive-sheet"><section class="window" aria-label="유한𖤐따뜻따뜻"><header class="toolbar magazine-masthead"><a class="brand" href="#cover" aria-label="유한 𖤐 따뜻따뜻">유한 <svg class="brand-star" aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M12 2.5 17.9 20.7 2.5 9.45 21.5 9.45 6.1 20.7Z"/></svg> 따뜻따뜻</a><a class="warm-date" href="#cover" aria-label="返回檔案夾首頁">03.21 ♡ 11.27</a></header><section id="warmMast" class="warm-mast" hidden><h1>Warm <span>days.</span></h1><p>유단태 &amp; 한예영</p><div class="warm-mast-art"><div class="mast-art-composition"><h1 aria-label="Warm days."><span class="mast-art-warm">Warm</span><span class="mast-art-days">days.</span></h1><span class="mast-art-spark" aria-hidden="true">✦</span><div class="mast-art-subtitle"><strong>OUR LITTLE<br>WORLD.</strong><span lang="ko">우리라는 계절</span></div></div><div class="mast-art-copy"><div lang="en"><strong>LITTLE MOMENTS,</strong><span>MEANINGFUL MEMORIES.</span></div><div lang="ko"><strong>사소한 순간들이 모여</strong><span>우리의 계절이 된다.</span></div></div></div></section><nav id="tabs" aria-label="分頁" hidden></nav><section id="content" class="content" aria-live="polite"></section></section><footer class="desktop-footer"><span>YH © 따뜻따뜻</span><a id="adminEntry" hidden href="#admin">管理後台</a><span>유단태 ♡ 한예영</span></footer></div>
 <div class="archive-folder-front" hidden aria-hidden="true">
  <div class="archive-paperclip"></div>
  <div class="archive-pocket"><div class="archive-label"><span aria-hidden="true">✦</span><div><strong>Warm days.</strong><small>유단태 &amp; 한예영</small></div></div><div class="archive-seal"><span class="warm-paw" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></span><span>YH ♡</span></div></div>
@@ -3745,7 +3805,7 @@ const YHAdmin=(()=>{
  const sorting=sortState?.g===g;
  const sortButton=sortableGroup(g)&&!sorting&&!(selection?.g===g&&!origin)?'<button type="button" data-yh-sort-start '+(saving||YHCloud.busy?'disabled':'')+'>調整排序</button>':"";
  const feedback=sortableGroup(g)&&sortFeedback?'<p class="admin-sort-saved" role="status">'+e(sortFeedback)+'</p>':"";
- return '<article class="admin-page"><div class="admin-title"><div><h1>YH 管理後台</h1><p>雲端管理 · 私人草稿 <small>版本 2026.12.31-r9</small></p></div><a href="#files">返回網站 ↗</a></div>'+(sorting?'<p class="admin-hint">先儲存排序，再發布網站。</p>':YHCloud.controls())+'<div class="admin-layout">'+nav+'<div class="admin-main">'+(!g?dashboard:'<div class="admin-section-title"><h2>'+e(title(g))+'</h2><div class="admin-title-actions">'+sortButton+(!sorting&&["homeQQ","stories","timeline","daily","album","outfits","refstyles","socialPosts","inbox"].includes(g)?'<button data-yh-action="add">＋ 新增</button>':"")+'</div></div>'+feedback+(sorting?sortPanel():g==="commissions"?commissionList():selection?.g===g&&!origin?editor():(g==="album"?batchForm():g==="homeQQ"?qqBatchForm():"")+recordCards(g)))+'</div></div><p class="admin-status" role="status">'+e(notice)+'</p>'+(g==="album"?albumDeleteFeedbackView():"")+'</article>';
+ return '<article class="admin-page"><div class="admin-title"><div><h1>YH 管理後台</h1><p>雲端管理 · 私人草稿 <small>版本 2026.12.31-r10</small></p></div><a href="#files">返回網站 ↗</a></div>'+(sorting?'<p class="admin-hint">先儲存排序，再發布網站。</p>':YHCloud.controls())+'<div class="admin-layout">'+nav+'<div class="admin-main">'+(!g?dashboard:'<div class="admin-section-title"><h2>'+e(title(g))+'</h2><div class="admin-title-actions">'+sortButton+(!sorting&&["homeQQ","stories","timeline","daily","album","outfits","refstyles","socialPosts","inbox"].includes(g)?'<button data-yh-action="add">＋ 新增</button>':"")+'</div></div>'+feedback+(sorting?sortPanel():g==="commissions"?commissionList():selection?.g===g&&!origin?editor():(g==="album"?batchForm():g==="homeQQ"?qqBatchForm():"")+recordCards(g)))+'</div></div><p class="admin-status" role="status">'+e(notice)+'</p>'+(g==="album"?albumDeleteFeedbackView():"")+'</article>';
  }
  function template(g){const id=uid();if(g==="homeQQ")return {id,title:"QQ 人 "+((window.YH_DATA.homeQQ||[]).length+1),image:""};if(g==="stories")return {id,collection:"couple",title:"",date:"",place:"",time:"",summary:"",body:""};if(g==="inbox")return {id,title:"",date:"",time:"",messages:[newMessage()],hidden:false};if(g==="socialPosts")return {id,category:"dantae",kind:"post",title:"",date:"",image:"",variants:[],artist:"",likes:"",body:"",translation:"",commentThreads:[],order:100,hidden:false};if(g==="album")return {id,title:"",category:"雙人",artist:"",artistUrl:"",date:"",image:"",variants:[],ratio:"4/5",tone:"cream",order:100,note:"",placeholder:false,hidden:false};if(g==="outfits")return {id,title:"",category:"柳丹泰",source:"委託",artist:"",sourceUrl:"",image:"",tone:"gold",order:100,note:"",placeholder:false,hidden:false};if(g==="timeline")return {id,title:"",category:"couple",date:"2023-01-01",end:"",chapter:"",place:"",body:""};if(g==="refstyles")return {id,title:"",image:"",credit:"",sourceUrl:"",note:""};return {id,title:"",date:"",place:"",time:"",summary:"",body:""}}
  function add(g){sortFeedback="";let p=[g];if(g==="refstyles"){const person=prompt("新增給誰？輸入 1 丹泰／2 奕煐","1");if(!["1","2"].includes(person))return;const kind=prompt("輸入 1 服裝／2 髮型","1");if(!["1","2"].includes(kind))return;p=["refGuide","styling",person==="1"?"dantae":"yeyoung",kind==="1"?"outfits":"hair"]}const a=get(window.YH_DATA,p);selection=desc(g,a.length,[...p,a.length],"新增"+title(g));draft=template(g);origin="";notice="";preview=false;render()}
