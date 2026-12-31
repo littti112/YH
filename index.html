@@ -2476,42 +2476,42 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 /* Move the original daily/chat cards together to the first full-width Lifestyle row. */
 .cocoa-editorial .lifestyle-grid>.lifestyle-daily-entries{grid-column:1/-1;margin:0 0 10px;min-width:0}
 
-/* R10 — Homepage masthead only. Folder entrance and all other pages retain their original layout. */
+/* R12 — Shared homepage masthead, both inside the folder and after opening. */
 .warm-mast-art{display:none}
-.desktop.archive-full .window.cocoa-editorial.warm-home .magazine-masthead{
+.desktop:is(.archive-entry,.archive-full) .window.cocoa-editorial.warm-home .magazine-masthead{
  justify-content:center;gap:clamp(12px,3.5vw,24px);border-bottom:0;isolation:isolate;
 }
-.desktop.archive-full .window.cocoa-editorial.warm-home .magazine-masthead::before{
+.desktop:is(.archive-entry,.archive-full) .window.cocoa-editorial.warm-home .magazine-masthead::before{
  content:"";position:absolute;pointer-events:none;left:50%;top:calc(50% + env(safe-area-inset-top,0px)/2);
  width:clamp(258px,67%,540px);max-width:calc(100% - 28px);height:34px;
  transform:translate(-50%,-50%);border:1px solid currentColor;border-radius:999px;box-sizing:border-box;z-index:-1;
 }
-.desktop.archive-full .window.cocoa-editorial.warm-home .magazine-masthead .brand{
+.desktop:is(.archive-entry,.archive-full) .window.cocoa-editorial.warm-home .magazine-masthead .brand{
  font-size:clamp(12px,3.15vw,17px);position:relative;flex:none;letter-spacing:-.045em;
 }
-.desktop.archive-full .window.cocoa-editorial.warm-home .magazine-masthead .brand::after{
+.desktop:is(.archive-entry,.archive-full) .window.cocoa-editorial.warm-home .magazine-masthead .brand::after{
  content:"·";position:absolute;left:calc(100% + clamp(5px,1.4vw,10px));top:0;color:inherit;
 }
-.desktop.archive-full .window.cocoa-editorial.warm-home .magazine-masthead .warm-date{
+.desktop:is(.archive-entry,.archive-full) .window.cocoa-editorial.warm-home .magazine-masthead .warm-date{
  font-size:clamp(10px,2.65vw,15px);margin-left:0;letter-spacing:.025em;
 }
-.desktop.archive-full .window.cocoa-editorial.warm-home .warm-mast{
+.desktop:is(.archive-entry,.archive-full) .window.cocoa-editorial.warm-home .warm-mast{
  padding:clamp(8px,2.5vw,22px) clamp(16px,4vw,34px) clamp(18px,4vw,30px);text-align:left;
 }
-.desktop.archive-full .window.cocoa-editorial.warm-home .warm-mast>h1,
-.desktop.archive-full .window.cocoa-editorial.warm-home .warm-mast>p{display:none}
-.desktop.archive-full .window.cocoa-editorial.warm-home .warm-mast-art{
+.desktop:is(.archive-entry,.archive-full) .window.cocoa-editorial.warm-home .warm-mast>h1,
+.desktop:is(.archive-entry,.archive-full) .window.cocoa-editorial.warm-home .warm-mast>p{display:none}
+.desktop:is(.archive-entry,.archive-full) .window.cocoa-editorial.warm-home .warm-mast-art{
  display:block;container-type:inline-size;color:var(--ink);padding:clamp(4px,1vw,12px) 0 0;
  /* Near-invisible, neutral ink grain; existing page background and palette remain unchanged. */
  background-image:radial-gradient(circle at 2px 3px,rgba(68,34,22,.023) .45px,transparent .7px),radial-gradient(circle at 4px 2px,rgba(68,34,22,.018) .36px,transparent .68px);
  background-size:7px 11px,11px 13px;
 }
 .mast-art-composition{position:relative;min-width:0}
-.desktop.archive-full .window.cocoa-editorial.warm-home .warm-mast-art h1{
+.desktop:is(.archive-entry,.archive-full) .window.cocoa-editorial.warm-home .warm-mast-art h1{
  margin:0;display:flex;flex-direction:column;font:900 italic clamp(56px,20.5vw,190px)/.94 Georgia,"Times New Roman",serif;
  font-size:clamp(48px,23cqw,190px);letter-spacing:-.075em;padding:0 4% 0 0;
 }
-.desktop.archive-full .window.cocoa-editorial.warm-home .warm-mast-art h1 span{display:block;white-space:nowrap}
+.desktop:is(.archive-entry,.archive-full) .window.cocoa-editorial.warm-home .warm-mast-art h1 span{display:block;white-space:nowrap}
 .mast-art-warm{text-align:center;padding-right:7%}
 .mast-art-days{text-align:right;padding-right:5%;margin-top:.06em;padding-bottom:.08em}
 .mast-art-spark{
@@ -2534,6 +2534,49 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 }
 .mast-art-copy>div{display:flex;flex-direction:column;min-width:0}
 .mast-art-copy strong{font-weight:750}.mast-art-copy>div:last-child{text-align:right}
+
+
+/* Only the closed/opening paper needs flow positioning for the same capsule. */
+.desktop.archive-entry .window.cocoa-editorial.warm-home .magazine-masthead{
+ position:relative;top:auto;left:auto;transform:none;width:100%;height:52px;min-height:52px;
+ margin:0;padding:0 clamp(14px,4vw,34px);align-items:center;box-sizing:border-box;
+}
+.desktop.archive-entry .window.cocoa-editorial.warm-home .magazine-masthead::before{top:50%}
+
+/* R11 — QQ patrol: each runner crosses the entire track from right to left.
+   The next iteration starts beyond the right edge, not by walking backward. */
+.cocoa-editorial .warm-qq-track{
+ display:block;position:relative;min-width:0;overflow:hidden;
+ --qq-lane-height:calc(var(--qq-size) + 8px);
+ height:calc(var(--qq-lanes,1) * var(--qq-lane-height) + 5px);
+ padding:0;
+}
+.cocoa-editorial .warm-qq-track .warm-runner{
+ position:absolute;inset:auto;
+ top:calc(5px + var(--qq-lane,0) * var(--qq-lane-height));left:calc(100% + 8px);
+ width:var(--qq-size);height:var(--qq-size);
+ animation:qq-right-to-left 9s linear infinite normal;
+ animation-delay:var(--runner-delay,0s);
+}
+.cocoa-editorial .warm-qq-track .warm-runner-motion{
+ position:absolute;inset:0;width:100%;height:100%;
+ animation:none;transform:none;
+}
+@keyframes qq-right-to-left{
+ from{left:calc(100% + 8px)}
+ to{left:calc(0px - var(--qq-size) - 8px)}
+}
+.cocoa-editorial .warm-qq-track.paused .warm-runner,
+.cocoa-editorial .warm-qq-track.paused .warm-runner img,
+.archive-entry .cocoa-editorial .warm-qq-track .warm-runner,
+.archive-entry .cocoa-editorial .warm-qq-track .warm-runner img{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){
+ .cocoa-editorial .warm-qq-track .warm-runner{
+  animation:none;left:var(--qq-still-left,50%);transform:translateX(-50%);
+ }
+ .cocoa-editorial .warm-qq-track .warm-runner-motion,
+ .cocoa-editorial .warm-qq-track .warm-runner img{animation:none;transform:none}
+}
 
 </style></head>
 <body><main class="desktop">
@@ -3805,7 +3848,7 @@ const YHAdmin=(()=>{
  const sorting=sortState?.g===g;
  const sortButton=sortableGroup(g)&&!sorting&&!(selection?.g===g&&!origin)?'<button type="button" data-yh-sort-start '+(saving||YHCloud.busy?'disabled':'')+'>調整排序</button>':"";
  const feedback=sortableGroup(g)&&sortFeedback?'<p class="admin-sort-saved" role="status">'+e(sortFeedback)+'</p>':"";
- return '<article class="admin-page"><div class="admin-title"><div><h1>YH 管理後台</h1><p>雲端管理 · 私人草稿 <small>版本 2026.12.31-r10</small></p></div><a href="#files">返回網站 ↗</a></div>'+(sorting?'<p class="admin-hint">先儲存排序，再發布網站。</p>':YHCloud.controls())+'<div class="admin-layout">'+nav+'<div class="admin-main">'+(!g?dashboard:'<div class="admin-section-title"><h2>'+e(title(g))+'</h2><div class="admin-title-actions">'+sortButton+(!sorting&&["homeQQ","stories","timeline","daily","album","outfits","refstyles","socialPosts","inbox"].includes(g)?'<button data-yh-action="add">＋ 新增</button>':"")+'</div></div>'+feedback+(sorting?sortPanel():g==="commissions"?commissionList():selection?.g===g&&!origin?editor():(g==="album"?batchForm():g==="homeQQ"?qqBatchForm():"")+recordCards(g)))+'</div></div><p class="admin-status" role="status">'+e(notice)+'</p>'+(g==="album"?albumDeleteFeedbackView():"")+'</article>';
+ return '<article class="admin-page"><div class="admin-title"><div><h1>YH 管理後台</h1><p>雲端管理 · 私人草稿 <small>版本 2027.01.01-r12</small></p></div><a href="#files">返回網站 ↗</a></div>'+(sorting?'<p class="admin-hint">先儲存排序，再發布網站。</p>':YHCloud.controls())+'<div class="admin-layout">'+nav+'<div class="admin-main">'+(!g?dashboard:'<div class="admin-section-title"><h2>'+e(title(g))+'</h2><div class="admin-title-actions">'+sortButton+(!sorting&&["homeQQ","stories","timeline","daily","album","outfits","refstyles","socialPosts","inbox"].includes(g)?'<button data-yh-action="add">＋ 新增</button>':"")+'</div></div>'+feedback+(sorting?sortPanel():g==="commissions"?commissionList():selection?.g===g&&!origin?editor():(g==="album"?batchForm():g==="homeQQ"?qqBatchForm():"")+recordCards(g)))+'</div></div><p class="admin-status" role="status">'+e(notice)+'</p>'+(g==="album"?albumDeleteFeedbackView():"")+'</article>';
  }
  function template(g){const id=uid();if(g==="homeQQ")return {id,title:"QQ 人 "+((window.YH_DATA.homeQQ||[]).length+1),image:""};if(g==="stories")return {id,collection:"couple",title:"",date:"",place:"",time:"",summary:"",body:""};if(g==="inbox")return {id,title:"",date:"",time:"",messages:[newMessage()],hidden:false};if(g==="socialPosts")return {id,category:"dantae",kind:"post",title:"",date:"",image:"",variants:[],artist:"",likes:"",body:"",translation:"",commentThreads:[],order:100,hidden:false};if(g==="album")return {id,title:"",category:"雙人",artist:"",artistUrl:"",date:"",image:"",variants:[],ratio:"4/5",tone:"cream",order:100,note:"",placeholder:false,hidden:false};if(g==="outfits")return {id,title:"",category:"柳丹泰",source:"委託",artist:"",sourceUrl:"",image:"",tone:"gold",order:100,note:"",placeholder:false,hidden:false};if(g==="timeline")return {id,title:"",category:"couple",date:"2023-01-01",end:"",chapter:"",place:"",body:""};if(g==="refstyles")return {id,title:"",image:"",credit:"",sourceUrl:"",note:""};return {id,title:"",date:"",place:"",time:"",summary:"",body:""}}
  function add(g){sortFeedback="";let p=[g];if(g==="refstyles"){const person=prompt("新增給誰？輸入 1 丹泰／2 奕煐","1");if(!["1","2"].includes(person))return;const kind=prompt("輸入 1 服裝／2 髮型","1");if(!["1","2"].includes(kind))return;p=["refGuide","styling",person==="1"?"dantae":"yeyoung",kind==="1"?"outfits":"hair"]}const a=get(window.YH_DATA,p);selection=desc(g,a.length,[...p,a.length],"新增"+title(g));draft=template(g);origin="";notice="";preview=false;render()}
@@ -5520,8 +5563,9 @@ function coverStack(){
 function homeView(){
  const people=["dantae","yeyoung"].map(id=>D.profiles.find(p=>p.id===id));
  const runners=(D.homeQQ||[]).filter(x=>x.image);
+ const qqPerLane=3,qqLanes=Math.max(1,Math.ceil(runners.length/qqPerLane));
  return '<div class="warm-home-body"><div class="warm-hero">'+coverStack()+'<a class="warm-paw-badge" href="#files/couple" aria-label="雙人檔案 유&한"><span class="warm-paw" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></span><span>YH ♡</span></a><div class="warm-note"><strong>With you,<br>always.</strong><p>유단태 ♡ 한예영</p></div></div>'+
- '<div class="warm-qq-row">'+(runners.length?'<div class="warm-qq-track '+(qqPaused?"paused":"")+'">'+runners.map((r,i)=>'<div class="warm-runner" style="--runner-delay:'+(i*-.73)+'s"><div class="warm-runner-motion"><img draggable="false" src="'+path(r.image)+'" alt="'+esc(r.title)+'"></div></div>').join("")+'</div><button type="button" class="warm-qq-toggle" aria-pressed="'+qqPaused+'" aria-label="'+(qqPaused?"繼續 QQ 人動畫":"暫停 QQ 人動畫")+'" title="'+(qqPaused?"繼續":"暫停")+'">'+qqToggleIcon()+'</button>':YHCloud.owner?'<p class="warm-qq-empty">QQ 人尚未設定，可於後台上傳。</p>':"")+'</div>'+
+ '<div class="warm-qq-row">'+(runners.length?'<div class="warm-qq-track '+(qqPaused?"paused":"")+'" style="--qq-lanes:'+qqLanes+'">'+runners.map((r,i)=>{const lane=Math.floor(i/qqPerLane),slot=i%qqPerLane,count=Math.min(qqPerLane,runners.length-lane*qqPerLane),phase=(slot+.5)/count;return '<div class="warm-runner" style="--runner-delay:'+(-9*phase)+'s;--qq-lane:'+lane+';--qq-still-left:'+(100*phase)+'%"><div class="warm-runner-motion"><img draggable="false" src="'+path(r.image)+'" alt="'+esc(r.title)+'"></div></div>';}).join("")+'</div><button type="button" class="warm-qq-toggle" aria-pressed="'+qqPaused+'" aria-label="'+(qqPaused?"繼續 QQ 人動畫":"暫停 QQ 人動畫")+'" title="'+(qqPaused?"繼續":"暫停")+'">'+qqToggleIcon()+'</button>':YHCloud.owner?'<p class="warm-qq-empty">QQ 人尚未設定，可於後台上傳。</p>':"")+'</div>'+
  '<div class="warm-people">'+people.map(p=>'<section class="warm-person '+tone(p.tone)+'"><a class="warm-avatar" href="#files/'+p.id+'" aria-label="'+esc(p.korean)+'">'+((p.folderImage||p.image)?'<img draggable="false" src="'+path(p.folderImage||p.image)+'" alt="">':'<span class="photoicon" aria-hidden="true"></span>')+'</a><div><a class="warm-person-name" href="#files/'+p.id+'">'+esc(p.korean)+'</a>'+socialEntry(p.id)+'</div></section>').join("")+'</div></div>';
 }
 // A real, live homepage is the sheet inside the initial archive pocket.
