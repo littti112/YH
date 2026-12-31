@@ -2137,13 +2137,14 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 /* Gallery / Exhibition + Collection — one source, two ways to browse. */
 .cocoa-editorial .gallery-exhibition-page{min-width:0;max-width:100%}
 .cocoa-editorial .gallery-exhibition-page .editorial-head{background:none;border-bottom:0;padding:8px 0 10px;margin-bottom:0}
-.cocoa-editorial .gallery-index{display:grid;grid-template-columns:1fr .85fr .85fr 1.2fr 1fr;gap:0;border-top:1px solid #b9a69b;border-bottom:1px solid #442216;margin:0 0 23px;padding:0;align-items:stretch}
-.cocoa-editorial .gallery-index a{display:flex;align-items:center;justify-content:center;min-width:0;min-height:46px;padding:6px 2px;color:#442216;text-decoration:none;position:relative;border:0;border-radius:0;background:none;font:700 italic clamp(15px,4vw,22px)/1.1 Georgia,"Noto Serif KR",serif;white-space:nowrap}
-.cocoa-editorial .gallery-index a span{position:relative;z-index:1;padding:2px 6px}
+.cocoa-editorial .gallery-index{display:grid;grid-template-columns:repeat(6,minmax(max-content,1fr));overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;gap:0;border-top:1px solid #b9a69b;border-bottom:1px solid #442216;margin:0 0 23px;padding:0;align-items:stretch}
+.cocoa-editorial .gallery-index a{display:flex;align-items:center;justify-content:center;min-width:0;min-height:46px;padding:6px 2px;color:#442216;text-decoration:none;position:relative;border:0;border-radius:0;background:none;font:700 italic clamp(12px,3.1vw,20px)/1.1 Georgia,"Noto Serif KR",serif;white-space:nowrap}
+.cocoa-editorial .gallery-index a span{position:relative;z-index:1;padding:2px clamp(2px,.6vw,6px)}
 .cocoa-editorial .gallery-index a[aria-current=true] span{background:#feeb9c}
-.cocoa-editorial .gallery-index a[aria-current=true]::after{content:"";position:absolute;bottom:-1px;left:16%;right:16%;height:3px;background:#442216}
+.cocoa-editorial .gallery-index a[aria-current=true]::after{content:"";position:absolute;bottom:0;left:16%;right:16%;height:3px;background:#442216}
 .cocoa-editorial .gallery-index a.index-yeyoung[aria-current=true] span{background:#cba1d4}
 .cocoa-editorial .gallery-index a.index-pair[aria-current=true] span{background:#442216;color:#feeb9c}
+.cocoa-editorial .gallery-index a.index-dogx4[aria-current=true] span{background:#e2d2e8}
 .cocoa-editorial .gallery-index a.index-other[aria-current=true] span{background:#eee3d9}
 .cocoa-editorial .gallery-index a:focus-visible{outline:2px solid #78508b;outline-offset:-2px}
 .cocoa-editorial .gallery-section-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px;color:#442216}
@@ -3002,6 +3003,12 @@ function yhProfileEarlyHairImages(profile){
  return profile.profileEarlyHairImages.filter(x=>x&&typeof x.image==="string"&&x.image).slice(0,2).map(x=>({image:x.image,credit:String(x.credit||""),sourceUrl:typeof x.sourceUrl==="string"&&/^https?:\/\//i.test(x.sourceUrl)?x.sourceUrl:""}));
 }
 
+
+const albumAll="all";
+const albumCharacters=[["all","ALL","all"],["柳丹泰","Dantae","dantae"],["韓奕煐","Young","yeyoung"],["雙人","Yu&Han","pair"],["DogX4","DogX4","dogx4"],["其他","Other","other"]];
+function albumCategoryKey(value){const v=String(value??"").trim();return albumCharacters.find(([k,l])=>k===v||l.toLowerCase()===v.toLowerCase())?.[0]||v}
+function albumCategoryLabel(value){return albumCharacters.find(([k])=>k===albumCategoryKey(value))?.[1]||String(value??"")}
+function albumCategoryChoices(){return albumCharacters.filter(([k])=>k!==albumAll).map(([k])=>k)}
 </script>
 <script>
 /* YH cloud production: public client configuration only. No administrator secrets. */
@@ -3135,7 +3142,7 @@ const YHCloud=(()=>{
   if(d.profiles.some(p=>p.profileHairImages!==undefined&&(!Array.isArray(p.profileHairImages)||p.profileHairImages.length>2||p.profileHairImages.some(x=>!x||["image","credit","sourceUrl"].some(k=>typeof x[k]!=="string")||x.sourceUrl&&!/^https?:\/\//i.test(x.sourceUrl)))))return false;
   if(d.profiles.some(p=>p.profileEarlyHairImages!==undefined&&(!Array.isArray(p.profileEarlyHairImages)||p.profileEarlyHairImages.length>2||p.profileEarlyHairImages.some(x=>!x||["image","credit","sourceUrl"].some(k=>typeof x[k]!=="string")||x.sourceUrl&&!/^https?:\/\//i.test(x.sourceUrl)))))return false;
   // Reject embedded HTML as property keys and unsafe external image sources.
-  const visit=o=>{if(!o||typeof o!=="object")return true;for(const [k,v] of Object.entries(o)){if(["__proto__","prototype","constructor"].includes(k))return false;if((k==="image"||k==="folderImage")&&(typeof v!=="string"||!mediaPath(v)&&!(/^(?:assets\/[\w .\-\u0080-\uffff/]+|)$/).test(v)))return false;if(k==="id"&&typeof v==="string"&&!/^[a-zA-Z0-9_-]+$/.test(v))return false;if(k==="category"&&typeof v==="string"&&!["couple","dantae","yeyoung","hanhwan","aoliu","other","柳丹泰","韓奕煐","雙人","其他"].includes(v))return false;if(!visit(v))return false}return true};
+  const visit=o=>{if(!o||typeof o!=="object")return true;for(const [k,v] of Object.entries(o)){if(["__proto__","prototype","constructor"].includes(k))return false;if((k==="image"||k==="folderImage")&&(typeof v!=="string"||!mediaPath(v)&&!(/^(?:assets\/[\w .\-\u0080-\uffff/]+|)$/).test(v)))return false;if(k==="id"&&typeof v==="string"&&!/^[a-zA-Z0-9_-]+$/.test(v))return false;if(k==="category"&&typeof v==="string"&&!["couple","dantae","yeyoung","hanhwan","aoliu","other","柳丹泰","韓奕煐","雙人","DogX4","其他"].includes(v))return false;if(!visit(v))return false}return true};
   return visit(d);
  }
  function keep(s){session=s;try{sessionStorage.setItem(SESSION,JSON.stringify(s))}catch{}}
@@ -3420,8 +3427,8 @@ const YHAdmin=(()=>{
   }
   if(v&&typeof v==="object")return '<fieldset><legend>'+l+'</legend><div class="admin-fields">'+Object.entries(v).map(([n,x])=>formField(x,[...p,n],g,n)).join("")+'</div></fieldset>';
   if(k==="image"||k==="folderImage")return '<div class="admin-field admin-image-field"><span>'+l+'</span><div class="admin-image-preview">'+(v?'<img src="'+e(YHCloud.imageURL(v))+'" alt="圖片預覽">':'<span>尚未放入圖片</span>')+'</div><label class="admin-upload">選擇圖片<input type="file" accept="image/png,image/jpeg,image/webp,image/gif" data-yh-upload="'+pathstr(p)+'"></label><button type="button" data-yh-clear="'+pathstr(p)+'">移除圖片</button><small>單張上限 20 MB；上傳後請按儲存修改。</small><details class="admin-github-image"><summary>使用 GitHub 公開圖片</summary><label>圖片路徑<input type="text" data-yh-github-path placeholder="assets/cover.jpg" value="'+e(typeof v==="string"&&v.startsWith("assets/")?v:"")+'"></label><small>僅限已上傳到 YH 專案 assets/ 資料夾的公開圖片。原檔會公開可見。</small><button type="button" data-yh-github="'+pathstr(p)+'">套用此路徑</button></details></div>';
-  let choices=k==="collection"&&g==="stories"?["couple","hanhwan","aoliu"]:k==="sender"&&g==="inbox"?["dantae","yeyoung"]:k==="tone"?["gold","purple","cream"]:k==="source"?["委託","免服","批發服設"]:k==="category"&&g==="album"?["柳丹泰","韓奕煐","雙人","其他"]:k==="category"&&g==="outfits"?["柳丹泰","韓奕煐"]:k==="category"&&g==="timeline"?["couple","dantae","yeyoung","hanhwan","aoliu","other"]:k==="category"&&g==="socialPosts"?["dantae","yeyoung"]:k==="kind"&&g==="socialPosts"?["post","highlight"]:null;
-  if(choices)return '<label class="admin-field"><span>'+l+'</span><select'+a+'>'+choices.map(x=>'<option '+(v===x?"selected":"")+' value="'+e(x)+'">'+e(g==="stories"&&k==="collection"?storyCollectionLabel(x):({gold:"淡金",purple:"淡紫",cream:"奶油白",couple:"柳韓",dantae:"丹泰",yeyoung:"奕煐",hanhwan:"韓煥",aoliu:"奧柳",other:"其他",post:"貼文",highlight:"精選動態"})[x]||x)+'</option>').join("")+'</select></label>';
+  let choices=k==="collection"&&g==="stories"?["couple","hanhwan","aoliu"]:k==="sender"&&g==="inbox"?["dantae","yeyoung"]:k==="tone"?["gold","purple","cream"]:k==="source"?["委託","免服","批發服設"]:k==="category"&&g==="album"?albumCategoryChoices():k==="category"&&g==="outfits"?["柳丹泰","韓奕煐"]:k==="category"&&g==="timeline"?["couple","dantae","yeyoung","hanhwan","aoliu","other"]:k==="category"&&g==="socialPosts"?["dantae","yeyoung"]:k==="kind"&&g==="socialPosts"?["post","highlight"]:null;
+  if(choices)return '<label class="admin-field"><span>'+l+'</span><select'+a+'>'+choices.map(x=>'<option '+((g==="album"&&k==="category"?albumCategoryKey(v):v)===x?"selected":"")+' value="'+e(x)+'">'+e(g==="album"&&k==="category"?albumCategoryLabel(x):g==="stories"&&k==="collection"?storyCollectionLabel(x):({gold:"淡金",purple:"淡紫",cream:"奶油白",couple:"柳韓",dantae:"丹泰",yeyoung:"奕煐",hanhwan:"韓煥",aoliu:"奧柳",other:"其他",post:"貼文",highlight:"精選動態"})[x]||x)+'</option>').join("")+'</select></label>';
   if(typeof v==="boolean")return '<label class="admin-check"><input type="checkbox"'+a+(v?" checked":"")+"> "+l+"</label>";
   const multi=["intro","summary","body","note","accessories","detail","bio","comments","translation"].includes(k)||String(v).includes("\n")||String(v).length>90;
   const fieldMarkup='<label class="admin-field'+(multi?' admin-wide':'')+'"><span>'+l+'</span>'+(multi?'<textarea rows="'+(k==="body"?12:4)+'"'+a+'>'+e(v)+'</textarea>'+(k==="comments"?'<small>每行一則：@帳號｜原文｜翻譯：中文（選填）；回覆行開頭加 ↳，例如 ↳ @帳號｜原文｜翻譯：中文</small>':''):'<input type="'+(typeof v==="number"?"number":["date","end"].includes(k)?"date":"text")+'"'+a+' value="'+e(v)+'">')+'</label>';
@@ -3477,7 +3484,7 @@ const YHAdmin=(()=>{
   return '<section class="admin-editor"><div class="admin-editor-head"><h2>'+e(selection.label)+'</h2><button data-yh-action="cancel" type="button">關閉編輯</button></div>'+fields()+albumEditorDeleteControl()+'<div class="admin-actions"><button class="admin-primary" data-yh-action="save" '+(saving?'disabled':'')+'>儲存修改</button>'+(inPlace?'<button data-yh-action="preview">套用暫時預覽</button>':selection.g==="storyCovers"?'<button type="button" data-yh-action="front">查看故事頁</button>':'<button data-yh-action="front">到前台直接編輯</button>')+'<button data-yh-action="cancel">取消</button></div><p class="admin-status" role="status">'+e(notice||"儲存至 Supabase 私人草稿，不會公開。")+'</p></section>';
  }
  function route(r){const x=get(window.YH_DATA,r.p);switch(r.g){case "cover":case "homeQQ":return "cover";case "profiles":return "files/"+x.id;case "socialAccounts":return "files/social/"+x.id;case "socialPosts":return "files/social/"+x.category;case "inbox":return "story/inbox/"+x.id;case "storyCovers":return storyCollectionRoute(x.id);case "stories":case "daily":return "story/"+x.id;case "timeline":return x.body?"story/event/"+x.id+"/vertical/all":"story/timeline";case "album":return "album";case "outfits":return "outfit/"+(x.category==="柳丹泰"?"dantae":"yeyoung");case "wardrobes":return "outfit";case "refchars":return "ref/characters/"+(r.i===2?"two":"one");case "refstyles":return "ref/styling";default:return "files"}}
- function frontRecords(r){const [page,sub,third]=r.split("/");if(page==="cover"||page==="files"&&!sub)return records("cover").concat(records("homeQQ"),records("profiles"),records("socialAccounts"));if(page==="files"){if(sub==="social")return records("socialAccounts").filter(r=>get(window.YH_DATA,r.p).id===third).concat(records("socialPosts").filter(r=>get(window.YH_DATA,r.p).category===third));return records("profiles").filter(x=>!sub||get(window.YH_DATA,x.p).id===sub);}if(page==="story"){if(sub==="inbox")return records("inbox");if(sub==="chapters")return records("storyCovers").filter(x=>get(window.YH_DATA,x.p).id===(third||"couple")).concat(records("stories").filter(x=>storyCollection(get(window.YH_DATA,x.p))===(third||"couple")));const idx=records("stories").concat(records("daily")).filter(x=>get(window.YH_DATA,x.p).id===sub);return idx.length?idx:sub==="event"?records("timeline").filter(x=>get(window.YH_DATA,x.p).id===third):records(!sub||sub==="timeline"?"timeline":sub==="daily"?"daily":"stories")}if(page==="album")return records("album").filter(x=>!sub||sub==="all"||get(window.YH_DATA,x.p).category===decodeURIComponent(sub));if(page==="outfit")return records("wardrobes").concat(records("outfits"));if(page==="ref"&&sub!=="commission")return records(sub==="styling"?"refstyles":"refchars");return []}
+ function frontRecords(r){const [page,sub,third]=r.split("/");if(page==="cover"||page==="files"&&!sub)return records("cover").concat(records("homeQQ"),records("profiles"),records("socialAccounts"));if(page==="files"){if(sub==="social")return records("socialAccounts").filter(r=>get(window.YH_DATA,r.p).id===third).concat(records("socialPosts").filter(r=>get(window.YH_DATA,r.p).category===third));return records("profiles").filter(x=>!sub||get(window.YH_DATA,x.p).id===sub);}if(page==="story"){if(sub==="inbox")return records("inbox");if(sub==="chapters")return records("storyCovers").filter(x=>get(window.YH_DATA,x.p).id===(third||"couple")).concat(records("stories").filter(x=>storyCollection(get(window.YH_DATA,x.p))===(third||"couple")));const idx=records("stories").concat(records("daily")).filter(x=>get(window.YH_DATA,x.p).id===sub);return idx.length?idx:sub==="event"?records("timeline").filter(x=>get(window.YH_DATA,x.p).id===third):records(!sub||sub==="timeline"?"timeline":sub==="daily"?"daily":"stories")}if(page==="album"){const f=albumFilters(r.split("/"));return records("album").filter(x=>f.character===albumAll||albumCategoryKey(get(window.YH_DATA,x.p).category)===f.character)}if(page==="outfit")return records("wardrobes").concat(records("outfits"));if(page==="ref"&&sub!=="commission")return records(sub==="styling"?"refstyles":"refchars");return []}
  function inline(r,html){if(!YHCloud.owner||!owner||r.startsWith("admin")||r.includes("commission/preview")||r.startsWith("commission-local"))return html;const rec=frontRecords(r);if(!rec.length)return html;const active=origin===r&&selection;return '<aside class="admin-inline"><div class="admin-inline-top"><span>私人草稿編輯模式</span><select aria-label="選擇此頁要編輯的資料" data-yh-inline-select><option value="">選擇要編輯的內容</option>'+rec.map((x,i)=>'<option value="'+i+'">'+e(x.label)+'</option>').join("")+'</select><a href="#admin">管理後台</a></div>'+(active?editor(true):"")+'</aside>'+html}
  function before(r){if(sortState&&r!=="admin/"+sortState.g&&!saving){finishSortDrag(true);sortState=null;sortFeedback="";}if(YHCloud.owner&&preview&&selection&&origin===r){const p=selection.p,old=get(window.YH_DATA,p);set(window.YH_DATA,p,draft);return ()=>set(window.YH_DATA,p,old)}return ()=>{}}
  // Sort is staged separately, so no work is altered until the owner presses Save.
@@ -3655,9 +3662,9 @@ const YHAdmin=(()=>{
  function albumDeleteFeedbackView(){
   return albumDeleteFeedback?'<div class="admin-album-delete-feedback" role="status"><span>'+e(albumDeleteFeedback)+'</span><button type="button" data-yh-album-delete-dismiss aria-label="關閉提示" '+(saving?'disabled':'')+'>×</button></div>':"";
  }
- function recordCards(g){const a=records(g);return '<div class="admin-list">'+a.map((r,i)=>{const x=get(window.YH_DATA,r.p),image=x.image||x.portrait?.image;return (g==="album"?'<div class="admin-record-wrap">':"")+'<div class="admin-record"><button type="button" data-yh-open="'+i+'">'+(image?'<img src="'+e(YHCloud.imageURL(image))+'" alt="">':'<span class="admin-record-icon">'+(g==="album"||g==="outfits"||g==="refstyles"?"▧":"▤")+'</span>')+'<span><strong>'+e(r.label)+'</strong><small>'+e(g==="stories"?[storyCollectionLabel(storyCollection(x)),x.date].filter(Boolean).join(" · "):x.artist||x.credit||x.date||x.category||"")+'</small></span><span aria-hidden="true">›</span></button>'+ (["stories","timeline","daily","album","outfits","refstyles","socialPosts","inbox"].includes(g)?'<button class="admin-delete" type="button" data-yh-delete="'+i+'" aria-label="刪除 '+e(r.label)+'" '+(g==="album"?'aria-expanded="'+String(pendingAlbumDelete===x)+'" ':'')+(saving||YHCloud.busy?'disabled':'')+'>刪除</button>':"")+'</div>'+(g==="album"?albumDeletePanel(x)+'</div>':"")}).join("")+(a.length?"":'<p>尚無資料，請新增。</p>')+'</div>'}
+ function recordCards(g){const a=records(g);return '<div class="admin-list">'+a.map((r,i)=>{const x=get(window.YH_DATA,r.p),image=x.image||x.portrait?.image;return (g==="album"?'<div class="admin-record-wrap">':"")+'<div class="admin-record"><button type="button" data-yh-open="'+i+'">'+(image?'<img src="'+e(YHCloud.imageURL(image))+'" alt="">':'<span class="admin-record-icon">'+(g==="album"||g==="outfits"||g==="refstyles"?"▧":"▤")+'</span>')+'<span><strong>'+e(r.label)+'</strong><small>'+e(g==="stories"?[storyCollectionLabel(storyCollection(x)),x.date].filter(Boolean).join(" · "):g==="album"?[albumCategoryLabel(x.category),x.artist].filter(Boolean).join(" · "):x.artist||x.credit||x.date||x.category||"")+'</small></span><span aria-hidden="true">›</span></button>'+ (["stories","timeline","daily","album","outfits","refstyles","socialPosts","inbox"].includes(g)?'<button class="admin-delete" type="button" data-yh-delete="'+i+'" aria-label="刪除 '+e(r.label)+'" '+(g==="album"?'aria-expanded="'+String(pendingAlbumDelete===x)+'" ':'')+(saving||YHCloud.busy?'disabled':'')+'>刪除</button>':"")+'</div>'+(g==="album"?albumDeletePanel(x)+'</div>':"")}).join("")+(a.length?"":'<p>尚無資料，請新增。</p>')+'</div>'}
  function commissionList(){return YHCloud.orderList()}
- function batchForm(){return '<form id="yhBatch" class="admin-editor"><h2>批次新增委託圖</h2><div class="admin-fields"><label class="admin-field">分類<select name="category"><option>雙人</option><option>柳丹泰</option><option>韓奕煐</option><option>其他</option></select></label><label class="admin-field">繪師署名<input name="artist" required></label><label class="admin-field">繪師連結（選填）<input name="artistUrl" type="url"></label><label class="admin-field admin-wide">選擇多張圖片<input name="images" type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple required></label><label class="admin-check admin-wide"><input type="checkbox" name="asVariants" value="yes"> 同一件作品的主圖＋差分（第一張成功上傳的圖為主圖）</label></div><button class="admin-primary" '+(saving?'disabled':'')+'>上傳及儲存至私人草稿</button><p class="admin-status">'+e(notice)+'</p></form>'}
+ function batchForm(){return '<form id="yhBatch" class="admin-editor"><h2>批次新增委託圖</h2><div class="admin-fields"><label class="admin-field">分類<select name="category">'+albumCategoryChoices().map(k=>'<option value="'+e(k)+'" '+(k==="雙人"?"selected":"")+'>'+e(albumCategoryLabel(k))+'</option>').join("")+'</select></label><label class="admin-field">繪師署名<input name="artist" required></label><label class="admin-field">繪師連結（選填）<input name="artistUrl" type="url"></label><label class="admin-field admin-wide">選擇多張圖片<input name="images" type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple required></label><label class="admin-check admin-wide"><input type="checkbox" name="asVariants" value="yes"> 同一件作品的主圖＋差分（第一張成功上傳的圖為主圖）</label></div><button class="admin-primary" '+(saving?'disabled':'')+'>上傳及儲存至私人草稿</button><p class="admin-status">'+e(notice)+'</p></form>'}
  async function batch(ev){
   if(ev.target.id!=="yhBatch")return;ev.preventDefault();if(saving||!YHCloud.owner||YHCloud.busy)return;
   const f=new FormData(ev.target),files=f.getAll("images").filter(x=>x.size),items=[],fails=[];
@@ -3681,7 +3688,7 @@ const YHAdmin=(()=>{
  const sorting=sortState?.g===g;
  const sortButton=sortableGroup(g)&&!sorting&&!(selection?.g===g&&!origin)?'<button type="button" data-yh-sort-start '+(saving||YHCloud.busy?'disabled':'')+'>調整排序</button>':"";
  const feedback=sortableGroup(g)&&sortFeedback?'<p class="admin-sort-saved" role="status">'+e(sortFeedback)+'</p>':"";
- return '<article class="admin-page"><div class="admin-title"><div><h1>YH 管理後台</h1><p>雲端管理 · 私人草稿 <small>版本 2026.12.31-r6</small></p></div><a href="#files">返回網站 ↗</a></div>'+(sorting?'<p class="admin-hint">先儲存排序，再發布網站。</p>':YHCloud.controls())+'<div class="admin-layout">'+nav+'<div class="admin-main">'+(!g?dashboard:'<div class="admin-section-title"><h2>'+e(title(g))+'</h2><div class="admin-title-actions">'+sortButton+(!sorting&&["stories","timeline","daily","album","outfits","refstyles","socialPosts","inbox"].includes(g)?'<button data-yh-action="add">＋ 新增</button>':"")+'</div></div>'+feedback+(sorting?sortPanel():g==="commissions"?commissionList():selection?.g===g&&!origin?editor():(g==="album"?batchForm():"")+recordCards(g)))+'</div></div><p class="admin-status" role="status">'+e(notice)+'</p>'+(g==="album"?albumDeleteFeedbackView():"")+'</article>';
+ return '<article class="admin-page"><div class="admin-title"><div><h1>YH 管理後台</h1><p>雲端管理 · 私人草稿 <small>版本 2026.12.31-r7</small></p></div><a href="#files">返回網站 ↗</a></div>'+(sorting?'<p class="admin-hint">先儲存排序，再發布網站。</p>':YHCloud.controls())+'<div class="admin-layout">'+nav+'<div class="admin-main">'+(!g?dashboard:'<div class="admin-section-title"><h2>'+e(title(g))+'</h2><div class="admin-title-actions">'+sortButton+(!sorting&&["stories","timeline","daily","album","outfits","refstyles","socialPosts","inbox"].includes(g)?'<button data-yh-action="add">＋ 新增</button>':"")+'</div></div>'+feedback+(sorting?sortPanel():g==="commissions"?commissionList():selection?.g===g&&!origin?editor():(g==="album"?batchForm():"")+recordCards(g)))+'</div></div><p class="admin-status" role="status">'+e(notice)+'</p>'+(g==="album"?albumDeleteFeedbackView():"")+'</article>';
  }
  function template(g){const id=uid();if(g==="stories")return {id,collection:"couple",title:"",date:"",place:"",time:"",summary:"",body:""};if(g==="inbox")return {id,title:"",date:"",time:"",messages:[newMessage()],hidden:false};if(g==="socialPosts")return {id,category:"dantae",kind:"post",title:"",date:"",image:"",variants:[],artist:"",likes:"",body:"",translation:"",commentThreads:[],order:100,hidden:false};if(g==="album")return {id,title:"",category:"雙人",artist:"",artistUrl:"",date:"",image:"",variants:[],ratio:"4/5",tone:"cream",order:100,note:"",placeholder:false,hidden:false};if(g==="outfits")return {id,title:"",category:"柳丹泰",source:"委託",artist:"",sourceUrl:"",image:"",tone:"gold",order:100,note:"",placeholder:false,hidden:false};if(g==="timeline")return {id,title:"",category:"couple",date:"2023-01-01",end:"",chapter:"",place:"",body:""};if(g==="refstyles")return {id,title:"",image:"",credit:"",sourceUrl:"",note:""};return {id,title:"",date:"",place:"",time:"",summary:"",body:""}}
  function add(g){sortFeedback="";let p=[g];if(g==="refstyles"){const person=prompt("新增給誰？輸入 1 丹泰／2 奕煐","1");if(!["1","2"].includes(person))return;const kind=prompt("輸入 1 服裝／2 髮型","1");if(!["1","2"].includes(kind))return;p=["refGuide","styling",person==="1"?"dantae":"yeyoung",kind==="1"?"outfits":"hair"]}const a=get(window.YH_DATA,p);selection=desc(g,a.length,[...p,a.length],"新增"+title(g));draft=template(g);origin="";notice="";preview=false;render()}
@@ -4295,7 +4302,7 @@ function mountResidenceNY(){
  win(260,160,510,160);win(556,160,783,160);line(170,405,170,449,wood,10);door(170,449,44,270);line(875,405,875,449,wood,10);door(875,405,44,90);win(170,485,170,662);win(875,485,875,670);line(170,567,170,616,wood,8);door(170,616,49,270);line(875,560,875,609,wood,8);door(875,560,49,180);label('戶外露台',125,681,20);label('戶外露台',905,722,20)
  }
  const titles=['B1 / 娛樂・車庫','1F / 家庭生活・接待','2F / 私人套房','3F / 創作・休閒'];
- const details=["四車位車庫、電影院、遊戲室、健身房、私人酒吧與酒窖沿地下樓梯廳分布，家務機電區獨立配置。", "兩翼環抱私人庭院。挑高家庭客廳、餐廳及中島廚房以開放動線連通，正式會客廳與爸爸書房各有入口。", "姊弟各自擁有臥室、更衣室、獨立衛浴及私人前廳。父母主套房面積最大，熙瑾另有私人陽台。", "時尚工作室與樣衣展示室相連，共同書房、家庭休閒室及露台由公共樓梯廳串連。"];
+ const details=["四車位車庫、電影院、遊戲室、健身房、私人酒吧與酒窖沿地下樓梯廳分布，家務機電區獨立配置。", "不對稱雙翼環抱私人庭院，斜角落地窗與內凹門廊形成錯落的建築輪廓。挑高家庭客廳、餐廳及中島廚房相互連通。", "丹泰的西翼套房配置凸窗閱讀角及吉他遊戲區；熙瑾的東翼套房配置衣帽配件間、梳妝閱讀區及私人陽台。父母主套房面積最大。", "時尚工作室與樣衣展示室相連，共同書房、家庭休閒室及露台由公共樓梯廳串連。"];
  const sharedCore=[
  ['樓梯',475,610,85,160,'連接地下室到三樓的家庭樓梯，位置在每層保持一致。'],
  ['電梯',575,670,70,88,'家用電梯連接地下室至三樓，供家人及日常用品往返各層。']
@@ -4372,7 +4379,7 @@ function mountResidenceNY(){
  ['東側露台門',860,405,28,44,'從三樓公共通道直接通往東側露台。'],...sharedCore
  ]
  ];
- const newPlans=nyLivingPlans();
+ const newPlans=nyAsymPlans();
  for(let i=0;i<2;i++)spaces[i+1]=newPlans[i].rooms.map(r=>[r.name,r.x,r.y,r.w,r.h,r.description,r.id]);
  let currentFloor=1,chosen=null,nyZoomed=false;
  const picker=root.querySelector("#ny-room-select"),zoom=root.querySelector("#ny-zoom"),viewport=root.querySelector(".han-plan-viewport");
@@ -4385,7 +4392,7 @@ function mountResidenceNY(){
  function showNote(name,description){const el=root.querySelector('#residence-floor-note');el.innerHTML='<strong class="residence-room-name">'+esc(name)+'</strong><div>'+esc(description)+'</div>'}
  function choose(i){chosen=spaces[currentFloor][i]||null;picker.value=chosen?String(i):"";showNote(chosen?.[0]||"點選任一空間",chosen?.[5]||details[currentFloor]);paint(currentFloor)}
  function draw(n){currentFloor=n;root.querySelector('#residence-floor-title').textContent=titles[n];cv.setAttribute('aria-label','柳家紐約住宅 '+titles[n]+' 家具平面圖');root.querySelectorAll('[data-residence-floor]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.residenceFloor===n)));picker.innerHTML='<option value="">點選任一空間</option>'+spaces[n].map((a,i)=>'<option value="'+i+'">'+esc(a[0])+'</option>').join("");choose(-1);viewport.scrollLeft=0}
- cv.addEventListener('click',e=>{const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*cv.width/(r.width*2),y=(e.clientY-r.top)*cv.height/(r.height*2),list=spaces[currentFloor];let i=list.findLastIndex(([,a,b,w,h])=>x>=a&&x<=a+w&&y>=b&&y<=b+h);choose(i)});
+ cv.addEventListener('click',e=>{const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*cv.width/(r.width*2),y=(e.clientY-r.top)*cv.height/(r.height*2),list=spaces[currentFloor];let i=list.findLastIndex(([,a,b,w,h,,id])=>{const room=newPlans[currentFloor-1]?.rooms.find(r=>r.id===id);if(room?.polygon){let inside=false;const pts=room.polygon;for(let j=0,k=pts.length-1;j<pts.length;k=j++){const [px,py]=pts[j],[qx,qy]=pts[k];if((py>y)!==(qy>y)&&x<(qx-px)*(y-py)/(qy-py)+px)inside=!inside;}return inside;}return x>=a&&x<=a+w&&y>=b&&y<=b+h});choose(i)});
  picker.addEventListener("change",()=>choose(picker.value===""?-1:Number(picker.value)));
  zoom.addEventListener("click",()=>{nyZoomed=!nyZoomed;viewport.classList.toggle("han-zoomed",nyZoomed);zoom.setAttribute("aria-pressed",String(nyZoomed));zoom.textContent=nyZoomed?"還原平面圖 −":"放大平面圖 ＋";if(!nyZoomed)viewport.scrollLeft=0});
  root.querySelectorAll('[data-residence-floor]').forEach(b=>b.addEventListener('click',()=>draw(+b.dataset.residenceFloor)));draw(1);
@@ -4526,7 +4533,8 @@ function drawHanPlan(c,plan,level,selection="",scale=2){
  function poly(pts,fill,stroke=null,lw=1){c.beginPath();pts.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();if(fill){c.fillStyle=fill;c.fill()}if(stroke){c.strokeStyle=stroke;c.lineWidth=lw;c.lineJoin="miter";c.stroke()}}
  const font=(n,weight=600)=>weight+" "+n+'px "Noto Sans CJK TC", "PingFang TC", "Microsoft JhengHei", sans-serif';
  function text(t,x,y,size=19,vertical=false,color=ink){c.save();c.translate(x,y);if(vertical)c.rotate(-Math.PI/2);c.font=font(size);c.textAlign="center";c.textBaseline="middle";c.lineJoin="round";c.lineWidth=4.5;c.strokeStyle="#f9f8f5ef";c.strokeText(t,0,0);c.fillStyle=color;c.fillText(t,0,0);c.restore()}
- function flooring(x,y,w,h,kind){const woodlike=["bedroom","guestbed","formal","study","family","familylarge","smallfamily","studio","closet","library","piano","tea","linen","storage","wine","nygreat","nybed","nyguest","nylounge","nysun","nydining"].includes(kind);const outdoor=["terrace","ramp"].includes(kind);
+ function roomPath(r,local=false){c.beginPath();r.polygon.forEach(([x,y],i)=>{if(local){x-=r.x;y-=r.y}i?c.lineTo(x,y):c.moveTo(x,y)});c.closePath()}
+ function flooring(x,y,w,h,kind){const woodlike=["bedroom","guestbed","formal","study","family","familylarge","smallfamily","studio","closet","library","piano","tea","linen","storage","wine","nygreat","nybed","nyguest","nylounge","nysun","nydining","bayformal","baysun","olliebed","olliemusic","heejinbed","heejincloset","heejinvanity","heejinentry","sidebalcony"].includes(kind);const outdoor=["terrace","ramp"].includes(kind);
  rect(x,y,w,h,kind==="garage"||kind==="ramp"?"#c6c7c5":outdoor?"#deded6":woodlike?wood:stone);
  c.save();c.beginPath();c.rect(x,y,w,h);c.clip();
  if(woodlike){for(let j=0;j<w;j+=14){rect(x+j,y,14,h,j%42===0?"#b3b1ad35":"#ffffff14");line(x+j,y,x+j,y+h,"#7f7d751f",.8);for(let k=(j*7)%73;k<h;k+=81)line(x+j,y+k,x+j+14,y+k,"#85827b35",.8)}}
@@ -4550,8 +4558,34 @@ function drawHanPlan(c,plan,level,selection="",scale=2){
  function vanity(x,y,w,h=28){rect(x,y,w,h,"#6d7071","#494c4d");round(x+5,y+4,w-10,h-8,7,"#f7f8f6","#c3c6c3");circle(x+w/2,y+h/2,2,"#7e8e8a");}
  function washer(x,y){round(x,y,37,36,2,"#f3f3f2","#acacab");circle(x+18.5,y+21,12,"#767f84","#e9ebeb");circle(x+18.5,y+21,8,"#a7b4b7");rect(x+5,y+4,12,3,"#535a5e")}
  function car(x,y,w,h,col){shadow(x,y,w,h,12);for(let k of [18,h-43]){round(x-3,y+k,7,26,2,"#27282b");round(x+w-4,y+k,7,26,2,"#27282b")}round(x,y,w,h,14,col,"#3f4247");round(x+7,y+22,w-14,h-45,9,"#45565e","#4a5358");round(x+8,y+42,w-16,h-83,5,col);poly([[x+7,y+22],[x+w-7,y+22],[x+w-12,y+41],[x+12,y+41]],"#a2b6bb","#637079");poly([[x+12,y+h-42],[x+w-12,y+h-42],[x+w-6,y+h-23],[x+6,y+h-23]],"#9eaeb6","#626b70");line(x+9,y+9,x+w-9,y+9,"#f5f1dc",3);line(x+6,y+h-9,x+17,y+h-9,"#8b3f3d",3);line(x+w-17,y+h-9,x+w-6,y+h-9,"#8b3f3d",3);round(x-5,y+43,8,9,3,col);round(x+w-3,y+43,8,9,3,col)}
- function furniture(r){const {w,h,kind}=r;c.save();c.translate(r.x,r.y);c.beginPath();c.rect(3,3,w-6,h-6);c.clip();
+ function furniture(r){const {w,h,kind}=r;c.save();c.translate(r.x,r.y);if(r.polygon){roomPath(r,true);c.clip()}else{c.beginPath();c.rect(3,3,w-6,h-6);c.clip()}
   switch(kind){
+  case "bayformal":
+  rug(31,102,w-69,151,"#e5e3dd");sofa(95,112,184,51);sofa(79,175,78,42,Math.PI/2);coffee(153,177,104,48,true);chair(305,182,43,43);chair(305,232,43,43,Math.PI);cabinet(65,267,205,16);
+  chair(170,24,36,39);chair(242,24,36,39);circle(226,43,14,"#9b7a5d","#6d5846");plant(329,53,13);plant(30,143,14);break;
+  case "baysun":
+  rug(45,75,w-75,85);sofa(66,84,186,44);coffee(130,136,68,30,true);chair(300,32,40,40);circle(346,83,16,"#ad947b","#7d6c5c");plant(370,93,12);plant(24,93,12);break;
+  case "olliebed":
+  rug(85,95,153,174,"#dcdad4");bed(109,105,104,142,"#c2a26c");nightstand(84,111);nightstand(218,111);round(111,255,100,22,6,"#a58b6d");chair(20,158,43,44);circle(46,220,16,"#9b7a5d","#7f654f");plant(28,245,12);round(161,14,94,27,5,"#e5dbcb","#b6a58f");plant(239,58,11);break;
+  case "olliemusic":
+  rug(11,100,w-22,166,"#dfd2bf");desk(13,77,w-26,30);rect(37,80,50,17,"#3b3733","#201d1b");
+  sofa(13,238,w-26,40);coffee(32,181,68,34,true);
+  c.save();c.translate(106,155);c.rotate(.35);circle(0,0,15,"#986d44","#624a31");circle(0,-13,10,"#b09065");rect(-3,-51,6,43,"#79572d");round(-5,-56,10,9,2,"#4f3a2c");circle(0,-2,4,"#4c3926");c.restore();break;
+  case "olliebath":
+  tub(8,8,w-16,37);shower(w-53,61,45,56);toilet(w-42,116);vanity(10,119,54,27);break;
+  case "heejinbed":
+  rug(55,19,148,163,"#e5d8cd");bed(84,25,95,130,"#b9a29c");nightstand(58,30);nightstand(183,30);round(87,164,91,24,5,"#a48f82");chair(15,170,29,30);plant(24,25,11);break;
+  case "heejincloset":
+  cabinet(8,10,25,70);cabinet(8,155,25,24);cabinet(40,10,63,25);cabinet(w-29,78,20,84);cabinet(47,155,w-88,24);
+  round(63,62,53,76,6,"#e5dbcb","#a69a8a");for(let j=0;j<4;j++)rect(70,70+j*14,39,9,["#ad8877","#d1b29a","#8d8179","#ebdfd1"][j]);break;
+  case "heejinvanity":
+  desk(13,17,92,28);circle(35,30,12,"#d9e3e1","#9a9992");chair(165,73,33,37,Math.PI);round(125,17,78,25,5,"#d2baa7");break;
+  case "heejinbath":
+  tub(10,10,w-20,39);shower(w-66,64,55,58);toilet(w-48,123);vanity(10,132,78,27);break;
+  case "heejinentry":
+  sofa(185,15,148,42);coffee(239,62,57,25,true);cabinet(14,72,103,18);plant(17,20,12);break;
+  case "sidebalcony":
+  plant(20,18,10);chair(14,43,29,31);circle(55,80,15,"#a89b88","#7c7063");break;
   case "pool":round(6,6,w-12,h-12,12,"#bcbdaf","#a5a79b");round(15,15,w-30,h-30,8,"#79aeb7","#608993");for(let i=0;i<5;i++)line(25+i*7,20,25+i*7,h-20,"#b3d3d5",1.2);for(let i=1;i<4;i++)line(65,15+i*(h-30)/4,w-22,15+i*(h-30)/4,"#a8cdd0",.8);break;
   case "void":rect(4,4,w-8,h-8,"#d6cdc1");c.save();c.beginPath();c.rect(4,4,w-8,h-8);c.clip();for(let i=-h;i<w;i+=20)line(i,h,i+h,0,"#aa9c8b88",1);c.restore();break;
   case "nygreat":rug(25,40,w-50,h-83,"#e5e3dd");sofa(69,55,w-139,55);sofa(75,115,125,48,Math.PI/2);coffee(w/2-54,131,108,56,true);chair(w-68,129,45,45);chair(w-68,190,45,45);cabinet(115,h-36,w-211,19);rect(145,h-40,w-271,6,"#282728");plant(w-30,28,14);break;
@@ -4621,19 +4655,21 @@ function drawHanPlan(c,plan,level,selection="",scale=2){
  c.setTransform(scale,0,0,scale,0,0);rect(0,0,plan.width||1000,plan.height||735,warm?"#f7f2e8":"#f7f6f3");
  c.save();c.shadowBlur=13;c.shadowColor="#34343628";c.shadowOffsetY=6;poly(plan.shell,"#f0efeb");c.restore();
  poly(plan.shell,stone);
- for(const r of plan.rooms)flooring(r.x,r.y,r.w,r.h,r.kind);
+ for(const r of plan.rooms){c.save();if(r.polygon){roomPath(r);c.clip()}flooring(r.x,r.y,r.w,r.h,r.kind);c.restore()}
  for(const r of plan.rooms)furniture(r);
- for(const r of plan.rooms)if(r.wall!==false){c.strokeStyle=wall;c.lineWidth=5;c.strokeRect(r.x,r.y,r.w,r.h)}
+ for(const r of plan.rooms)if(r.wall!==false){c.strokeStyle=wall;c.lineWidth=5;if(r.polygon){roomPath(r);c.stroke()}else c.strokeRect(r.x,r.y,r.w,r.h)}
  poly(plan.shell,null,wall,8);
  for(const [x,y,X,Y] of plan.rails){line(x,y,X,Y,"#7e8580",2);const n=Math.max(1,Math.round(Math.hypot(X-x,Y-y)/25));for(let k=0;k<=n;k++)circle(x+(X-x)*k/n,y+(Y-y)*k/n,1.7,"#757d76")}
  function gap(axis,x,y,w){axis==="h"?line(x,y,x+w,y,stone,10):line(x,y,x,y+w,stone,10)}
  for(const o of plan.openings)gap(o.axis,o.x,o.y,o.w);
  for(const a of plan.windows){const{axis,x,y,w,sliding}=a;if(axis==="h"){line(x,y,x+w,y,glass,8);line(x,y-2,x+w,y-2,"#f9fbfa",1.4);line(x,y+2,x+w,y+2,"#f9fbfa",1.4);for(let i=1;i<Math.ceil(w/83);i++)line(x+w*i/Math.ceil(w/83),y-4,x+w*i/Math.ceil(w/83),y+4,"#677b7d",1.4);if(sliding)line(x+w*.25,y-5,x+w*.75,y-5,"#5a6f70",2.4);}else{line(x,y,x,y+w,glass,8);line(x-2,y,x-2,y+w,"#f9fbfa",1.4);line(x+2,y,x+2,y+w,"#f9fbfa",1.4);for(let i=1;i<Math.ceil(w/83);i++)line(x-4,y+w*i/Math.ceil(w/83),x+4,y+w*i/Math.ceil(w/83),"#677b7d",1.4);if(sliding)line(x-5,y+w*.25,x-5,y+w*.75,"#5a6f70",2.4);}}
+ for(const [x,y,X,Y] of (plan.diagWindows||[])){line(x,y,X,Y,glass,8);line(x+2,y-2,X+2,Y-2,"#f9fbfa",1.5);line(x-2,y+2,X-2,Y+2,"#f9fbfa",1.5)}
  for(const a of plan.doors){const{axis,x,y,w,sign}=a;gap(axis,x,y,w);c.save();c.translate(x,y);if(axis==="v"){c.rotate(Math.PI/2);c.scale(1,-sign)}else c.scale(1,sign);line(0,0,0,w,"#717576",1.6);c.beginPath();c.arc(0,0,w,0,Math.PI/2);c.strokeStyle="#848888";c.lineWidth=.9;c.stroke();circle(0,0,1.5,"#575b5e");c.restore()}
  // Labels have dedicated spaces and retain the building's original monochrome palette.
  for(const r of plan.rooms){const pos=r.label||[r.x+r.w/2,r.y+r.h-15];text(r.name,pos[0],pos[1],r.labelSize||(warm?22:19),r.vertical)}
- if(selection){const r=plan.rooms.find(x=>x.id===selection);if(r){c.save();c.strokeStyle="#966bab";c.lineWidth=3;c.setLineDash([8,5]);c.strokeRect(r.x+4,r.y+4,r.w-8,r.h-8);c.restore()}}
+ if(selection){const r=plan.rooms.find(x=>x.id===selection);if(r){c.save();c.strokeStyle="#966bab";c.lineWidth=3;c.setLineDash([8,5]);if(r.polygon){roomPath(r);c.stroke()}else c.strokeRect(r.x+4,r.y+4,r.w-8,r.h-8);c.restore()}}
 }
+
 function residenceHan(){return '<section class="residence-page han-residence"><div class="journal-return"><a class="back-link" href="#lifestyle/places"><i class="warm-chevron left" aria-hidden="true"></i> Living spaces</a></div><header class="editorial-head"><h1>Yeyoung’s Place.</h1><p>韓家・首爾城北洞｜現代獨棟住宅</p></header><div id="han-house"><div class="residence-floor-head"><strong id="han-floor-title"></strong><button id="han-zoom" type="button" aria-pressed="false">放大平面圖 ＋</button></div><figure class="residence-plan han-plan-viewport"><canvas width="2000" height="1470" role="img" aria-label="韓家住宅平面圖"></canvas></figure><div class="residence-floors" role="group" aria-label="樓層切換">'+["B1","1F","2F","3F","4F"].map((n,i)=>'<button type="button" data-han-floor="'+i+'" aria-pressed="'+(i===1)+'">'+n+'</button>').join("")+'</div><div class="han-space-control"><label for="han-room-select">查看空間</label><select id="han-room-select"><option value="">點選任一空間</option></select></div><div class="residence-floor-note" aria-live="polite"><strong class="residence-room-name" id="han-room-title"></strong><div id="han-room-desc"></div></div></div></section>'}
 function mountResidenceHan(){
  const root=document.getElementById("han-house");if(!root)return;
@@ -4744,6 +4780,62 @@ function nyLivingPlans(){
  core(p);
  plans.push(p);
  return plans;
+}
+
+// A concept variation; the delivered production site is unchanged.
+function nyAsymPlans(){
+ const [p,q]=nyLivingPlans();
+ const upperOutline=[[85,85],[180,85],[180,35],[390,35],[445,90],[445,245],[1055,245],[1055,85],[1280,85],[1280,45],[1395,45],[1460,110],[1460,420],[1415,420],[1415,900],[85,900],[85,330],[35,330],[35,145],[85,95]];
+ p.shell=[[85,85],[180,85],[180,35],[390,35],[445,90],[445,245],[1055,245],[1055,85],[1280,85],[1280,45],[1395,45],[1460,110],[1460,420],[1415,420],[1415,900],[1045,900],[1045,865],[775,865],[775,900],[85,900],[85,330],[35,330],[35,145],[85,95]];
+ q.shell=upperOutline;
+ const room=(p,id)=>p.rooms.find(r=>r.id===id);
+ const adjust=(p,id,changes)=>Object.assign(room(p,id),changes);
+ const r=(p,id,name,x,y,w,h,kind,description,opt={})=>p.rooms.push({id,name,x,y,w,h,kind,description,...opt});
+ const D=(p,axis,x,y,w,sign=1)=>p.doors.push({axis,x,y,w,sign});
+ const O=(p,axis,x,y,w)=>p.openings.push({axis,x,y,w});
+ const W=(p,axis,x,y,w,sliding=false)=>p.windows.push({axis,x,y,w,sliding});
+ const rail=(p,x,y,X,Y)=>p.rails.push([x,y,X,Y]);
+ // 1F: stepped reception wing, chamfered sunroom, recessed entrance under the second-floor canopy.
+ adjust(p,"formal",{x:35,y:35,w:410,h:295,kind:"bayformal",polygon:[[85,85],[180,85],[180,35],[390,35],[445,90],[445,330],[35,330],[35,145],[85,95]],label:[240,309],description:"西翼正式會客廳設主沙發組、茶几及凸窗休息座，斜角落地窗面向庭院；入口與爸爸書房分開。"});
+ adjust(p,"sunroom",{x:1055,y:45,w:405,h:200,kind:"baysun",polygon:[[1055,85],[1280,85],[1280,45],[1395,45],[1460,110],[1460,245],[1055,245]],label:[1300,225],description:"東翼陽光房沿斜角外牆配置閱讀座及休息沙發，面向庭院的玻璃拉門連接室外。"});
+ adjust(p,"kitchen",{w:405,polygon:[[1055,245],[1460,245],[1460,420],[1415,420],[1415,520],[1055,520]],label:[1235,497]});
+ adjust(p,"entry",{polygon:[[605,758],[1055,758],[1055,900],[1045,900],[1045,865],[775,865],[775,900],[605,900]],label:[860,839],description:"內凹玄關位於南側，入戶門外設有遮蔽式門廊。換鞋座、鞋衣收納與公共走道相連。"});
+ r(p,"porch","門廊",775,865,270,35,"hall","二樓外挑的屋簷遮蔽南側入戶門廊，正門與地下車庫車道分開。",{wall:false,outdoor:true,label:[910,884],labelSize:16});
+ p.windows=p.windows.filter(a=>!((a.axis==="h"&&a.y===85)||(a.axis==="v"&&[85,1415,445].includes(a.x)&&a.y<330)));
+ W(p,"h",190,35,188);W(p,"v",35,161,145);W(p,"v",445,105,110);
+ // Corner glass, drawn as a continuous diagonal glazing segment.
+ p.diagWindows=[[390,35,445,90],[1395,45,1460,110]];
+ W(p,"h",1080,85,178);W(p,"h",1290,45,92);W(p,"v",1460,125,98);W(p,"v",1460,270,126);W(p,"v",1415,438,64);
+ p.doors=p.doors.filter(d=>!(d.axis==="h"&&d.y===900&&d.x===830));D(p,"h",830,865,86,-1);
+ // 2F: discard mirror-image suites, keep upper lounge and parents' section.
+ q.rooms=q.rooms.filter(r=>!r.id.startsWith("dantae-")&&!r.id.startsWith("heejin-"));
+ q.doors=q.doors.filter(d=>d.y>=610);
+ q.openings=q.openings.filter(o=>o.y>=610);
+ q.windows=q.windows.filter(w=>w.y>=610||(w.axis==="h"&&w.y===245&&w.x===790));
+ q.rails=q.rails.filter(a=>a[0]===790||a[0]===445);
+ // Oliver: bedroom with reading bay, adjacent music lounge, diagonal wet room.
+ r(q,"dantae-bed","丹泰臥室",35,35,270,315,"olliebed","臥室位於西北側，設大床、凸窗閱讀角與休息座。床區與東南側衛浴之間由私人起居區及前廳分隔。",{polygon:[[85,85],[180,85],[180,35],[305,35],[305,350],[85,350],[85,330],[35,330],[35,145],[85,95]],label:[172,327]});
+ r(q,"dantae-music","吉他・遊戲區",305,35,140,315,"olliemusic","臥室東側的獨立休閒空間設遊戲書桌、吉他及小沙發，經寬幅開口連接臥室。",{polygon:[[305,35],[390,35],[445,90],[445,350],[305,350]],label:[375,324],labelSize:16});
+ r(q,"dantae-closet","丹泰更衣室",85,350,135,170,"closet","更衣室位於床區南側，入口直接由臥室進入，衣櫃沿兩側配置。",{label:[152,500],labelSize:17});
+ r(q,"dantae-vest","丹泰私人前廳",220,350,85,170,"hall","套房入口通往臥室及東側衛浴，衣物區另設獨立入口。",{wall:false,vertical:true,label:[263,455],labelSize:16});
+ r(q,"dantae-bath","丹泰衛浴",305,350,140,170,"olliebath","浴缸、淋浴、馬桶及洗手檯集中於東南側獨立衛浴，與睡眠區呈對角配置。",{label:[375,496],labelSize:17});
+ O(q,"v",305,220,78);O(q,"h",220,350,85);D(q,"h",132,350,44,1);D(q,"v",305,410,44,1);D(q,"h",240,520,46,-1);
+ W(q,"h",190,35,112);W(q,"v",35,162,143);W(q,"h",310,35,68);W(q,"v",445,105,98);
+ // Heejin: side balcony, independent walk-in dressing gallery and vanity salon, larger entry lounge.
+ r(q,"heejin-bed","熙瑾臥室",1055,85,225,220,"heejinbed","臥室面向庭院，配置大床、床尾長凳及閱讀角，西側玻璃拉門直接通往私人陽台。",{label:[1167,287],labelSize:19});
+ r(q,"heejin-closet","衣帽・配件間",1280,45,180,190,"heejincloset","東北側衣帽間沿斜角外牆配置衣櫃、包包及配件展示櫃，中央設整理檯，入口朝向臥室。",{polygon:[[1280,45],[1395,45],[1460,110],[1460,235],[1280,235]],label:[1370,215],labelSize:17});
+ r(q,"heejin-vanity","梳妝・閱讀區",1055,305,225,115,"heejinvanity","梳妝與閱讀區設專屬梳妝檯、鏡面及閱讀座椅，連接臥室與私人起居廳。",{wall:false,label:[1167,405],labelSize:18});
+ r(q,"heejin-bath","熙瑾衛浴",1280,235,180,185,"heejinbath","衛浴配置浴缸、淋浴、馬桶及洗手檯，入口朝向梳妝區，與衣帽間入口分離。",{label:[1370,405],labelSize:18});
+ r(q,"heejin-entry","熙瑾私人起居廳",1055,420,360,100,"heejinentry","獨立起居廳設沙發及收納，從家庭走道進入後連接梳妝區與臥室。",{label:[1235,503],labelSize:19});
+ O(q,"h",1135,305,84);O(q,"h",1105,420,118);D(q,"h",1205,520,46,-1);D(q,"v",1280,150,44,1);D(q,"v",1280,315,44,1);
+ W(q,"h",1080,85,174);W(q,"v",1460,120,95);W(q,"v",1460,256,120);W(q,"h",1290,45,92);
+ q.diagWindows=[[390,35,445,90],[1395,45,1460,110]];
+ // Balcony is on the inner garden side, and is added after the open-air court for hit precedence.
+ r(q,"heejin-balcony","私人陽台",965,106,90,128,"sidebalcony","臥室西側的小陽台面向庭院，配置單椅、小桌及植栽。",{wall:false,outdoor:true,label:[1040,173],vertical:true,labelSize:15});
+ rail(q,965,106,1055,106);rail(q,965,106,965,234);rail(q,965,234,1055,234);W(q,"v",1055,133,77,true);
+ // Avoid room labels touching furniture and distinguish two private wings in the overview.
+ room(q,"backyard-view").label=[730,112];
+ return [p,q];
 }
 
 function residenceSeoul(){return '<section class="residence-page han-residence yu-residence"><div class="journal-return"><a class="back-link" href="#lifestyle/places"><i class="warm-chevron left" aria-hidden="true"></i> Living spaces</a></div><header class="editorial-head"><h1>Ollie’s Place.</h1><p>柳家・首爾漢南洞｜雙層住宅</p></header><div id="yu-seoul-duplex"><div class="residence-floor-head"><strong id="ys-floor-title">12F / 家庭生活與接待</strong><button id="ys-zoom" type="button" class="residence-zoom" aria-pressed="false">放大平面圖 ＋</button></div><figure class="residence-plan han-plan-viewport"><canvas id="ys-plan" width="1760" height="1500" role="img" aria-label="柳家韓國住宅平面圖"></canvas></figure><div class="residence-floors" role="group" aria-label="樓層切換"><button type="button" data-floor="0" aria-pressed="true">12F</button><button type="button" data-floor="1" aria-pressed="false">13F</button></div><div class="han-space-control"><label for="ys-room-select">查看空間</label><select id="ys-room-select"><option value="">點選任一空間</option></select></div><div class="residence-floor-note" aria-live="polite"><strong class="residence-room-name" id="ys-room-title">點選任一空間</strong><div id="ys-room-desc">父母套房、開放式客餐廚及家庭工作空間位於十二樓，家事區與公共動線分開。</div></div></div></section>'}
@@ -4894,8 +4986,6 @@ function storyPage(parts,sub){
  return title+controls+(events.length?(view==="horizontal"?timelineHorizontal(events,view,cat):timelineVertical(events,view,cat)):empty());
 }
 
-const albumAll="all";
-const albumCharacters=[["all","ALL"],["柳丹泰","유"],["韓奕煐","한"],["雙人","유&한"],["其他","OTHER"]];
 function albumOrdered(){
  return D.album.map((item,index)=>({item,index})).sort((a,b)=>{
   const value=x=>typeof x.item.order==="number"&&Number.isFinite(x.item.order)?x.item.order:(x.index+1)*10;
@@ -4905,11 +4995,11 @@ function albumOrdered(){
 function albumFilters(parts){
  let character="all";
  try{character=decodeURIComponent(parts[1]||"all")}catch{}
- return {character:albumCharacters.some(([k])=>k===character)?character:albumAll};
+ character=albumCategoryKey(character);return {character:albumCharacters.some(([k])=>k===character)?character:albumAll};
 }
 function albumRoute(f){return f.character===albumAll?"album":"album/"+encodeURIComponent(f.character)}
 function albumShown(f){
- return albumOrdered().filter(x=>f.character===albumAll||x.category===f.character);
+ return albumOrdered().filter(x=>f.character===albumAll||albumCategoryKey(x.category)===f.character);
 }
 function albumArtist(x){return x.artist||"未填寫"}
 function albumRatio(x){return /^\d+\/[1-9]\d*$/.test(x.ratio||"")&&Number(x.ratio.split("/")[0])>0?x.ratio:"4/5"}
@@ -5012,9 +5102,9 @@ content.addEventListener("click",e=>{
  rail.scrollTo({left:Math.max(0,Math.min(max,target)),behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
 });
 function albumPage(parts){
- const f=albumFilters(parts),shown=albumShown(f),styles=["all","dantae","yeyoung","pair","other"],labels=["All","유","한","유&한","Other"];
+ const f=albumFilters(parts),shown=albumShown(f);
  return '<section class="album-page gallery-issue gallery-exhibition-page">'+editorialHead("The gallery.","委託稿件收藏")+
- '<nav class="gallery-index" aria-label="角色分類">'+albumCharacters.map(([k],i)=>'<a class="index-'+styles[i]+'" href="#'+albumRoute({character:k})+'" aria-label="'+esc(k==="all"?"全部作品":k)+'" '+(f.character===k?'aria-current="true"':'')+'><span>'+esc(labels[i])+'</span></a>').join("")+'</nav>'+
+ '<nav class="gallery-index" aria-label="角色分類">'+albumCharacters.map(([k,label,style])=>'<a class="index-'+style+'" href="#'+albumRoute({character:k})+'" aria-label="'+esc(label)+'" '+(f.character===k?'aria-current="true"':'')+'><span>'+esc(label)+'</span></a>').join("")+'</nav>'+
  (shown.length?albumExhibition(shown)+'<section class="gallery-archive" aria-labelledby="galleryArchiveTitle"><div class="gallery-section-heading"><h2 id="galleryArchiveTitle">Collection.</h2><span>'+shown.length+' 件作品</span></div>'+albumCollage(shown)+'</section>':empty("這個分類目前沒有作品。"))+'</section>';
 }
 function albumVersions(x){
@@ -5027,7 +5117,7 @@ function albumModalShow(index,version=0){
  const x=albumModalList[index],versions=albumVersions(x),artist=albumArtist(x),safeUrl=typeof x.artistUrl==="string"&&/^https?:\/\//i.test(x.artistUrl)?x.artistUrl:"";
  albumVersionIndex=Math.max(0,Math.min(versions.length-1,version));
  const selected=versions[albumVersionIndex],label=i=>i===0?"主圖":"差分 "+i;
- const details=[[ "角色",x.category==="雙人"?"柳韓":x.category],["委託日期",x.date||"尚未填寫"]];
+ const details=[[ "分類",albumCategoryLabel(x.category)],["委託日期",x.date||"尚未填寫"]];
  const picker=versions.length>1?'<div class="album-variant-picker"><div class="album-variant-tools"><button type="button" data-album-variant-step="-1" aria-label="上一個差分" '+(albumVersionIndex===0?'disabled':'')+'><i class="warm-chevron left" aria-hidden="true"></i></button><span>'+label(albumVersionIndex)+' · '+(albumVersionIndex+1)+' / '+versions.length+'</span><button type="button" data-album-variant-step="1" aria-label="下一個差分" '+(albumVersionIndex===versions.length-1?'disabled':'')+'><i class="warm-chevron" aria-hidden="true"></i></button></div><div class="album-variant-list" aria-label="圖片差分">'+versions.map((v,i)=>'<button type="button" data-album-variant="'+i+'" aria-current="'+(i===albumVersionIndex?'true':'false')+'" aria-label="'+label(i)+'"><span class="album-watermarked variant-thumb">'+(v.image?'<img draggable="false" src="'+path(v.image)+'" alt="" loading="lazy">':'<span>IMAGE</span>')+'</span><span>'+label(i)+'</span></button>').join("")+'</div></div>':'';
  modal.classList.add("album-dialog");
  $("#dialogTitle").textContent="Gallery";
@@ -5403,8 +5493,8 @@ function siblingNext(parts,sub){
   return nextAfter(entries,event?"story/event/"+event.id+"/collection/"+k:"story/"+s.id);
  }
  if(page==="album"){
-  const f=albumFilters(parts),labels=["All","유","한","유&한","Other"];
-  return nextAfter(albumCharacters.map(([k],i)=>[albumRoute({character:k}),labels[i]]),albumRoute(f));
+  const f=albumFilters(parts);
+  return nextAfter(albumCharacters.map(([k,label])=>[albumRoute({character:k}),label]),albumRoute(f));
  }
  if(page==="outfit"){const p=outfitPerson(sub);return p?(p.id==="dantae"?["outfit/yeyoung","Han Yeyoung."]:["outfit/dantae","Yu Dantae."]):null;}
  if(page==="ref"){
