@@ -2434,6 +2434,44 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .han-residence .residence-zoom{border:0;background:transparent;color:#442216;font:600 12px/1.3 system-ui,sans-serif;min-height:36px;white-space:nowrap;padding:4px 2px}
 .han-residence .residence-zoom:focus-visible{outline:2px solid #9166a2;outline-offset:2px}
 .yu-residence .han-plan-viewport.han-zoomed canvas{width:max(100%,1100px)}
+
+/* R8 — repeated editorial navigation, portrait-friendly story covers, and every uploaded QQ. */
+.lifestyle-tile{position:relative}
+.lifestyle-tile-arrow{position:absolute;inset:clamp(8px,2.2vw,16px) clamp(9px,2.5vw,18px) auto auto;font:600 clamp(15px,3.8vw,24px)/1 system-ui,sans-serif;color:inherit;pointer-events:none}
+.lifestyle-bag{padding-right:clamp(20px,5vw,34px)}
+.lifestyle-bag>.lifestyle-icon{margin-top:14px}
+.lifestyle-columns .lifestyle-tile{padding-top:clamp(28px,7vw,42px)}
+.cocoa-editorial .journal-collection-head{border:0;margin-bottom:16px;padding:clamp(15px,4vw,30px);box-shadow:none}
+.cocoa-editorial .journal-collection-head.has-story-cover{grid-template-columns:minmax(0,58fr) minmax(0,42fr);align-items:center;gap:clamp(10px,3vw,24px);padding:clamp(12px,3.4vw,26px)}
+.cocoa-editorial .journal-collection-head.has-story-cover .journal-collection-copy{padding:0;min-width:0}
+.cocoa-editorial .journal-collection-head.has-story-cover h1{font-size:clamp(26px,7vw,54px);line-height:1.02;margin:9px 0 10px;overflow-wrap:normal}
+.cocoa-editorial .journal-collection-head p{font-size:var(--yh-body-size);line-height:1.55}
+.cocoa-editorial .journal-collection-cover{min-height:0;min-width:0;background:transparent;align-self:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.cocoa-editorial .journal-collection-cover img{width:auto;height:auto;max-width:100%;max-height:clamp(108px,37vw,260px);object-fit:contain}
+.journal-collection-cover:has(img[data-yh-pending="failed"]) .journal-cover-error{color:#442216}
+.cocoa-editorial .journal-collection-list{display:grid;gap:0}
+.cocoa-editorial .journal-collection-list .chapter-item{grid-template-columns:minmax(54px,17%) minmax(0,1fr) 12px;gap:clamp(10px,3vw,22px);align-items:center;padding:clamp(15px,4vw,25px) 4px;background:transparent}
+.cocoa-editorial .journal-collection-list .chapter-item:nth-child(3n+1){background:transparent}
+.cocoa-editorial .journal-collection-list .chapter-item:hover{background:#fff8dc}
+.cocoa-editorial .chapter-date{align-self:stretch;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;border-right:1px solid #c6b2a1;gap:3px;padding-right:5px;font-variant-numeric:tabular-nums;min-width:0}
+.cocoa-editorial .chapter-date .chapter-year{font:500 11px/1.2 system-ui,sans-serif;letter-spacing:.08em;color:#806e65}
+.cocoa-editorial .chapter-date strong{font:700 italic clamp(19px,4.7vw,31px)/1.1 Georgia,serif;letter-spacing:-.055em;color:#442216}
+.cocoa-editorial .chapter-date small{font-size:10px;overflow-wrap:anywhere;color:#806e65}
+.cocoa-editorial .chapter-item .chapter-copy h2{font-size:var(--yh-subheading-size);line-height:1.42;margin:0 0 8px;font-weight:750;overflow-wrap:anywhere}
+.cocoa-editorial .journal-collection-list .chapter-item .chapter-number{display:block;margin-bottom:5px;padding:0;font-size:11px;letter-spacing:.08em}
+.cocoa-editorial .journal-collection-list .chapter-copy .story-ages{gap:5px;margin:0;align-items:center}
+.cocoa-editorial .journal-collection-list .chapter-copy .meta{font-size:var(--yh-caption-size);margin-top:8px;color:#806e65}
+.cocoa-editorial .journal-collection-list .chapter-copy p{margin-top:8px}
+.cocoa-editorial .story-ages .age-caio,.cocoa-editorial .story-ages .age-dohwan{display:inline-block;color:#442216;font-weight:650;white-space:nowrap;border-radius:3px;padding:3px 7px;background:#eee5db}
+.cocoa-editorial .story-ages .age-dohwan{background:#e9e1ed}
+.cocoa-editorial .warm-qq-track{--qq-size:clamp(54px,14vw,80px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,72px),1fr));gap:4px 6px;height:auto;min-width:0;overflow:hidden;padding:7px 2px 2px}
+.cocoa-editorial .warm-qq-track .warm-runner{position:relative;inset:auto;width:100%;height:var(--qq-size);min-width:0;animation:none}
+.cocoa-editorial .warm-runner-motion{position:absolute;bottom:0;left:0;width:min(100%,var(--qq-size));height:100%;animation:qq-lane-walk 3.8s ease-in-out infinite alternate;animation-delay:var(--runner-delay)}
+.cocoa-editorial .warm-runner-motion img{display:block;width:100%;height:100%;object-fit:contain}
+@keyframes qq-lane-walk{from{left:0}to{left:max(0px,calc(100% - var(--qq-size)))}}
+.warm-qq-track.paused .warm-runner-motion,.archive-entry .warm-runner-motion{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.cocoa-editorial .warm-runner-motion,.cocoa-editorial .warm-runner-motion img{animation:none}.cocoa-editorial .warm-runner-motion{left:50%;transform:translateX(-50%)}}
+@media(max-width:350px){.cocoa-editorial .journal-collection-head.has-story-cover h1{font-size:25px}.cocoa-editorial .journal-collection-list .chapter-item{gap:8px;grid-template-columns:52px minmax(0,1fr) 10px}.cocoa-editorial .journal-collection-list .chapter-copy .story-ages span{font-size:10px;padding:2px 5px}.lifestyle-columns .lifestyle-tile{padding-top:28px}}
 </style></head>
 <body><main class="desktop">
 <div class="archive-folder-scene" hidden aria-hidden="true">
@@ -2961,8 +2999,10 @@ const YH_SOCIAL_DEFAULTS=[
 function yhSocialDefaults(data){
  // Keep existing cover records and supply only missing optional slots.
  if(Array.isArray(data.cover))while(data.cover.length<2)data.cover.push({name:"",image:"",tone:data.cover.length?"purple":"gold"});
- const qq=Array.isArray(data.homeQQ)?data.homeQQ:[];
- data.homeQQ=[["pair","雙人 QQ（目前）"],["dantae","丹泰單人 QQ"],["yeyoung","奕煐單人 QQ"]].map(([id,title])=>({id,title,image:qq.find(x=>x.id===id)?.image||""}));
+ // Existing QQ slots and every additional upload survive a cloud reload.
+ const qqDefaults=[["pair","雙人 QQ（目前）"],["dantae","丹泰單人 QQ"],["yeyoung","奕煐單人 QQ"]];
+ if(!Array.isArray(data.homeQQ))data.homeQQ=qqDefaults.map(([id,title])=>({id,title,image:""}));
+ else data.homeQQ=data.homeQQ.map((x,i)=>({...x,title:x.title||qqDefaults.find(([id])=>id===x.id)?.[1]||"QQ 人 "+(i+1),image:typeof x.image==="string"?x.image:""}));
  if(!Array.isArray(data.socialAccounts))data.socialAccounts=JSON.parse(JSON.stringify(YH_SOCIAL_DEFAULTS));
  if(!Array.isArray(data.socialPosts))data.socialPosts=[];
  if(!Array.isArray(data.inbox))data.inbox=[];
@@ -3130,7 +3170,7 @@ const YHCloud=(()=>{
  function safeData(d){
   if(!d||!["cover","profiles","stories","timeline","daily","album","outfits","refs"].every(k=>Array.isArray(d[k]))||!["dantae","yeyoung","couple"].every(id=>d.profiles.some(p=>p.id===id&&Array.isArray(p.facts)&&Array.isArray(p.sections)))||!d.refGuide?.height||!d.refGuide?.characters?.dantae||!d.refGuide?.characters?.yeyoung||!d.refGuide?.styling?.dantae||!d.refGuide?.styling?.yeyoung||!d.wardrobes)return false;
   if(d.storyCovers!==undefined&&(!Array.isArray(d.storyCovers)||d.storyCovers.length!==3||!["couple","hanhwan","aoliu"].every(id=>d.storyCovers.some(a=>a?.id===id&&typeof a.image==="string"))))return false;
-  if(d.homeQQ!==undefined&&(!Array.isArray(d.homeQQ)||d.homeQQ.length!==3||!["pair","dantae","yeyoung"].every(id=>d.homeQQ.some(a=>a?.id===id&&typeof a.image==="string"))))return false;
+  if(d.homeQQ!==undefined&&(!Array.isArray(d.homeQQ)||d.homeQQ.some(a=>!a||typeof a.id!=="string"||!a.id||typeof a.image!=="string"||a.title!==undefined&&typeof a.title!=="string")||new Set(d.homeQQ.map(a=>a.id)).size!==d.homeQQ.length))return false;
   if(d.socialAccounts!==undefined&&(!Array.isArray(d.socialAccounts)||d.socialAccounts.length!==2||!["dantae","yeyoung"].every(id=>d.socialAccounts.some(a=>a?.id===id&&typeof a.handle==="string"&&/^[A-Za-z0-9_.]{1,30}$/.test(a.handle)&&typeof a.image==="string"))))return false;
   if(d.socialPosts!==undefined&&(!Array.isArray(d.socialPosts)||d.socialPosts.some(p=>!p||typeof p.id!=="string"||!["dantae","yeyoung"].includes(p.category)||!["post","highlight"].includes(p.kind)||typeof p.image!=="string")))return false;
   const commentValid=m=>m&&typeof m.account==="string"&&typeof m.text==="string"&&typeof m.translation==="string";
@@ -3381,7 +3421,6 @@ const YHCloud=(()=>{
  addEventListener("hashchange",()=>{if(!hash().startsWith("share/")){sharedToken="";shared=null;sharedLoading=false}});
  return {get ready(){return ready},get owner(){return owner},get publicReady(){return publicReady},get busy(){return busy},get orderCount(){return orders.length},init,loginView,waitView,closedView,controls,saveDraft,submit,change,click,imageURL,upload,sharedView,orderList};
 })();
-
 </script>
 <script>
 /* YH cloud draft editor: owner verification and RLS-protected saves. */
@@ -3418,7 +3457,7 @@ const YHAdmin=(()=>{
  }
  function formField(v,p,g,k,label){
   const l=e(label||(g==="socialAccounts"&&k==="name"?"顯示名稱":labels[k])||k), a=' data-yh-field="'+pathstr(p)+'"';
-  if(k==="id"||g==="homeQQ"&&k==="title")return '';
+  if(k==="id")return '';
   if(Array.isArray(v)){
    if(k==="facts")return '<fieldset><legend>'+l+'</legend><div class="admin-fields">'+v.map((x,i)=>formField(x[1],[...p,i,1],g,"fact",x[0])).join("")+'</div></fieldset>';
    if(k==="sections")return '<fieldset><legend>'+l+'</legend>'+v.map((x,i)=>'<details class="admin-section"><summary>'+e(x.title)+'</summary>'+formField(x.items,[...p,i,"items"],g,"items")+'</details>').join("")+'</fieldset>';
@@ -3665,7 +3704,22 @@ const YHAdmin=(()=>{
  function recordCards(g){const a=records(g);return '<div class="admin-list">'+a.map((r,i)=>{const x=get(window.YH_DATA,r.p),image=x.image||x.portrait?.image;return (g==="album"?'<div class="admin-record-wrap">':"")+'<div class="admin-record"><button type="button" data-yh-open="'+i+'">'+(image?'<img src="'+e(YHCloud.imageURL(image))+'" alt="">':'<span class="admin-record-icon">'+(g==="album"||g==="outfits"||g==="refstyles"?"▧":"▤")+'</span>')+'<span><strong>'+e(r.label)+'</strong><small>'+e(g==="stories"?[storyCollectionLabel(storyCollection(x)),x.date].filter(Boolean).join(" · "):g==="album"?[albumCategoryLabel(x.category),x.artist].filter(Boolean).join(" · "):x.artist||x.credit||x.date||x.category||"")+'</small></span><span aria-hidden="true">›</span></button>'+ (["stories","timeline","daily","album","outfits","refstyles","socialPosts","inbox"].includes(g)?'<button class="admin-delete" type="button" data-yh-delete="'+i+'" aria-label="刪除 '+e(r.label)+'" '+(g==="album"?'aria-expanded="'+String(pendingAlbumDelete===x)+'" ':'')+(saving||YHCloud.busy?'disabled':'')+'>刪除</button>':"")+'</div>'+(g==="album"?albumDeletePanel(x)+'</div>':"")}).join("")+(a.length?"":'<p>尚無資料，請新增。</p>')+'</div>'}
  function commissionList(){return YHCloud.orderList()}
  function batchForm(){return '<form id="yhBatch" class="admin-editor"><h2>批次新增委託圖</h2><div class="admin-fields"><label class="admin-field">分類<select name="category">'+albumCategoryChoices().map(k=>'<option value="'+e(k)+'" '+(k==="雙人"?"selected":"")+'>'+e(albumCategoryLabel(k))+'</option>').join("")+'</select></label><label class="admin-field">繪師署名<input name="artist" required></label><label class="admin-field">繪師連結（選填）<input name="artistUrl" type="url"></label><label class="admin-field admin-wide">選擇多張圖片<input name="images" type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple required></label><label class="admin-check admin-wide"><input type="checkbox" name="asVariants" value="yes"> 同一件作品的主圖＋差分（第一張成功上傳的圖為主圖）</label></div><button class="admin-primary" '+(saving?'disabled':'')+'>上傳及儲存至私人草稿</button><p class="admin-status">'+e(notice)+'</p></form>'}
+ function qqBatchForm(){const count=(window.YH_DATA.homeQQ||[]).filter(x=>x.image).length;return '<form id="yhQQBatch" class="admin-editor"><h2>批次新增 QQ 人</h2><p class="admin-hint">目前有 '+count+' 張圖片。每張圖各自顯示一隻 QQ 人；新增不會覆蓋原圖。移除圖片後儲存，該隻就不會再出現。</p><label class="admin-field admin-wide">選擇圖片（可複選）<input name="images" type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple required '+(saving||YHCloud.busy?'disabled':'')+'></label><div class="admin-actions"><button class="admin-primary" '+(saving||YHCloud.busy?'disabled':'')+'>上傳及儲存至私人草稿</button></div><p class="admin-status" role="status">'+e(notice)+'</p></form>'}
+ async function batchQQ(ev){
+  ev.preventDefault();if(saving||!YHCloud.owner||YHCloud.busy)return;
+  const files=new FormData(ev.target).getAll("images").filter(x=>x.size);if(!files.length)return;
+  const data=window.YH_DATA,old=data.homeQQ.slice(),items=[],fails=[];saving=true;
+  try{
+   for(const file of files){
+    notice="QQ 人上傳中 "+(items.length+fails.length+1)+" / "+files.length;render();
+    try{items.push({id:uid(),title:"QQ 人 "+(old.length+items.length+1),image:await YHCloud.upload(file)})}catch(err){fails.push(file.name+"："+err.message)}
+   }
+   if(items.length){data.homeQQ.push(...items);await YHCloud.saveDraft(data);}
+   notice="已新增 "+items.length+" 張 QQ 人圖片。"+(fails.length?" 失敗 "+fails.length+" 張："+fails.join("；"):" 請發布網站。");
+  }catch(err){data.homeQQ=old;notice="儲存失敗，原圖未變更："+err.message}finally{saving=false;render()}
+ }
  async function batch(ev){
+  if(ev.target.id==="yhQQBatch")return batchQQ(ev);
   if(ev.target.id!=="yhBatch")return;ev.preventDefault();if(saving||!YHCloud.owner||YHCloud.busy)return;
   const f=new FormData(ev.target),files=f.getAll("images").filter(x=>x.size),items=[],fails=[];
   if(!files.length)return;
@@ -3688,9 +3742,9 @@ const YHAdmin=(()=>{
  const sorting=sortState?.g===g;
  const sortButton=sortableGroup(g)&&!sorting&&!(selection?.g===g&&!origin)?'<button type="button" data-yh-sort-start '+(saving||YHCloud.busy?'disabled':'')+'>調整排序</button>':"";
  const feedback=sortableGroup(g)&&sortFeedback?'<p class="admin-sort-saved" role="status">'+e(sortFeedback)+'</p>':"";
- return '<article class="admin-page"><div class="admin-title"><div><h1>YH 管理後台</h1><p>雲端管理 · 私人草稿 <small>版本 2026.12.31-r7</small></p></div><a href="#files">返回網站 ↗</a></div>'+(sorting?'<p class="admin-hint">先儲存排序，再發布網站。</p>':YHCloud.controls())+'<div class="admin-layout">'+nav+'<div class="admin-main">'+(!g?dashboard:'<div class="admin-section-title"><h2>'+e(title(g))+'</h2><div class="admin-title-actions">'+sortButton+(!sorting&&["stories","timeline","daily","album","outfits","refstyles","socialPosts","inbox"].includes(g)?'<button data-yh-action="add">＋ 新增</button>':"")+'</div></div>'+feedback+(sorting?sortPanel():g==="commissions"?commissionList():selection?.g===g&&!origin?editor():(g==="album"?batchForm():"")+recordCards(g)))+'</div></div><p class="admin-status" role="status">'+e(notice)+'</p>'+(g==="album"?albumDeleteFeedbackView():"")+'</article>';
+ return '<article class="admin-page"><div class="admin-title"><div><h1>YH 管理後台</h1><p>雲端管理 · 私人草稿 <small>版本 2026.12.31-r8</small></p></div><a href="#files">返回網站 ↗</a></div>'+(sorting?'<p class="admin-hint">先儲存排序，再發布網站。</p>':YHCloud.controls())+'<div class="admin-layout">'+nav+'<div class="admin-main">'+(!g?dashboard:'<div class="admin-section-title"><h2>'+e(title(g))+'</h2><div class="admin-title-actions">'+sortButton+(!sorting&&["homeQQ","stories","timeline","daily","album","outfits","refstyles","socialPosts","inbox"].includes(g)?'<button data-yh-action="add">＋ 新增</button>':"")+'</div></div>'+feedback+(sorting?sortPanel():g==="commissions"?commissionList():selection?.g===g&&!origin?editor():(g==="album"?batchForm():g==="homeQQ"?qqBatchForm():"")+recordCards(g)))+'</div></div><p class="admin-status" role="status">'+e(notice)+'</p>'+(g==="album"?albumDeleteFeedbackView():"")+'</article>';
  }
- function template(g){const id=uid();if(g==="stories")return {id,collection:"couple",title:"",date:"",place:"",time:"",summary:"",body:""};if(g==="inbox")return {id,title:"",date:"",time:"",messages:[newMessage()],hidden:false};if(g==="socialPosts")return {id,category:"dantae",kind:"post",title:"",date:"",image:"",variants:[],artist:"",likes:"",body:"",translation:"",commentThreads:[],order:100,hidden:false};if(g==="album")return {id,title:"",category:"雙人",artist:"",artistUrl:"",date:"",image:"",variants:[],ratio:"4/5",tone:"cream",order:100,note:"",placeholder:false,hidden:false};if(g==="outfits")return {id,title:"",category:"柳丹泰",source:"委託",artist:"",sourceUrl:"",image:"",tone:"gold",order:100,note:"",placeholder:false,hidden:false};if(g==="timeline")return {id,title:"",category:"couple",date:"2023-01-01",end:"",chapter:"",place:"",body:""};if(g==="refstyles")return {id,title:"",image:"",credit:"",sourceUrl:"",note:""};return {id,title:"",date:"",place:"",time:"",summary:"",body:""}}
+ function template(g){const id=uid();if(g==="homeQQ")return {id,title:"QQ 人 "+((window.YH_DATA.homeQQ||[]).length+1),image:""};if(g==="stories")return {id,collection:"couple",title:"",date:"",place:"",time:"",summary:"",body:""};if(g==="inbox")return {id,title:"",date:"",time:"",messages:[newMessage()],hidden:false};if(g==="socialPosts")return {id,category:"dantae",kind:"post",title:"",date:"",image:"",variants:[],artist:"",likes:"",body:"",translation:"",commentThreads:[],order:100,hidden:false};if(g==="album")return {id,title:"",category:"雙人",artist:"",artistUrl:"",date:"",image:"",variants:[],ratio:"4/5",tone:"cream",order:100,note:"",placeholder:false,hidden:false};if(g==="outfits")return {id,title:"",category:"柳丹泰",source:"委託",artist:"",sourceUrl:"",image:"",tone:"gold",order:100,note:"",placeholder:false,hidden:false};if(g==="timeline")return {id,title:"",category:"couple",date:"2023-01-01",end:"",chapter:"",place:"",body:""};if(g==="refstyles")return {id,title:"",image:"",credit:"",sourceUrl:"",note:""};return {id,title:"",date:"",place:"",time:"",summary:"",body:""}}
  function add(g){sortFeedback="";let p=[g];if(g==="refstyles"){const person=prompt("新增給誰？輸入 1 丹泰／2 奕煐","1");if(!["1","2"].includes(person))return;const kind=prompt("輸入 1 服裝／2 髮型","1");if(!["1","2"].includes(kind))return;p=["refGuide","styling",person==="1"?"dantae":"yeyoung",kind==="1"?"outfits":"hair"]}const a=get(window.YH_DATA,p);selection=desc(g,a.length,[...p,a.length],"新增"+title(g));draft=template(g);origin="";notice="";preview=false;render()}
  async function save(){
   if(saving||!YHCloud.owner||YHCloud.busy)return;
@@ -3806,7 +3860,6 @@ const YHAdmin=(()=>{
  function reset(){finishSortDrag(true);sortState=null;sortFeedback="";pendingAlbumDelete=null;albumDeleteFeedback="";selection=null;draft=null;origin="";preview=false;notice="";owner=false;}
  return {batch,page,get saving(){return saving},inline,before,change,click,localView,records,reset};
 })();
-
 </script>
 <script>
 "use strict";
@@ -3967,7 +4020,7 @@ function profile(p){
 const storyCats=[["all","ALL"],["couple","柳韓"],["dantae","丹泰"],["yeyoung","奕煐"],["hanhwan","韓煥"],["aoliu","奧柳"],["other","其他"]];
 const fmtDate=d=>String(d||"").replace(/-/g,".");
 // Age calculations use complete civil dates, independent from the month/day shown on profile cards.
-const canonicalBirthdays={dantae:"2001-03-21",yeyoung:"2002-11-27"};
+const canonicalBirthdays={dantae:"2001-03-21",yeyoung:"2002-11-27",caio:"2000-03-22",dohwan:"2004-05-22"};
 function dateParts(value){
  const text=String(value??"").normalize("NFKC").trim();
  const m=text.match(/^(\d{4})\s*[-.\/年]\s*(\d{1,2})\s*[-.\/月]\s*(\d{1,2})(?:日)?$/);
@@ -3999,8 +4052,9 @@ function ageLabel(date,end,birthday){
  const a=ageAt(date,birthday),b=end?ageAt(end,birthday):a;
  return a===b?ageText(a):ageText(a)+" → "+ageText(b);
 }
-function ages(date,end){
- return '<div class="story-ages"><span class="age-dantae">丹泰 '+esc(ageLabel(date,end,timelineBirth("dantae")))+'</span><span class="age-yeyoung">奕煐 '+esc(ageLabel(date,end,timelineBirth("yeyoung")))+'</span></div>';
+function ages(date,end,collection="couple"){
+ const cast=collection==="hanhwan"?[["yeyoung","奕煐"],["dohwan","道煥"]]:collection==="aoliu"?[["caio","凱奧"],["dantae","丹泰"]]:[["dantae","丹泰"],["yeyoung","奕煐"]];
+ return '<div class="story-ages">'+cast.map(([id,name])=>'<span class="age-'+id+'">'+name+' '+esc(ageLabel(date,end,timelineBirth(id)))+'</span>').join("")+'</div>';
 }
 function storyInline(raw){
  return String(raw).split(/(<[^>]+>)/g).map(t=>{
@@ -4124,7 +4178,7 @@ function storyBody(raw){
 }
 function storyRead(s,back){
  const note=!!s.category&&!D.stories.includes(s);
- return '<article class="story-reader reader-'+storyFont+' face-'+storyFace+'"><div class="reader-tools"><a class="back-link" href="#'+back+'"><i class="warm-chevron left" aria-hidden="true"></i> 返回'+(back.includes("timeline")?"時間線":back.includes("daily")?"日常":"章節列表")+'</a><details class="reader-settings"><summary aria-label="閱讀設定">Aa <span>閱讀設定</span></summary><div class="reader-preferences">'+readerSelect("storyFont","字級",storySizes,storyFont)+readerSelect("storyFace","字體",storyFaces,storyFace)+'</div></details></div><header class="reader-head">'+ages(s.date,s.end)+'<h1>'+esc(s.title)+'</h1><p class="meta">'+esc(fmtDate(s.date)+(s.end?" – "+fmtDate(s.end):"")+(s.place?" · "+s.place:"")+(s.time?" · "+s.time:""))+'</p>'+(s.meta?'<div class="reader-metadata">'+esc(s.meta)+'</div>':'')+'</header><div class="story-text">'+(s.body?annotatedStory(s):empty("目前沒有故事正文。"))+'</div>'+(!note?'<nav class="reader-nav">'+chapterNav(s)+'</nav>':'')+'</article>';
+ return '<article class="story-reader reader-'+storyFont+' face-'+storyFace+'"><div class="reader-tools"><a class="back-link" href="#'+back+'"><i class="warm-chevron left" aria-hidden="true"></i> 返回'+(back.includes("timeline")?"時間線":back.includes("daily")?"日常":"章節列表")+'</a><details class="reader-settings"><summary aria-label="閱讀設定">Aa <span>閱讀設定</span></summary><div class="reader-preferences">'+readerSelect("storyFont","字級",storySizes,storyFont)+readerSelect("storyFace","字體",storyFaces,storyFace)+'</div></details></div><header class="reader-head">'+ages(s.date,s.end,storyCollection(s))+'<h1>'+esc(s.title)+'</h1><p class="meta">'+esc(fmtDate(s.date)+(s.end?" – "+fmtDate(s.end):"")+(s.place?" · "+s.place:"")+(s.time?" · "+s.time:""))+'</p>'+(s.meta?'<div class="reader-metadata">'+esc(s.meta)+'</div>':'')+'</header><div class="story-text">'+(s.body?annotatedStory(s):empty("目前沒有故事正文。"))+'</div>'+(!note?'<nav class="reader-nav">'+chapterNav(s)+'</nav>':'')+'</article>';
 }
 function chapterNav(s){
  const list=D.daily.includes(s)?D.daily:D.stories.filter(x=>storyCollection(x)===storyCollection(s)),i=list.indexOf(s);
@@ -4141,7 +4195,12 @@ function storyCollectionRoute(k){return "story/chapters"+(k==="couple"?"":"/"+k)
 function storyChapterList(k){
  const items=D.stories.filter(s=>storyCollection(s)===k);
  const events=k==="couple"?[]:D.timeline.filter(e=>e.category===k&&e.body&&!D.stories.some(s=>s.id===e.chapter));
- const card=(s,route)=>'<a class="chapter-item" href="#'+esc(route)+'"><span class="chapter-number">'+esc(s.title.match(/^EP\.\d+/)?.[0]||"")+'</span><div class="chapter-copy">'+ages(s.date)+'<h2>'+esc(s.title.replace(/^EP\.\d+\s*[｜|]?\s*/,""))+'</h2><div class="meta">'+esc([fmtDate(s.date),s.place].filter(Boolean).join(" · "))+'</div>'+(s.summary?'<p>'+esc(s.summary)+'</p>':"")+'</div><span class="chapter-arrow warm-chevron" aria-hidden="true"></span></a>';
+ const card=(s,route)=>{
+  const title=String(s.title||""),ep=title.match(/^EP\.\d+/)?.[0],date=dateParts(s.date),end=s.end&&s.end!==s.date?fmtDate(s.end):"";
+  const dateMarkup=date?'<span class="chapter-year">'+date[0]+'</span><strong>'+String(date[1]).padStart(2,"0")+'.'+String(date[2]).padStart(2,"0")+'</strong>':esc(fmtDate(s.date));
+  const dateExtra=end?'<small>至 '+esc(end)+'</small>':"";
+  return '<a class="chapter-item" href="#'+esc(route)+'">'+(dateMarkup?'<div class="chapter-date">'+dateMarkup+dateExtra+'</div>':'<div class="chapter-date chapter-date-empty" aria-hidden="true"></div>')+'<div class="chapter-copy">'+(ep?'<span class="chapter-number">'+esc(ep)+'</span>':"")+'<h2>'+esc(ep?title.replace(/^EP\.\d+\s*[｜|]?\s*/,""):title)+'</h2>'+ages(s.date,s.end,k)+(s.place?'<div class="meta">'+esc(s.place)+'</div>':"")+(s.summary?'<p>'+esc(s.summary)+'</p>':"")+'</div><span class="chapter-arrow warm-chevron" aria-hidden="true"></span></a>';
+ };
  return '<div class="chapter-list journal-collection-list">'+(items.length||events.length?items.map(s=>card(s,"story/"+s.id)).join("")+events.map(e=>card(e,"story/event/"+e.id+"/collection/"+k)).join(""):empty("目前尚未收錄故事。"))+'</div>';
 }
 function journalArchive(){
@@ -4159,7 +4218,7 @@ function monthDay(d){const m=String(d||"").match(/^\d{4}-(\d{2})-(\d{2})$/);retu
 function eventDate(e){return monthDay(e.date)+(e.end&&e.end!==e.date?" – "+monthDay(e.end):"");}
 function eventCat(e){return storyCats.find(x=>x[0]===e.category)?.[1]||"其他";}
 function timelineVertical(events,view,cat){
- return '<div class="vertical-timeline">'+events.map(e=>'<div class="timeline-event category-'+e.category+'"><span class="timeline-dot" aria-hidden="true"></span><div class="event-content">'+ages(e.date,e.end)+'<p class="event-date"><span class="event-tag">'+esc(eventCat(e))+'</span> <span class="event-monthday">'+esc(eventDate(e))+'</span></p><h3>'+eventTitle(e,view,cat)+'</h3></div></div>').join("")+'</div>';
+ return '<div class="vertical-timeline">'+events.map(e=>'<div class="timeline-event category-'+e.category+'"><span class="timeline-dot" aria-hidden="true"></span><div class="event-content">'+ages(e.date,e.end,storyCollection(e))+'<p class="event-date"><span class="event-tag">'+esc(eventCat(e))+'</span> <span class="event-monthday">'+esc(eventDate(e))+'</span></p><h3>'+eventTitle(e,view,cat)+'</h3></div></div>').join("")+'</div>';
 }
 function timelineHorizontal(events,view,cat){
  const yearMin=Math.min(...events.map(e=>+e.date.slice(0,4))),yearMax=Math.max(...events.map(e=>+(e.end||e.date).slice(0,4))),units=yearMax-yearMin+1;
@@ -4167,7 +4226,7 @@ function timelineHorizontal(events,view,cat){
  const shortAge=(date,id)=>ageText(ageAt(date,timelineBirth(id)),true);
  const marks=Array.from({length:units},(_,i)=>{const d=(yearMin+i)+"-01-01";return {x:pos(d),label:"丹 "+shortAge(d,"dantae")+"／奕 "+shortAge(d,"yeyoung")}});
  const ticks=marks.map(m=>'<span class="track-tick" style="left:'+m.x+'%">'+esc(m.label)+'</span>').join(""),grid=marks.map(m=>'<span class="track-tick" style="left:'+m.x+'%"></span>').join("");
- return '<p class="timeline-hint">左右滑動查看年齡，長條表示時間區間。</p><div class="timeline-scroll" tabindex="0" aria-label="橫向時間線（可左右捲動）"><div class="track-sheet" style="--track-width:'+Math.max(480,units*128)+'px"><div class="track-row track-header"><div class="track-label">事件／年齡</div><div class="track-area">'+ticks+'</div></div>'+events.map(e=>{const a=pos(e.date),b=pos(e.end||e.date);return '<div class="track-row category-'+e.category+'"><div class="track-label">'+ages(e.date,e.end)+'<p class="event-date"><span class="event-tag">'+esc(eventCat(e))+'</span> <span class="event-monthday">'+esc(eventDate(e))+'</span></p><h3>'+eventTitle(e,view,cat)+'</h3></div><div class="track-area">'+grid+(b>a?'<span class="duration-bar" style="left:'+a+'%;width:'+(b-a)+'%"></span><span class="timeline-dot track-dot" style="left:'+b+'%"></span>':'')+'<span class="timeline-dot track-dot" style="left:'+a+'%"></span></div></div>'}).join("")+'</div></div>';
+ return '<p class="timeline-hint">左右滑動查看年齡，長條表示時間區間。</p><div class="timeline-scroll" tabindex="0" aria-label="橫向時間線（可左右捲動）"><div class="track-sheet" style="--track-width:'+Math.max(480,units*128)+'px"><div class="track-row track-header"><div class="track-label">事件／年齡</div><div class="track-area">'+ticks+'</div></div>'+events.map(e=>{const a=pos(e.date),b=pos(e.end||e.date);return '<div class="track-row category-'+e.category+'"><div class="track-label">'+ages(e.date,e.end,storyCollection(e))+'<p class="event-date"><span class="event-tag">'+esc(eventCat(e))+'</span> <span class="event-monthday">'+esc(eventDate(e))+'</span></p><h3>'+eventTitle(e,view,cat)+'</h3></div><div class="track-area">'+grid+(b>a?'<span class="duration-bar" style="left:'+a+'%;width:'+(b-a)+'%"></span><span class="timeline-dot track-dot" style="left:'+b+'%"></span>':'')+'<span class="timeline-dot track-dot" style="left:'+a+'%"></span></div></div>'}).join("")+'</div></div>';
 }
 // Private fictional messages: shuffle without repeats within each cycle.
 let inboxState={route:"",signature:"",order:[],index:0};
@@ -4213,7 +4272,7 @@ function lifestyleIcon(type){
 function lifestylePage(parts,sub){
  if(sub==="places")return parts[2]==="ny"?residenceNY():parts[2]==="seoul"?residenceSeoul():parts[2]==="han"?residenceHan():residencePlaces();
  if(lifestyleSections[sub]){const item=lifestyleSections[sub];return '<section class="lifestyle-page lifestyle-blank"><div class="journal-return"><a class="back-link" href="#lifestyle"><i class="warm-chevron left" aria-hidden="true"></i> Lifestyle</a></div><header class="lifestyle-heading"><h1>'+esc(item.title)+'</h1><p>'+esc(item.desc)+'</p></header></section>';}
- const tile=id=>{const item=lifestyleSections[id];return '<a class="lifestyle-tile lifestyle-'+id+'" href="#lifestyle/'+id+'">'+lifestyleIcon(id)+'<div><strong>'+esc(item.title)+'</strong><small>'+esc(item.desc)+'</small></div></a>';};
+ const tile=id=>{const item=lifestyleSections[id];return '<a class="lifestyle-tile lifestyle-'+id+'" href="#lifestyle/'+id+'">'+lifestyleIcon(id)+'<span class="lifestyle-tile-arrow" aria-hidden="true">↗</span><div><strong>'+esc(item.title)+'</strong><small>'+esc(item.desc)+'</small></div></a>';};
  return '<section class="lifestyle-page"><header class="lifestyle-heading"><h1>Lifestyle.</h1></header><div class="lifestyle-grid">'+tile("bag")+tile("places")+tile("random")+'<section class="lifestyle-columns"><h2>Personal columns.</h2><div>'+tile("ollie")+tile("quiet")+'</div></section></div></section>';
 }
 function residencePlaces(){
@@ -5392,10 +5451,9 @@ function coverStack(){
 }
 function homeView(){
  const people=["dantae","yeyoung"].map(id=>D.profiles.find(p=>p.id===id));
- const qq=D.homeQQ||[], pair=qq.find(x=>x.id==="pair"&&x.image), singles=qq.filter(x=>x.id!=="pair"&&x.image);
- const runners=singles.length===2?singles:pair?[pair]:singles;
+ const runners=(D.homeQQ||[]).filter(x=>x.image);
  return '<div class="warm-home-body"><div class="warm-hero">'+coverStack()+'<a class="warm-paw-badge" href="#files/couple" aria-label="雙人檔案 유&한"><span class="warm-paw" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></span><span>YH ♡</span></a><div class="warm-note"><strong>With you,<br>always.</strong><p>유단태 ♡ 한예영</p></div></div>'+
- '<div class="warm-qq-row">'+(runners.length?'<div class="warm-qq-track '+(qqPaused?"paused":"")+'">'+runners.map((r,i)=>'<div class="warm-runner" style="--runner-delay:'+(i*-2.2)+'s"><img draggable="false" src="'+path(r.image)+'" alt="'+esc(r.title)+'"></div>').join("")+'</div><button type="button" class="warm-qq-toggle" aria-pressed="'+qqPaused+'" aria-label="'+(qqPaused?"繼續 QQ 人動畫":"暫停 QQ 人動畫")+'" title="'+(qqPaused?"繼續":"暫停")+'">'+qqToggleIcon()+'</button>':YHCloud.owner?'<p class="warm-qq-empty">QQ 人尚未設定，可於後台上傳。</p>':"")+'</div>'+
+ '<div class="warm-qq-row">'+(runners.length?'<div class="warm-qq-track '+(qqPaused?"paused":"")+'">'+runners.map((r,i)=>'<div class="warm-runner" style="--runner-delay:'+(i*-.73)+'s"><div class="warm-runner-motion"><img draggable="false" src="'+path(r.image)+'" alt="'+esc(r.title)+'"></div></div>').join("")+'</div><button type="button" class="warm-qq-toggle" aria-pressed="'+qqPaused+'" aria-label="'+(qqPaused?"繼續 QQ 人動畫":"暫停 QQ 人動畫")+'" title="'+(qqPaused?"繼續":"暫停")+'">'+qqToggleIcon()+'</button>':YHCloud.owner?'<p class="warm-qq-empty">QQ 人尚未設定，可於後台上傳。</p>':"")+'</div>'+
  '<div class="warm-people">'+people.map(p=>'<section class="warm-person '+tone(p.tone)+'"><a class="warm-avatar" href="#files/'+p.id+'" aria-label="'+esc(p.korean)+'">'+((p.folderImage||p.image)?'<img draggable="false" src="'+path(p.folderImage||p.image)+'" alt="">':'<span class="photoicon" aria-hidden="true"></span>')+'</a><div><a class="warm-person-name" href="#files/'+p.id+'">'+esc(p.korean)+'</a>'+socialEntry(p.id)+'</div></section>').join("")+'</div></div>';
 }
 // A real, live homepage is the sheet inside the initial archive pocket.
@@ -5647,6 +5705,5 @@ for(const event of ["contextmenu","dragstart"]){
  },true);
 }
 render();YHCloud.init();
-
 </script>
 </body></html>
