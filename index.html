@@ -2429,6 +2429,10 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .han-space-control select{flex:1;min-width:0;color:#442216;background:#faf8f4;border:0;border-bottom:1px solid #baa89d;border-radius:0;font-size:16px;padding:8px;min-height:44px}
 .han-residence .residence-floor-note{min-height:78px}
 
+
+.han-residence .residence-zoom{border:0;background:transparent;color:#442216;font:600 12px/1.3 system-ui,sans-serif;min-height:36px;white-space:nowrap;padding:4px 2px}
+.han-residence .residence-zoom:focus-visible{outline:2px solid #9166a2;outline-offset:2px}
+.yu-residence .han-plan-viewport.han-zoomed canvas{width:max(100%,1100px)}
 </style></head>
 <body><main class="desktop">
 <div class="archive-folder-scene" hidden aria-hidden="true">
@@ -3677,7 +3681,7 @@ const YHAdmin=(()=>{
  const sorting=sortState?.g===g;
  const sortButton=sortableGroup(g)&&!sorting&&!(selection?.g===g&&!origin)?'<button type="button" data-yh-sort-start '+(saving||YHCloud.busy?'disabled':'')+'>調整排序</button>':"";
  const feedback=sortableGroup(g)&&sortFeedback?'<p class="admin-sort-saved" role="status">'+e(sortFeedback)+'</p>':"";
- return '<article class="admin-page"><div class="admin-title"><div><h1>YH 管理後台</h1><p>雲端管理 · 私人草稿 <small>版本 2026.12.31-r5</small></p></div><a href="#files">返回網站 ↗</a></div>'+(sorting?'<p class="admin-hint">先儲存排序，再發布網站。</p>':YHCloud.controls())+'<div class="admin-layout">'+nav+'<div class="admin-main">'+(!g?dashboard:'<div class="admin-section-title"><h2>'+e(title(g))+'</h2><div class="admin-title-actions">'+sortButton+(!sorting&&["stories","timeline","daily","album","outfits","refstyles","socialPosts","inbox"].includes(g)?'<button data-yh-action="add">＋ 新增</button>':"")+'</div></div>'+feedback+(sorting?sortPanel():g==="commissions"?commissionList():selection?.g===g&&!origin?editor():(g==="album"?batchForm():"")+recordCards(g)))+'</div></div><p class="admin-status" role="status">'+e(notice)+'</p>'+(g==="album"?albumDeleteFeedbackView():"")+'</article>';
+ return '<article class="admin-page"><div class="admin-title"><div><h1>YH 管理後台</h1><p>雲端管理 · 私人草稿 <small>版本 2026.12.31-r6</small></p></div><a href="#files">返回網站 ↗</a></div>'+(sorting?'<p class="admin-hint">先儲存排序，再發布網站。</p>':YHCloud.controls())+'<div class="admin-layout">'+nav+'<div class="admin-main">'+(!g?dashboard:'<div class="admin-section-title"><h2>'+e(title(g))+'</h2><div class="admin-title-actions">'+sortButton+(!sorting&&["stories","timeline","daily","album","outfits","refstyles","socialPosts","inbox"].includes(g)?'<button data-yh-action="add">＋ 新增</button>':"")+'</div></div>'+feedback+(sorting?sortPanel():g==="commissions"?commissionList():selection?.g===g&&!origin?editor():(g==="album"?batchForm():"")+recordCards(g)))+'</div></div><p class="admin-status" role="status">'+e(notice)+'</p>'+(g==="album"?albumDeleteFeedbackView():"")+'</article>';
  }
  function template(g){const id=uid();if(g==="stories")return {id,collection:"couple",title:"",date:"",place:"",time:"",summary:"",body:""};if(g==="inbox")return {id,title:"",date:"",time:"",messages:[newMessage()],hidden:false};if(g==="socialPosts")return {id,category:"dantae",kind:"post",title:"",date:"",image:"",variants:[],artist:"",likes:"",body:"",translation:"",commentThreads:[],order:100,hidden:false};if(g==="album")return {id,title:"",category:"雙人",artist:"",artistUrl:"",date:"",image:"",variants:[],ratio:"4/5",tone:"cream",order:100,note:"",placeholder:false,hidden:false};if(g==="outfits")return {id,title:"",category:"柳丹泰",source:"委託",artist:"",sourceUrl:"",image:"",tone:"gold",order:100,note:"",placeholder:false,hidden:false};if(g==="timeline")return {id,title:"",category:"couple",date:"2023-01-01",end:"",chapter:"",place:"",body:""};if(g==="refstyles")return {id,title:"",image:"",credit:"",sourceUrl:"",note:""};return {id,title:"",date:"",place:"",time:"",summary:"",body:""}}
  function add(g){sortFeedback="";let p=[g];if(g==="refstyles"){const person=prompt("新增給誰？輸入 1 丹泰／2 奕煐","1");if(!["1","2"].includes(person))return;const kind=prompt("輸入 1 服裝／2 髮型","1");if(!["1","2"].includes(kind))return;p=["refGuide","styling",person==="1"?"dantae":"yeyoung",kind==="1"?"outfits":"hair"]}const a=get(window.YH_DATA,p);selection=desc(g,a.length,[...p,a.length],"新增"+title(g));draft=template(g);origin="";notice="";preview=false;render()}
@@ -4209,7 +4213,7 @@ function residencePlaces(){
  return '<section class="residence-page living-spaces-page"><div class="journal-return"><a class="back-link" href="#lifestyle"><i class="warm-chevron left" aria-hidden="true"></i> Lifestyle</a></div><header class="lifestyle-heading"><h1>Living spaces.</h1></header><div class="living-spaces-grid"><a class="living-card living-ny" href="#lifestyle/places/ny"><div class="living-kicker">OLIVER YU / NEW YORK</div><h2>Where it all began.</h2><div class="living-caption"><span>柳丹泰・美國的家</span><span class="living-arrow" aria-hidden="true">↗</span></div></a><a class="living-card living-ollie" href="#lifestyle/places/seoul"><h2>Ollie’s Place.</h2><div class="living-caption"><span>柳丹泰・韓國的家</span><span class="living-arrow" aria-hidden="true">↗</span></div></a><a class="living-card living-yeyoung" href="#lifestyle/places/han"><h2>Yeyoung’s Place.</h2><div class="living-caption"><span>韓奕煐・韓國的家</span><span class="living-arrow">↗</span></div></a><article class="living-card living-together"><div class="living-kicker">SOMEDAY, TOGETHER</div><h2>A home for two.</h2><div class="living-caption"><span>未來屬於柳韓的家</span></div><small class="living-status">規劃中</small><svg class="living-key" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 3a6.5 6.5 0 0 0-6.2 8.5L2 18v4h4v-3h3v-3l2.5-2.5A6.5 6.5 0 1 0 14.5 3Z"/><circle cx="16" cy="8" r="1.5"/></svg></article></div></section>';
 }
 function residenceNY(){
- return '<section class="residence-page"><div class="journal-return"><a class="back-link" href="#lifestyle/places"><i class="warm-chevron left" aria-hidden="true"></i> Living spaces</a></div><header class="editorial-head"><h1>Where it all began.</h1><p>柳家・紐約｜現代美式獨棟</p></header><div class="residence-floor-head"><strong id="residence-floor-title">1F / 家庭生活・接待</strong></div><figure class="residence-plan"><canvas id="residence-ny-canvas" width="2260" height="1880" role="img" aria-label="柳家紐約住宅平面圖"></canvas></figure><div class="residence-floors" role="group" aria-label="樓層切換">'+["B1","1F","2F","3F"].map((x,i)=>'<button type="button" data-residence-floor="'+i+'" aria-pressed="'+(i===1)+'">'+x+'</button>').join("")+'</div><div id="residence-floor-note" class="residence-floor-note" aria-live="polite"></div></section>';
+ return '<section class="residence-page han-residence yu-residence"><div class="journal-return"><a class="back-link" href="#lifestyle/places"><i class="warm-chevron left" aria-hidden="true"></i> Living spaces</a></div><header class="editorial-head"><h1>Where it all began.</h1><p>柳家・紐約｜現代美式獨棟</p></header><div class="residence-floor-head"><strong id="residence-floor-title">1F / 家庭生活・接待</strong><button id="ny-zoom" type="button" class="residence-zoom" aria-pressed="false">放大平面圖 ＋</button></div><figure class="residence-plan han-plan-viewport"><canvas id="residence-ny-canvas" width="2260" height="1880" role="img" aria-label="柳家紐約住宅平面圖"></canvas></figure><div class="residence-floors" role="group" aria-label="樓層切換">'+["B1","1F","2F","3F"].map((x,i)=>'<button type="button" data-residence-floor="'+i+'" aria-pressed="'+(i===1)+'">'+x+'</button>').join("")+'</div><div class="han-space-control"><label for="ny-room-select">查看空間</label><select id="ny-room-select"><option value="">點選任一空間</option></select></div><div id="residence-floor-note" class="residence-floor-note" aria-live="polite"></div></section>';
 }
 function mountResidenceNY(){
  const cv=document.getElementById('residence-ny-canvas');if(!cv)return;const c=cv.getContext('2d'),root=cv.closest('.residence-page');
@@ -4291,18 +4295,18 @@ function mountResidenceNY(){
  win(260,160,510,160);win(556,160,783,160);line(170,405,170,449,wood,10);door(170,449,44,270);line(875,405,875,449,wood,10);door(875,405,44,90);win(170,485,170,662);win(875,485,875,670);line(170,567,170,616,wood,8);door(170,616,49,270);line(875,560,875,609,wood,8);door(875,560,49,180);label('戶外露台',125,681,20);label('戶外露台',905,722,20)
  }
  const titles=['B1 / 娛樂・車庫','1F / 家庭生活・接待','2F / 私人套房','3F / 創作・休閒'];
- const details=['四道獨立車庫門、家庭電影院、遊戲室、健身房、私人酒吧與酒窖。','開放式客餐廚、爸爸書房、備餐廚房、洗衣室及遮雨曬衣區。','丹泰的衛浴與更衣室各有獨立入口，熙瑾有私人小陽台，父母擁有最大的套房。','媽媽的時尚工作室直通樣衣展示室，另有共同書房、家庭休閒室及露台。'];
+ const details=["四車位車庫、電影院、遊戲室、健身房、私人酒吧與酒窖沿地下樓梯廳分布，家務機電區獨立配置。", "兩翼環抱私人庭院。挑高家庭客廳、餐廳及中島廚房以開放動線連通，正式會客廳與爸爸書房各有入口。", "姊弟各自擁有臥室、更衣室、獨立衛浴及私人前廳。父母主套房面積最大，熙瑾另有私人陽台。", "時尚工作室與樣衣展示室相連，共同書房、家庭休閒室及露台由公共樓梯廳串連。"];
  const sharedCore=[
  ['樓梯',475,610,85,160,'連接地下室到三樓的家庭樓梯，位置在每層保持一致。'],
- ['電梯',575,670,70,88,'家用電梯，方便家人攜帶行李、日常用品及往返各層。']
+ ['電梯',575,670,70,88,'家用電梯連接地下室至三樓，供家人及日常用品往返各層。']
  ];
  const spaces=[
  [
- ['地下樓梯廳',45,395,900,350,'地下層主要通道，串連車庫、娛樂空間與樓梯。'],
- ['車道與車庫門',50,790,399,130,'車道沿坡道下行，四個車位各有獨立車庫門。'],
- ['四車位車庫',45,480,410,310,'四個獨立車位，家人來回出入都很方便。'],
- ['家庭電影院',45,180,295,219,'兩排沙發及大螢幕，適合全家或朋友一起看電影。'],
- ['遊戲／撞球室',340,130,290,274,'撞球桌、沙發與遊戲設備，適合丹泰跟朋友聚在這裡。'],
+ ['地下樓梯廳',45,395,900,350,'地下層的公共通道連接車庫、娛樂區與樓梯廳。'],
+ ['車道與車庫門',50,790,399,130,'車道沿坡道通往地下室，四個車位各設獨立車庫門。'],
+ ['四車位車庫',45,480,410,310,'四格獨立車位並排配置，車道與各車庫門直接連接。'],
+ ['家庭電影院',45,180,295,219,'家庭電影院設大銀幕、兩排座椅及隔音設備，供家人與朋友觀影。'],
+ ['遊戲／撞球室',340,130,290,274,'撞球桌、沙發及遊戲設備集中配置，供丹泰與朋友聚會。'],
  ['私人酒吧',630,130,315,274,'吧台及酒櫃，與地下娛樂空間相連，供成年家人聚會使用。'],
  ['酒窖',828,306,117,98,'獨立酒類收納空間，與私人酒吧相鄰。'],
  ['健身房',703,475,242,132,'跑步機、訓練器材及自由重量區，提供家人日常運動。'],
@@ -4352,29 +4356,39 @@ function mountResidenceNY(){
  ['客房衛浴',660,570,109,98,'為留宿客人設置的獨立洗手間及淋浴。'],...sharedCore
  ],
  [
- ['戶外露台',45,130,900,660,'環繞三樓的戶外露台，可從新設的走道露台門直接進出。'],
- ['西側露台',45,180,125,525,'配置戶外沙發及休閒餐桌，可在戶外聊天、喝飲料。'],
- ['東側露台',875,180,70,560,'三樓東側戶外空間，可從通道或家庭休閒室外出。'],
- ['樓梯廳／露台通道',170,390,705,76,'工作室及展示室往北縮後，留出橫向走道連結兩側露台門；不必穿過書房或休閒室即可到露台。'],
+ ['戶外露台',45,130,900,660,'環繞三樓的戶外露台，由公共走道兩側的露台門直接進出。'],
+ ['西側露台',45,180,125,525,'西側露台配置戶外沙發及休閒餐桌，供家庭戶外聚餐與休息。'],
+ ['東側露台',875,180,70,560,'東側露台由公共通道及家庭休閒室連接，設置戶外休憩空間。'],
+ ['樓梯廳／露台通道',170,390,705,76,'橫向公共走道連接兩側露台門、工作室及展示室，與各私人房間的動線分開。'],
  ['西側通道',170,240,65,150,'連接公共走道及西側露台入口。'],
  ['東側通道',805,240,70,150,'連接公共走道及東側露台入口。'],
  ['樓梯廳',400,466,255,319,'三樓的公共樓梯廳，連接書房、家庭休閒室及上方露台通道。'],
  ['媽媽時尚工作室',235,160,300,230,'母親的專屬品牌創作空間，有工作桌、布樣和收納，並直接通往樣衣展示室。'],
- ['樣衣展示室',535,160,270,230,'展示服裝樣衣及品牌設計，可從工作室或公共走道進入。'],
- ['共同書房',170,466,232,239,'供家人共同閱讀、工作與討論的書房，保留既有書桌與書櫃。'],
+ ['樣衣展示室',535,160,270,230,'樣衣展示室陳列服裝與品牌設計，入口分別連接工作室及公共走道。'],
+ ['共同書房',170,466,232,239,'家庭共同書房設長書桌及書櫃，供家人閱讀、工作與討論。'],
  ['家庭休閒室',655,466,220,234,'全家共用的休閒起居室，可閱讀、玩遊戲及聊天。'],
- ['客衛',170,240,65,100,'三樓西北角的共用洗手間，從公共走道進入，讓樓梯廳保持寬敞。'],
+ ['客衛',170,240,65,100,'共用洗手間位於三樓西北角，入口朝向公共走道。'],
  ['西側露台門',160,405,28,44,'從三樓公共通道直接通往西側露台。'],
  ['東側露台門',860,405,28,44,'從三樓公共通道直接通往東側露台。'],...sharedCore
  ]
  ];
- let currentFloor=1,chosen=null;
- function paint(n){const large=n===1||n===2;cv.width=large?2260:2000;cv.height=1880;c.setTransform(2,0,0,2,large?260:0,0);rect(large?-130:0,0,large?1130:1000,940,'#f5f1e9');[basement,first,second,third][n]();if(chosen){const [,x,y,w,h]=chosen;c.save();c.strokeStyle='#78508b';c.lineWidth=3;c.setLineDash([7,4]);c.strokeRect(x+2,y+2,w-4,h-4);c.restore()}}
+ const newPlans=nyLivingPlans();
+ for(let i=0;i<2;i++)spaces[i+1]=newPlans[i].rooms.map(r=>[r.name,r.x,r.y,r.w,r.h,r.description,r.id]);
+ let currentFloor=1,chosen=null,nyZoomed=false;
+ const picker=root.querySelector("#ny-room-select"),zoom=root.querySelector("#ny-zoom"),viewport=root.querySelector(".han-plan-viewport");
+ function paint(n){
+  const plan=newPlans[n-1];
+  if(plan){cv.width=plan.width*2;cv.height=plan.height*2;drawHanPlan(c,plan,n,chosen?.[6]||"",2);return}
+  cv.width=2000;cv.height=1880;c.setTransform(2,0,0,2,0,0);rect(0,0,1000,940,'#f5f1e9');[basement,first,second,third][n]();
+  if(chosen){const [,x,y,w,h]=chosen;c.save();c.strokeStyle='#78508b';c.lineWidth=3;c.setLineDash([7,4]);c.strokeRect(x+2,y+2,w-4,h-4);c.restore()}
+ }
  function showNote(name,description){const el=root.querySelector('#residence-floor-note');el.innerHTML='<strong class="residence-room-name">'+esc(name)+'</strong><div>'+esc(description)+'</div>'}
- function draw(n){currentFloor=n;chosen=null;paint(n);root.querySelector('#residence-floor-title').textContent=titles[n];showNote('點選任一空間',details[n]+' 點選平面圖中的房間／區域，即可查看文字介紹。');cv.setAttribute('aria-label',titles[n]+' '+details[n]);root.querySelectorAll('[data-residence-floor]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.residenceFloor===n)))}
- cv.addEventListener('click',e=>{const r=cv.getBoundingClientRect(),large=currentFloor===1||currentFloor===2,x=(e.clientX-r.left)*cv.width/(r.width*2)-(large?130:0),y=(e.clientY-r.top)*cv.height/(r.height*2);chosen=[...spaces[currentFloor]].reverse().find(([,a,b,w,h])=>x>=a&&x<=a+w&&y>=b&&y<=b+h)||null;if(chosen){showNote(chosen[0],chosen[5]);paint(currentFloor)}else{showNote('點選任一空間',details[currentFloor]);paint(currentFloor)}});
+ function choose(i){chosen=spaces[currentFloor][i]||null;picker.value=chosen?String(i):"";showNote(chosen?.[0]||"點選任一空間",chosen?.[5]||details[currentFloor]);paint(currentFloor)}
+ function draw(n){currentFloor=n;root.querySelector('#residence-floor-title').textContent=titles[n];cv.setAttribute('aria-label','柳家紐約住宅 '+titles[n]+' 家具平面圖');root.querySelectorAll('[data-residence-floor]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.residenceFloor===n)));picker.innerHTML='<option value="">點選任一空間</option>'+spaces[n].map((a,i)=>'<option value="'+i+'">'+esc(a[0])+'</option>').join("");choose(-1);viewport.scrollLeft=0}
+ cv.addEventListener('click',e=>{const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*cv.width/(r.width*2),y=(e.clientY-r.top)*cv.height/(r.height*2),list=spaces[currentFloor];let i=list.findLastIndex(([,a,b,w,h])=>x>=a&&x<=a+w&&y>=b&&y<=b+h);choose(i)});
+ picker.addEventListener("change",()=>choose(picker.value===""?-1:Number(picker.value)));
+ zoom.addEventListener("click",()=>{nyZoomed=!nyZoomed;viewport.classList.toggle("han-zoomed",nyZoomed);zoom.setAttribute("aria-pressed",String(nyZoomed));zoom.textContent=nyZoomed?"還原平面圖 −":"放大平面圖 ＋";if(!nyZoomed)viewport.scrollLeft=0});
  root.querySelectorAll('[data-residence-floor]').forEach(b=>b.addEventListener('click',()=>draw(+b.dataset.residenceFloor)));draw(1);
-
 }
 
 // Fictional Han family residence — hand-planned five-level furniture layout.
@@ -4501,15 +4515,18 @@ function hanPlans(){
  return floors;
 }
 function drawHanPlan(c,plan,level,selection="",scale=2){
- const wall="#353638",ink="#343339",white="#f7f6f1",stone="#e9e8e4",wood="#c2bfba",black="#535359",glass="#9baeb1",soft="#dad8d4";
- const rect=(x,y,w,h,color,stroke=null,lw=1)=>{c.fillStyle=color;c.fillRect(x,y,w,h);if(stroke){c.strokeStyle=stroke;c.lineWidth=lw;c.strokeRect(x,y,w,h)}};
- const line=(x,y,X,Y,col=wall,lw=1)=>{c.beginPath();c.moveTo(x,y);c.lineTo(X,Y);c.strokeStyle=col;c.lineWidth=lw;c.lineCap="butt";c.stroke()};
- const round=(x,y,w,h,r,fill,stroke="#a3a19d")=>{if(w<=0||h<=0)return;c.beginPath();c.roundRect(x,y,w,h,Math.min(r,w/2,h/2));c.fillStyle=fill;c.fill();if(stroke){c.strokeStyle=stroke;c.lineWidth=.9;c.stroke()}};
- const circle=(x,y,r,fill,st=null)=>{c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=fill;c.fill();if(st){c.strokeStyle=st;c.lineWidth=.8;c.stroke()}};
+ const warm=plan.palette==="ny";
+ const wall=warm?"#39332f":"#353638",ink=warm?"#4b392d":"#343339",white="#f7f6f1",stone=warm?"#eee9df":"#e9e8e4",wood=warm?"#bb9e81":"#c2bfba",black="#535359",glass="#9baeb1",soft="#dad8d4";
+ const tint=(v)=>!warm?v:({"#56575a":"#765740","#5b5d61":"#795d48","#535359":"#554539","#4f5357":"#775b46","#4e5054":"#785d46","#55575b":"#72543e","#74767a":"#9b7a5d","#b4b2ae":"#c5b8a9","#dddcd7":"#f0e8da","#d1d0cd":"#e5dbcb","#e1dfd9":"#e9dfce","#dcdad4":"#e8dcca","#e0ded9":"#e8ddca","#e5e3dd":"#eee4d6","#56575a":"#6e533e","#57595d":"#755b46","#7e7e7d":"#ac8a6b","#73767a":"#a18a75","#6c6f71":"#846e5a","#c9c8c3":"#e5d9c8","#b3b1ad35":"#a4815b3b","#7f7d751f":"#80614026","#85827b35":"#84603f39"}[v]||v);
+
+ const rect=(x,y,w,h,color,stroke=null,lw=1)=>{c.fillStyle=tint(color);c.fillRect(x,y,w,h);if(stroke){c.strokeStyle=tint(stroke);c.lineWidth=lw;c.strokeRect(x,y,w,h)}};
+ const line=(x,y,X,Y,col=wall,lw=1)=>{c.beginPath();c.moveTo(x,y);c.lineTo(X,Y);c.strokeStyle=tint(col);c.lineWidth=lw;c.lineCap="butt";c.stroke()};
+ const round=(x,y,w,h,r,fill,stroke="#a3a19d")=>{if(w<=0||h<=0)return;c.beginPath();c.roundRect(x,y,w,h,Math.min(r,w/2,h/2));c.fillStyle=tint(fill);c.fill();if(stroke){c.strokeStyle=stroke;c.lineWidth=.9;c.stroke()}};
+ const circle=(x,y,r,fill,st=null)=>{c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=tint(fill);c.fill();if(st){c.strokeStyle=st;c.lineWidth=.8;c.stroke()}};
  function poly(pts,fill,stroke=null,lw=1){c.beginPath();pts.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();if(fill){c.fillStyle=fill;c.fill()}if(stroke){c.strokeStyle=stroke;c.lineWidth=lw;c.lineJoin="miter";c.stroke()}}
  const font=(n,weight=600)=>weight+" "+n+'px "Noto Sans CJK TC", "PingFang TC", "Microsoft JhengHei", sans-serif';
  function text(t,x,y,size=19,vertical=false,color=ink){c.save();c.translate(x,y);if(vertical)c.rotate(-Math.PI/2);c.font=font(size);c.textAlign="center";c.textBaseline="middle";c.lineJoin="round";c.lineWidth=4.5;c.strokeStyle="#f9f8f5ef";c.strokeText(t,0,0);c.fillStyle=color;c.fillText(t,0,0);c.restore()}
- function flooring(x,y,w,h,kind){const woodlike=["bedroom","guestbed","formal","study","family","familylarge","smallfamily","studio","closet","library","piano","tea","linen","storage","wine"].includes(kind);const outdoor=["terrace","ramp"].includes(kind);
+ function flooring(x,y,w,h,kind){const woodlike=["bedroom","guestbed","formal","study","family","familylarge","smallfamily","studio","closet","library","piano","tea","linen","storage","wine","nygreat","nybed","nyguest","nylounge","nysun","nydining"].includes(kind);const outdoor=["terrace","ramp"].includes(kind);
  rect(x,y,w,h,kind==="garage"||kind==="ramp"?"#c6c7c5":outdoor?"#deded6":woodlike?wood:stone);
  c.save();c.beginPath();c.rect(x,y,w,h);c.clip();
  if(woodlike){for(let j=0;j<w;j+=14){rect(x+j,y,14,h,j%42===0?"#b3b1ad35":"#ffffff14");line(x+j,y,x+j,y+h,"#7f7d751f",.8);for(let k=(j*7)%73;k<h;k+=81)line(x+j,y+k,x+j+14,y+k,"#85827b35",.8)}}
@@ -4535,6 +4552,27 @@ function drawHanPlan(c,plan,level,selection="",scale=2){
  function car(x,y,w,h,col){shadow(x,y,w,h,12);for(let k of [18,h-43]){round(x-3,y+k,7,26,2,"#27282b");round(x+w-4,y+k,7,26,2,"#27282b")}round(x,y,w,h,14,col,"#3f4247");round(x+7,y+22,w-14,h-45,9,"#45565e","#4a5358");round(x+8,y+42,w-16,h-83,5,col);poly([[x+7,y+22],[x+w-7,y+22],[x+w-12,y+41],[x+12,y+41]],"#a2b6bb","#637079");poly([[x+12,y+h-42],[x+w-12,y+h-42],[x+w-6,y+h-23],[x+6,y+h-23]],"#9eaeb6","#626b70");line(x+9,y+9,x+w-9,y+9,"#f5f1dc",3);line(x+6,y+h-9,x+17,y+h-9,"#8b3f3d",3);line(x+w-17,y+h-9,x+w-6,y+h-9,"#8b3f3d",3);round(x-5,y+43,8,9,3,col);round(x+w-3,y+43,8,9,3,col)}
  function furniture(r){const {w,h,kind}=r;c.save();c.translate(r.x,r.y);c.beginPath();c.rect(3,3,w-6,h-6);c.clip();
   switch(kind){
+  case "pool":round(6,6,w-12,h-12,12,"#bcbdaf","#a5a79b");round(15,15,w-30,h-30,8,"#79aeb7","#608993");for(let i=0;i<5;i++)line(25+i*7,20,25+i*7,h-20,"#b3d3d5",1.2);for(let i=1;i<4;i++)line(65,15+i*(h-30)/4,w-22,15+i*(h-30)/4,"#a8cdd0",.8);break;
+  case "void":rect(4,4,w-8,h-8,"#d6cdc1");c.save();c.beginPath();c.rect(4,4,w-8,h-8);c.clip();for(let i=-h;i<w;i+=20)line(i,h,i+h,0,"#aa9c8b88",1);c.restore();break;
+  case "nygreat":rug(25,40,w-50,h-83,"#e5e3dd");sofa(69,55,w-139,55);sofa(75,115,125,48,Math.PI/2);coffee(w/2-54,131,108,56,true);chair(w-68,129,45,45);chair(w-68,190,45,45);cabinet(115,h-36,w-211,19);rect(145,h-40,w-271,6,"#282728");plant(w-30,28,14);break;
+  case "nydining":rug(19,48,w-38,h-90);dining(55,77,w-110,95,10);cabinet(w-35,194,23,39);plant(24,32,11);break;
+  case "nylounge":rug(20,21,w-40,h-62);sofa(34,34,w-68,47);sofa(57,94,100,40,Math.PI/2);coffee(85,125,89,44,true);chair(w-63,166,40,40);cabinet(w-30,94,16,64);break;
+  case "nysun":rug(74,24,w-134,106);sofa(110,37,148,43);chair(w-63,90,37,34,Math.PI);coffee(160,91,63,28,true);plant(32,30,15);plant(w-25,22,12);break;
+  case "nykitchen":cabinet(r.id==="prep"?112:100,12,w-(r.id==="prep"?124:112),32);cabinet(w-40,52,30,h-107);round(34,73,w-94,58,4,"#faf7ef","#b2a69a");round(46,82,42,36,4,"#c5cbd0","#929b97");circle(67,99,4,"#6e7f79");rect(w-122,84,39,34,"#424548");for(let i=0;i<4;i++)circle(w-113+i%2*18,92+Math.floor(i/2)*17,6,"#777d7a","#202326");for(let i=0;i<3;i++)circle(58+i*(w-140)/2,151,13,"#a6917c","#6d5a49");if(r.id!=="prep")rect(140,18,45,19,"#dbdfda","#8e9790");rect(w-76,19,35,19,"#333538");break;
+  case "nybed":{
+    // Bed zones face away from their suite's bathroom; retain piano/guitar and vanity personalization.
+    let bedLeft=r.person==="parents"||r.mirror, bx=bedLeft?51:w-151, sx=bedLeft?w-182:31;
+    rug(bx-25,24,150,180,"#dcdad4");bed(bx,33,100,139,r.person==="heejin"?"#b9a29c":r.person==="parents"?"#95806d":"#c2a26c");nightstand(bx-25,39);nightstand(bx+104,39);
+    rug(sx-8,37,152,117,"#e1dfd9");sofa(sx,46,140,44);coffee(sx+39,103,72,31,true);
+    desk(sx+11,h-98,110,26);plant(w-24,22,12);
+    if(r.person==="dantae"){c.save();c.translate(sx+135,h-71);c.rotate(-.6);circle(0,0,14,"#986d44","#624a31");circle(0,-13,9,"#b09065");rect(-3,-50,6,43,"#79572d");round(-5,-55,10,9,2,"#4f3a2c");circle(0,-2,4,"#4c3926");c.restore()}
+    if(r.person==="heejin"){circle(sx+61,h-85,10,"#d5d4d0","#8b837b")}
+    break}
+  case "nyguest":rug(31,22,175,190,"#dcdad4");bed(54,35,106,145,"#b5a58e");nightstand(25,42);nightstand(166,42);desk(w-128,53,105,25);cabinet(w-133,157,112,25);chair(w-110,222,39,39);break;
+  case "nydrive":rect(5,3,w-10,h-6,"#c5c4bd");for(let i=1;i<4;i++)line(i*w/4,4,i*w/4,h-4,"#f8f6ef",2);for(let i=0;i<4;i++){let x=(i+.5)*w/4;line(x,46,x,15,"#faf9f3",2);poly([[x,9],[x-6,20],[x+6,20]],"#faf9f3")}break;
+  case "nyparentcloset":cabinet(10,10,25,h-28);cabinet(39,10,w-65,23);break;
+  case "nymud":cabinet(50,12,w-65,24);cabinet(w-35,43,24,h-75);round(95,70,100,26,4,"#b7b7b0");break;
+  case "nylinen":cabinet(12,12,29,104);cabinet(47,12,w-58,24);round(55,68,55,26,4,"#d8d4cc");break;
   case "ramp":for(let y=12;y<h;y+=15)line(8,y,w-3,y,"#868a8755",1);line(0,6,w,6,wall,4);line(0,h-6,w,h-6,wall,4);line(25,h/2,122,h/2,"#f7f7f2",3);poly([[122,h/2],[106,h/2-8],[106,h/2+8]],"#f7f7f2");break;
   case "garage":{for(let i=0;i<4;i++){const x=9+i*104;rect(x,12,100,175,"#bdc0be");line(x+2,12,x+2,188,"#f6f6f1",2);line(x+101,12,x+101,188,"#f6f6f1",2);line(x+2,12,x+101,12,"#f6f6f1",2);rect(x+16,18,73,8,"#e2e2dc");if(i<3)car(x+21,38,60,140,["#4d5053","#f4f3f0","#8d9097"][i]);text(i===3?"空車位":String(i+1),x+52,202,16,false,"#555b5d");}c.save();c.setLineDash([9,8]);line(12,267,w-20,267,"#f7f7f0",2);c.restore();text("車輛迴轉區",w/2,266,17);cabinet(w-25,226,18,60);break}
   case "cinema":rect(20,12,w-40,9,"#292b2f");rect(24,23,w-48,4,"#cdd1d5");rug(30,36,w-60,103,"#a2a3a1");for(let i=0;i<4;i++){chair(49+i*42,45,36,36);chair(49+i*42,89,36,36)}break;
@@ -4553,8 +4591,8 @@ function drawHanPlan(c,plan,level,selection="",scale=2){
   case "pantry":cabinet(w-29,9,20,h-46);cabinet(9,9,20,h-46);cabinet(36,h-56,w-72,20,"light");break;
   case "bath":shower(w-57,11,46,56);toilet(14,18);vanity(13,79,Math.min(65,w-79),28);cabinet(w-45,79,32,27,"light");break;
   case "compactbath":toilet(12,17);vanity(w-59,61,47,25);cabinet(10,106,35,18,"light");break;
-  case "suitebath":if(r.id==="seoyoung-bath"){c.translate(w,0);c.scale(-1,1)}tub(8,8,w-16,37);shower(9,53,42,57);toilet(61,54);vanity(w-61,93,49,25);break;
-  case "closet":cabinet(9,9,21,h-49);cabinet(w-30,9,21,h-49);if(w>=170){round(w/2-22,66,44,28,5,"#dcdad4");rect(w/2-11,71,22,17,"#8c8d8a")}else round(w/2-17,67,34,22,5,"#d9d8d2");break;
+  case "suitebath":if(r.id==="seoyoung-bath"||r.idMirror){c.translate(w,0);c.scale(-1,1)}tub(8,8,w-16,37);shower(9,53,42,57);toilet(61,54);if(r.id==="parents-bath"&&warm){vanity(w-62,93,27,25);vanity(w-35,93,27,25)}else vanity(w-61,93,49,25);break;
+  case "closet":cabinet(9,9,21,h-49);cabinet(w-30,9,21,h-49);if(w>=170&&h>=120){round(w/2-22,66,44,28,5,"#dcdad4");rect(w/2-11,71,22,17,"#8c8d8a")}else if(h>=120)round(w/2-17,67,34,22,5,"#d9d8d2");break;
   case "bedroom":{let wide=w>=400;const bx=wide?52:47;const bw=wide?95:89;const color=r.person==="seoyoung"?"#a19fa0":r.person==="parents"?"#8c8b83":"#676b72";
   // Sleep zone deliberately stays at the north side, away from the wet room.
   rug(23,16,wide?171:151,158,"#dcdad4");bed(bx,25,bw,122,color);nightstand(bx-26,30);nightstand(bx+bw+5,30);
@@ -4567,8 +4605,12 @@ function drawHanPlan(c,plan,level,selection="",scale=2){
   case "linen":cabinet(12,12,31,107);cabinet(w-91,12,79,30);cabinet(w-36,47,25,65,"light");rect(60,83,47,37,"#b4c0bc","#84948d");round(115,83,61,35,2,"#ededeb","#989d99");circle(137,100,12,"#a9b3b0","#7d8d86");break;
   case "stairs":{rect(8,7,w-16,h-23,"#c6c6c0","#8d9088");rect(w/2-2,14,4,h-43,"#777973");for(let i=0;i<10;i++){line(10,17+i*11,w/2-3,17+i*11,"#82847f",1.2);line(w/2+3,17+i*11,w-10,17+i*11,"#82847f",1.2)}rect(9,h-37,w-18,14,"#deded8");line(w/4,38,w/4,108,"#3e4141",1.3);poly([[w/4,113],[w/4-5,102],[w/4+5,102]],"#3e4141");line(w*.75,108,w*.75,38,"#3e4141",1.3);poly([[w*.75,33],[w*.75-5,44],[w*.75+5,44]],"#3e4141");break}
   case "lift":rect(8,9,w-16,h-29,"#c0c4c3","#808987",1.4);rect(13,14,w-26,h-39,"#dfe3e1");line(w/2,9,w/2,h-20,"#a2aaaa",1.2);rect(w-15,21,4,14,"#646d6c");break;
-  case "hall":if(r.entry){cabinet(10,11,23,99);round(47,25,85,25,5,"#b7b7b0");plant(w-23,22)}break;
-  case "terrace":{if(r.lightwell){for(let i=35;i<h-20;i+=74)plant(w/2,i,13)}
+  case "hall":if(r.entry){if(warm){cabinet(66,h-28,110,20);round(73,53,85,25,5,"#b7b7b0");plant(w-23,22)}else{cabinet(10,11,23,99);round(47,25,85,25,5,"#b7b7b0");plant(w-23,22)}}break;
+  case "terrace":{if(r.grass){rect(4,4,w-8,h-8,"#c0c7ad");for(let i=0;i<6;i++)plant(20+i*(w-40)/5,25,15)}
+  else if(r.voidOutdoor){rect(4,4,w-8,h-8,"#d6dacd");c.save();c.beginPath();c.rect(4,4,w-8,h-8);c.clip();for(let j=-h;j<w;j+=23)line(j,h,j+h,0,"#a4ae9955",1);c.restore()}
+  else if(r.drying){for(let i=0;i<2;i++){line(20,25+i*25,w-20,25+i*25,"#807f76",2);for(let j=40;j<w-30;j+=25)rect(j,26+i*25,13,13,["#eee5d8","#c2ae94","#9c9e91"][j%3])}}
+  else if(r.outdoorDining){dining(48,26,w-96,45,6)}
+  else if(r.lightwell){for(let i=35;i<h-20;i+=74)plant(w/2,i,13)}
   else if(r.balcony){plant(17,16,9);chair(w-51,8,24,25);circle(w-78,19,13,"#a7aaa6","#777c77");}
   else if(r.court){rect(15,16,w-30,h-34,"#c4c7b7","#909785");rect(43,20,42,h-66,"#e0ded7");rect(15,h-46,w-30,28,"#dfded6");for(let i=0;i<4;i++)plant(115+i*50,38,17);plant(129,87,15);plant(w-36,85,13);round(155,83,90,22,4,"#868a81");}
   else if(r.wide){for(let i=0;i<4;i++)plant(22+i*(w-44)/3,19,12);sofa(84,12,114,37);coffee(212,15,55,25,true);chair(w-125,10,35,35,Math.PI/2);circle(w-174,27,18,"#a0a39b","#767c72")}
@@ -4576,7 +4618,7 @@ function drawHanPlan(c,plan,level,selection="",scale=2){
   }
  c.restore()}
  // Layer flooring first, furniture second, continuous walls/doors last.
- c.setTransform(scale,0,0,scale,0,0);rect(0,0,1000,735,"#f7f6f3");
+ c.setTransform(scale,0,0,scale,0,0);rect(0,0,plan.width||1000,plan.height||735,warm?"#f7f2e8":"#f7f6f3");
  c.save();c.shadowBlur=13;c.shadowColor="#34343628";c.shadowOffsetY=6;poly(plan.shell,"#f0efeb");c.restore();
  poly(plan.shell,stone);
  for(const r of plan.rooms)flooring(r.x,r.y,r.w,r.h,r.kind);
@@ -4589,7 +4631,7 @@ function drawHanPlan(c,plan,level,selection="",scale=2){
  for(const a of plan.windows){const{axis,x,y,w,sliding}=a;if(axis==="h"){line(x,y,x+w,y,glass,8);line(x,y-2,x+w,y-2,"#f9fbfa",1.4);line(x,y+2,x+w,y+2,"#f9fbfa",1.4);for(let i=1;i<Math.ceil(w/83);i++)line(x+w*i/Math.ceil(w/83),y-4,x+w*i/Math.ceil(w/83),y+4,"#677b7d",1.4);if(sliding)line(x+w*.25,y-5,x+w*.75,y-5,"#5a6f70",2.4);}else{line(x,y,x,y+w,glass,8);line(x-2,y,x-2,y+w,"#f9fbfa",1.4);line(x+2,y,x+2,y+w,"#f9fbfa",1.4);for(let i=1;i<Math.ceil(w/83);i++)line(x-4,y+w*i/Math.ceil(w/83),x+4,y+w*i/Math.ceil(w/83),"#677b7d",1.4);if(sliding)line(x-5,y+w*.25,x-5,y+w*.75,"#5a6f70",2.4);}}
  for(const a of plan.doors){const{axis,x,y,w,sign}=a;gap(axis,x,y,w);c.save();c.translate(x,y);if(axis==="v"){c.rotate(Math.PI/2);c.scale(1,-sign)}else c.scale(1,sign);line(0,0,0,w,"#717576",1.6);c.beginPath();c.arc(0,0,w,0,Math.PI/2);c.strokeStyle="#848888";c.lineWidth=.9;c.stroke();circle(0,0,1.5,"#575b5e");c.restore()}
  // Labels have dedicated spaces and retain the building's original monochrome palette.
- for(const r of plan.rooms){const pos=r.label||[r.x+r.w/2,r.y+r.h-15];text(r.name,pos[0],pos[1],r.labelSize||19,r.vertical)}
+ for(const r of plan.rooms){const pos=r.label||[r.x+r.w/2,r.y+r.h-15];text(r.name,pos[0],pos[1],r.labelSize||(warm?22:19),r.vertical)}
  if(selection){const r=plan.rooms.find(x=>x.id===selection);if(r){c.save();c.strokeStyle="#966bab";c.lineWidth=3;c.setLineDash([8,5]);c.strokeRect(r.x+4,r.y+4,r.w-8,r.h-8);c.restore()}}
 }
 function residenceHan(){return '<section class="residence-page han-residence"><div class="journal-return"><a class="back-link" href="#lifestyle/places"><i class="warm-chevron left" aria-hidden="true"></i> Living spaces</a></div><header class="editorial-head"><h1>Yeyoung’s Place.</h1><p>韓家・首爾城北洞｜現代獨棟住宅</p></header><div id="han-house"><div class="residence-floor-head"><strong id="han-floor-title"></strong><button id="han-zoom" type="button" aria-pressed="false">放大平面圖 ＋</button></div><figure class="residence-plan han-plan-viewport"><canvas width="2000" height="1470" role="img" aria-label="韓家住宅平面圖"></canvas></figure><div class="residence-floors" role="group" aria-label="樓層切換">'+["B1","1F","2F","3F","4F"].map((n,i)=>'<button type="button" data-han-floor="'+i+'" aria-pressed="'+(i===1)+'">'+n+'</button>').join("")+'</div><div class="han-space-control"><label for="han-room-select">查看空間</label><select id="han-room-select"><option value="">點選任一空間</option></select></div><div class="residence-floor-note" aria-live="polite"><strong class="residence-room-name" id="han-room-title"></strong><div id="han-room-desc"></div></div></div></section>'}
@@ -4607,7 +4649,104 @@ function mountResidenceHan(){
  setFloor(1);
 }
 
-function residenceSeoul(){return '<section class="residence-page"><div class="journal-return"><a class="back-link" href="#lifestyle/places"><i class="warm-chevron left" aria-hidden="true"></i> Living spaces</a></div><header class="editorial-head"><h1>Ollie’s Place.</h1><p>柳家・首爾漢南洞｜雙層住宅</p></header><div id="yu-seoul-duplex"><div class="residence-floor-head"><strong id="ys-floor-title">12F / 家庭生活與接待</strong></div><figure class="residence-plan"><canvas id="ys-plan" width="1760" height="1500" role="img" aria-label="柳家韓國住宅平面圖"></canvas></figure><div class="residence-floors" role="group" aria-label="樓層切換"><button type="button" data-floor="0" aria-pressed="true">12F</button><button type="button" data-floor="1" aria-pressed="false">13F</button></div><div class="residence-floor-note" aria-live="polite"><strong class="residence-room-name" id="ys-room-title">點選任一空間</strong><div id="ys-room-desc">挑高客廳、餐廳與中島廚房連成開放大空間。點選平面圖中的房間／區域，即可查看文字介紹。</div></div></div></section>'}
+// The New York residence has a wider footprint above the retained entertainment basement and roof level.
+function nyLivingPlans(){
+ const plans=[];
+ const mk=(shell)=>({shell,rooms:[],doors:[],windows:[],openings:[],rails:[],width:1500,height:1000,palette:"ny"});
+ const r=(p,id,name,x,y,w,h,kind,description,opt={})=>p.rooms.push({id,name,x,y,w,h,kind,description,...opt});
+ const hall=(p,id,name,x,y,w,h,description,opt={})=>r(p,id,name,x,y,w,h,"hall",description,{wall:false,...opt});
+ const D=(p,axis,x,y,w,sign=1)=>p.doors.push({axis,x,y,w,sign});
+ const O=(p,axis,x,y,w)=>p.openings.push({axis,x,y,w});
+ const W=(p,axis,x,y,w,sliding=false)=>p.windows.push({axis,x,y,w,sliding});
+ const rail=(p,x,y,X,Y)=>p.rails.push([x,y,X,Y]);
+ const garden=(p,id,name,x,y,w,h,description,opt={})=>r(p,id,name,x,y,w,h,"terrace",description,{wall:false,outdoor:true,...opt});
+ const core=p=>{
+  // Original B1 and 3F coordinates (475,610 and 575,670) shifted by the wider canvas's 130-unit origin.
+  r(p,"stairs","樓梯",605,610,85,160,"stairs","折返式樓梯連接地下室與地上三層，四個樓層使用同一垂直交通核心。",{label:[647,755],labelSize:18});
+  r(p,"lift","電梯",705,670,70,88,"lift","家用電梯連接四個樓層，入口朝向中央樓梯廳。",{label:[740,746],labelSize:17});
+  O(p,"h",625,610,44);O(p,"h",720,670,41);
+ };
+ const outline=[[85,85],[445,85],[445,245],[1055,245],[1055,85],[1415,85],[1415,900],[85,900]];
+ // Ground floor: genuinely open U-shaped plan, both wings and central great room look into the backyard.
+ let p=mk(outline);
+ garden(p,"backyard","私人庭院",445,22,610,223,"私人庭院位於兩翼之間，客廳、餐廳及陽光房皆面向庭院。",{label:[750,53],grass:true});
+ r(p,"pool","私人泳池",480,78,300,112,"pool","庭院西側泳池設入水階梯，池畔連接戶外休憩平台。",{wall:false,outdoor:true,label:[630,132],labelSize:22});
+ garden(p,"patio","戶外餐區",810,78,218,112,"庭院東側設戶外餐桌與休息座椅，經餐廳落地拉門連接室內。",{label:[919,176],outdoorDining:true});
+ hall(p,"gardenpath","庭院步道",445,190,610,55,"沿落地窗配置庭院步道，連接泳池與戶外餐區。",{label:[750,220],labelSize:18});
+ r(p,"formal","正式會客廳",85,85,360,245,"formal","正式接待空間設長沙發、單椅及茶几；入口面向公共生活區，與爸爸書房的入口分開。",{label:[265,313]});
+ r(p,"study","爸爸書房",85,330,360,190,"study","父親的私人辦公及閱讀空間，設大型書桌、閱讀椅與書櫃。",{label:[265,504]});
+ r(p,"family","挑高家庭客廳",445,245,345,275,"nygreat","挑高家庭客廳面向後院，落地窗引入自然光，與餐廳及開放式廚房連成共同生活空間。",{wall:false,label:[617,496]});
+ r(p,"dining","餐廳",790,245,265,275,"nydining","十人家庭餐桌面朝庭院，餐廳與客廳及廚房之間不設隔牆。",{wall:false,label:[922,492]});
+ r(p,"sunroom","陽光房",1055,85,360,160,"nysun","陽光房配置休息沙發及閱讀座，西側玻璃拉門直接通往庭院。",{wall:false,label:[1235,225]});
+ r(p,"kitchen","開放式中島廚房",1055,245,360,275,"nykitchen","大型中島面向餐廳，料理檯、高櫃與吧椅組成開放式家庭廚房。",{wall:false,label:[1235,497]});
+ hall(p,"hall","公共大廳・走道",85,520,1330,90,"公共走道串連兩翼、家庭生活區、正門及樓梯廳，正式接待動線與家務區分開。",{label:[557,567]});
+ r(p,"laundry","洗衣室",85,610,200,180,"laundry","洗衣機、乾衣機、洗手槽、掛衣與摺衣檯集中於家事空間。",{label:[185,774]});
+ garden(p,"dry","遮雨曬衣區",85,790,200,110,"洗衣室南側的半戶外遮雨曬衣區配置晾衣架，與車道分隔。",{label:[185,881],drying:true});
+ r(p,"prep","備餐廚房",285,610,215,290,"nykitchen","獨立備餐廚房設清洗檯、收納及料理檯，供家庭聚餐與宴客備餐。",{label:[392,881],labelSize:19});
+ r(p,"wc","客用衛浴",500,610,105,150,"compactbath","一樓客用洗手間由公共走道直接進入。",{label:[552,743],labelSize:16});
+ r(p,"storage","備品收納",500,760,105,140,"storage","收納清潔用品、家用備品及客用餐具。",{label:[552,883],labelSize:16});
+ hall(p,"core-hall","樓梯廳",690,610,85,60,"家用電梯與樓梯外側的連通空間。",{label:[734,640],labelSize:15});
+ hall(p,"entry","玄關與正門",605,758,450,142,"入戶玄關設換鞋椅與鞋衣收納，由南側大門進入公共大廳。",{label:[830,877],entry:true});
+ hall(p,"entry-passage","玄關廊道",775,610,280,148,"由玄關直接通往公共大廳、挑高客廳及電梯。",{label:[914,697]});
+ r(p,"pantry","食品儲藏室",1055,610,360,160,"pantry","廚房備用食材、餐具及家電集中收納，經公共家務走道進入。",{label:[1235,753]});
+ r(p,"mudroom","外出用品收納",1055,770,360,130,"nymud","收納外套、雨具、鞋履及家庭外出用品；入口面向玄關。",{label:[1235,884]});
+ core(p);
+ // Driveway is independent of the house entrance, with four garage doors below.
+ r(p,"driveway","地下車庫車道",175,900,410,78,"nydrive","南側下坡車道通往地下四車位車庫，與正門人行入口分開。",{wall:false,outdoor:true,label:[380,968]});
+ // Keep the two open-plan connections broad and unobstructed.
+ D(p,"h",350,520,45,-1);
+ D(p,"v",445,273,48,-1);
+ W(p,"h",105,85,310);W(p,"v",85,117,170);W(p,"v",85,354,139);W(p,"v",445,108,115);
+ W(p,"h",445,245,610);W(p,"h",555,245,105,true);W(p,"h",871,245,100,true);
+ W(p,"v",1055,104,120,true);W(p,"h",1090,85,283);W(p,"v",1415,100,110);W(p,"v",1415,285,190);
+ D(p,"h",157,610,45,1);W(p,"h",115,790,112,true);D(p,"h",345,610,47,1);D(p,"h",530,610,40,1);
+ // The storage door opens via a dedicated short vestibule on the east side, not through the guest WC.
+ D(p,"v",605,818,44,1);D(p,"h",1195,610,45,1);D(p,"v",1055,812,45,1);D(p,"h",830,900,86,-1);
+ // The great room and formal room share an open reception area, not the study.
+ plans.push(p);
+ // Second floor: north wings are separate private suites; parents occupy a wider, deeper southern suite.
+ p=mk(outline);
+ const suite=(prefix,person,x,mirror,balcony)=>{
+  const y=85,w=360,by=330,ey=520;
+  r(p,prefix+"-bed",person+"臥室",x,y,w,245,"nybed","臥室配置大床、休息沙發與私人書桌，床區遠離衛浴入口。",{label:[x+180,308],person:prefix,mirror});
+  const bx=mirror?x+205:x,cx=mirror?x:x+205,vx=x+155;
+  r(p,prefix+"-bath",person+"衛浴",bx,by,155,190,"suitebath","獨立衛浴設浴缸、淋浴、馬桶與洗手檯，入口朝向私人前廳。",{label:[bx+77.5,494],labelSize:18,idMirror:mirror});
+  hall(p,prefix+"-vest","私人前廳",vx,by,50,190,"套房入口通往臥室及衛浴，衣物收納區另設房門。",{label:[vx+25,454],vertical:true,labelSize:15});
+  r(p,prefix+"-closet",person+"更衣室",cx,by,155,190,"closet","衣櫃、配件收納及整理檯集中於更衣室，門朝向臥室，不與衛浴門相對。",{label:[cx+77.5,494],labelSize:18});
+  O(p,"h",vx,by,50);D(p,"h",cx+48,by,44,1);D(p,"v",mirror?bx:bx+155,by+48,44,mirror?1:-1);D(p,"h",vx+3,ey,44,-1);
+  W(p,"h",x+30,y,w-60);W(p,"v",prefix==="dantae"?x:x+w,y+30,160);
+  if(balcony){garden(p,prefix+"-balcony","熙瑾私人陽台",x+135,20,225,65,"熙瑾的私人陽台直接連接臥室，設供閱讀與休息的戶外座椅。",{label:[x+247,69],labelSize:18,balcony:true});rail(p,x+135,20,x+360,20);rail(p,x+135,20,x+135,85);rail(p,x+360,20,x+360,85);W(p,"h",x+165,y,82,true)}
+ };
+ // West suite deliberately retains Dantae's guitar corner and separate bathroom route.
+ suite("dantae","丹泰",85,true,false);
+ suite("heejin","熙瑾",1055,false,true);
+ garden(p,"backyard-view","庭院上方",445,22,610,223,"二樓兩翼之間保留庭院上方的開放空間，下方為私人庭院。",{label:[750,134],voidOutdoor:true});
+ r(p,"void","客廳挑空",445,245,345,275,"void","挑空區正下方為一樓家庭客廳；二樓沿欄杆保留視線與採光。",{wall:false,label:[617,382]});
+ rail(p,790,245,790,520);rail(p,445,520,790,520);
+ r(p,"family2","家庭起居室",790,245,265,275,"nylounge","二樓共用起居室設長沙發、茶几與閱讀椅，面向挑空客廳。",{wall:false,label:[922,495]});
+ W(p,"h",790,245,265);
+ hall(p,"upper-hall","家庭廊道",85,520,1330,90,"中央家庭廊道連接姊弟套房、父母主套房、客房與電梯。",{label:[607,565]});
+ r(p,"guest","客房",85,610,335,290,"nyguest","獨立客房配置雙人床、書桌及衣櫃，供親友留宿。",{label:[252,878]});
+ r(p,"guestbath","客用衛浴",420,610,185,150,"bath","客房旁的共用衛浴設淋浴、馬桶及洗手檯。",{label:[512,742],labelSize:18});
+ r(p,"linen","寢具收納",420,760,185,140,"nylinen","收納客房寢具、毛巾與家庭備用品。",{label:[512,883],labelSize:18});
+ hall(p,"core-hall","樓梯廳",690,610,85,60,"家用電梯與樓梯外側的連通空間。",{label:[734,640],labelSize:15});
+ hall(p,"core-landing","電梯前廳",605,770,170,130,"公共電梯前廳連接家庭走道與備品收納區。",{label:[690,878]});
+ // Parents: 640×290 plus a spacious additional private vestibule, larger than each 360×435 sibling suite.
+ r(p,"parents-bed","父母主臥",990,610,425,290,"nybed","父母主臥設大型雙人床、私人起居區、閱讀座椅及書桌，套房面積大於姊弟各自的套房。",{label:[1202,879],person:"parents"});
+ r(p,"parents-bath","主衛浴",775,610,215,130,"suitebath","主衛浴設浴缸、淋浴、雙人洗手檯及馬桶，由私人前廳進入。",{label:[882,722],labelSize:19});
+ hall(p,"parents-vest","主套房前廳",775,740,215,65,"獨立前廳分別連通主臥及主衛浴，與更衣室入口分隔。",{label:[882,787],labelSize:17});
+ // The dressing room is entered only from the bedroom side.
+ r(p,"parents-closet","主更衣室",775,805,215,95,"nyparentcloset","父母的衣物及配件收納空間，從主臥直接進入。",{label:[882,887],labelSize:18});
+ // Parent suite entry is separated from other rooms by a dedicated access hall on the west.
+ D(p,"h",1170,610,48,1);D(p,"v",990,748,45,-1);D(p,"h",890,740,43,-1);D(p,"v",990,831,43,-1);
+ W(p,"v",1415,648,185);W(p,"h",1080,900,290);
+ D(p,"h",280,610,45,1);D(p,"h",490,610,44,1);D(p,"v",605,818,43,-1);W(p,"h",120,900,260);W(p,"v",85,650,190);
+ core(p);
+ plans.push(p);
+ return plans;
+}
+
+function residenceSeoul(){return '<section class="residence-page han-residence yu-residence"><div class="journal-return"><a class="back-link" href="#lifestyle/places"><i class="warm-chevron left" aria-hidden="true"></i> Living spaces</a></div><header class="editorial-head"><h1>Ollie’s Place.</h1><p>柳家・首爾漢南洞｜雙層住宅</p></header><div id="yu-seoul-duplex"><div class="residence-floor-head"><strong id="ys-floor-title">12F / 家庭生活與接待</strong><button id="ys-zoom" type="button" class="residence-zoom" aria-pressed="false">放大平面圖 ＋</button></div><figure class="residence-plan han-plan-viewport"><canvas id="ys-plan" width="1760" height="1500" role="img" aria-label="柳家韓國住宅平面圖"></canvas></figure><div class="residence-floors" role="group" aria-label="樓層切換"><button type="button" data-floor="0" aria-pressed="true">12F</button><button type="button" data-floor="1" aria-pressed="false">13F</button></div><div class="han-space-control"><label for="ys-room-select">查看空間</label><select id="ys-room-select"><option value="">點選任一空間</option></select></div><div class="residence-floor-note" aria-live="polite"><strong class="residence-room-name" id="ys-room-title">點選任一空間</strong><div id="ys-room-desc">父母套房、開放式客餐廚及家庭工作空間位於十二樓，家事區與公共動線分開。</div></div></div></section>'}
 function mountResidenceSeoul(){if(!document.getElementById('yu-seoul-duplex'))return;
 
 (()=>{
@@ -4645,25 +4784,25 @@ function lower(){
  floor(60,335,145,140,'stone');floor(255,335,135,140);bedroom(60,105,330,230,'#9a8b7e');sofa(105,270,115,42);round(140,247,52,19,5,'#8b6950');desk(280,268,85,24);bath(60,335,145,140);cabinet(260,344,16,120);cabinet(373,344,13,120);round(296,385,50,38,6,'#dfcdb8');cabinet(72,495,95,19);rug(183,488,93,60);sofa(187,499,85,38);
  line(390,60,390,565);cabinet(270,68,108,20);line(60,335,390,335);doorH(335,209,251);line(205,335,205,475);doorV(205,392,431,-1);line(255,335,255,475);doorV(255,392,431);line(60,475,205,475);line(255,475,390,475);line(60,565,390,565);doorV(390,510,550,-1);
  label('父母主臥',225,244,27);label('浴室',131,400,22);label('更衣室',323,449,21);label('私人前廳',310,530,20);
- area('父母套房',60,105,330,460,'獨立主臥與休息區；從私人前廳經過短走廊，可分別進更衣室、浴室和臥室。床位在最靠窗一側。');
+ area('父母套房',60,105,330,460,'父母主套房設獨立臥室、休息區、更衣室及衛浴。私人前廳連接各空間，床區面向外窗。');
  // open great room
  rug(410,92,168,170);sofa(421,102,142,46);sofa(415,158,100,41,Math.PI/2);round(478,160,63,43,13,'#856950');rect(570,158,12,91,'#5c5045');plant(579,83,10);
  label('挑高客廳',495,247,24);dining(445,305,108,63);label('餐廳',495,393,24);
- area('挑高客廳與餐廳',390,60,210,350,'落地窗朝景觀露台；客廳與餐廳、廚房相連，不設門。樓上客廳正上方留挑空。');
+ area('挑高客廳與餐廳',390,60,210,350,'挑高客廳面向景觀露台，與餐廳及開放式廚房連通。十三樓正上方保留挑空。');
  cabinet(608,69,208,24);cabinet(809,94,26,95);rect(658,125,98,48,'#faf5eb','#a29484');circle(680,151,9,'#d6d7d3');rect(716,134,25,25,'#675c53');for(let i=0;i<3;i++)circle(674+i*30,184,10,'#9f8973');label('開放廚房',698,216,24);
  floor(750,195,90,85);line(750,195,840,195);doorH(195,768,805);line(750,195,750,280);cabinet(811,201,20,68);label('備餐室',793,249,20);line(600,280,840,280);
- area('廚房與備餐室',600,60,240,220,'中島面向餐廳，兩區直接連通；備餐室藏在廚房後側，收納家電及備用品。');
+ area('廚房與備餐室',600,60,240,220,'中島廚房面向餐廳，後側獨立備餐室收納家電、食材及備品。');
  // mother studio
  desk(616,297,78,26);cabinet(748,287,82,20);round(699,326,77,48,3,'#a58a70');rect(707,333,60,29,'#f4ebe2');cabinet(811,330,20,64);label('媽媽工作室',720,393,23);line(600,280,600,410);doorV(600,348,388);line(600,410,840,410);
- area('媽媽的工作室',600,280,240,130,'時尚品牌用的布樣、設計稿、樣衣與獨立工作桌；可關門，與家庭公共書房分開。');
+ area('媽媽的工作室',600,280,240,130,'母親的獨立工作室配置時尚品牌布樣、設計稿、樣衣及工作桌，與家庭共同書房分開。');
  // services
  floor(600,410,95,70,'stone');floor(695,410,145,155,'stone');line(600,410,600,480);line(695,410,695,565);line(600,480,695,480);doorH(480,619,655,-1);round(608,421,24,30,7,'#fffdf8');rect(651,418,32,21,'#9d8c78');circle(667,428,8,'#f5f5ed');label('客衛',650,461,20);
  rect(705,422,45,43,'#eeeae2','#9c9890');circle(727,444,16,'#b4c0c0','#868d8b');rect(755,422,45,43,'#eeeae2','#9c9890');circle(777,444,16,'#b4c0c0','#868d8b');cabinet(813,427,18,69);rect(717,502,95,24,'#e9e4da','#baa99a');label('洗衣家事間',766,487,21);doorV(695,517,553);line(600,565,750,565);doorH(565,620,660,-1);
- area('家事區',600,410,240,155,'客用衛浴、洗衣機、乾衣機與獨立晾曬／燙衣空間；家務動線連接玄關及廚房。');
+ area('家事區',600,410,240,155,'客用衛浴、洗衣機、乾衣機與晾曬及燙衣區沿家務動線分布，連接玄關及廚房。');
  // shared study and foyer
- floor(60,565,270,105);line(330,565,330,670);doorV(330,606,646,-1);cabinet(70,575,250,19);desk(95,608,75,25);desk(210,608,76,25);label('共同書房',196,646,22);area('共同書房',60,565,270,105,'全家可共用的兩張大書桌與整面書櫃。');
+ floor(60,565,270,105);line(330,565,330,670);doorV(330,606,646,-1);cabinet(70,575,250,19);desk(95,608,75,25);desk(210,608,76,25);label('共同書房',196,646,22);area('共同書房',60,565,270,105,'家庭共同書房設兩張大書桌與整面書櫃，供全家閱讀及工作。');
  stairs(true);area('室內樓梯',440,420,90,142,'連通上下層，與二樓位置完全一致。');
- cabinet(350,643,144,17);round(355,582,67,25,4,'#a89480');plant(725,585,12);entry();area('電梯玄關',330,565,420,105,'一層一戶的私人玄關，仍保留公共梯廳與原電梯入口，和樓上對齊。');
+ cabinet(350,643,144,17);round(355,582,67,25,4,'#a89480');plant(725,585,12);entry();area('電梯玄關',330,565,420,105,'十二樓私人玄關連接電梯與公共梯廳，與十三樓的交通核心對位。');
  label('景觀露台',495,38,20);
 }
 function upper(){
@@ -4673,25 +4812,55 @@ function upper(){
  // Ollie suite
  bedroom(60,105,270,245,'#b49b78');rug(76,247,115,75);sofa(83,257,103,40);round(110,304,49,18,4,'#8a6e54');desk(224,267,83,25);label('丹泰房間',195,235,25);floor(60,350,135,125,'stone');bath(60,350,135,125);cabinet(244,357,14,108);cabinet(313,357,13,108);round(266,389,38,36,5,'#dbc7ad');label('浴室',126,412,21);label('更衣室',284,448,20);cabinet(72,487,105,18);desk(224,487,87,23);label('私人前廳',172,544,19);
  cabinet(270,68,50,20);line(330,60,330,565);line(60,350,330,350);doorH(350,197,237);line(195,350,195,475);doorV(195,394,434,-1);line(240,350,240,475);doorV(240,394,434);line(60,475,195,475);line(240,475,330,475);line(60,565,330,565);doorV(330,510,550,-1);windowH(105,88,235);windowV(60,140,301);
- area('柳丹泰的私人套房',60,105,270,460,'約23坪概念配置：金棕暖白的臥室、沙發、電視與遊戲書桌；私人前廳收納、走廊分別進更衣室和浴室，不必穿過更衣室。');
+ area('柳丹泰的私人套房',60,105,270,460,'丹泰套房採金棕與暖白色調，設獨立臥室、沙發、電視及書桌。私人前廳分別連接更衣室及衛浴。');
  // Heejin mirrored suite, private terrace equalizes indoor footprint
  terrace(575,60,265,45);line(575,105,840,105);windowH(105,630,806);doorH(105,670,712,1);bedroom(575,105,265,245,'#b6a8a3');rug(714,247,112,75);sofa(720,257,101,40);round(750,304,46,18,4,'#9c8272');desk(593,267,84,25);label('熙瑾房間',706,235,25);
  floor(715,350,125,125,'stone');bath(715,350,125,125);cabinet(580,357,16,108);cabinet(655,357,12,108);round(610,385,37,38,5,'#d6c2b4');label('更衣室',622,448,20);label('浴室',776,412,21);desk(590,487,85,23);cabinet(724,487,105,18);label('私人前廳',708,544,19);
  line(575,105,575,565);doorV(575,510,550);line(575,350,840,350);doorH(350,672,712);line(670,350,670,475);doorV(670,394,434,-1);line(715,350,715,475);doorV(715,394,434);line(575,475,670,475);line(715,475,840,475);line(575,565,750,565);windowV(840,140,301);label('阿姐的小陽台',707,83,20);
- area('柳熙瑾的私人套房',575,105,265,460,'與丹泰幾乎等大的套房，設梳妝書桌、休息沙發與自己的更衣室和浴室；北側另有小陽台。');
- area('阿姐陽台',575,60,265,45,'專屬小陽台，可放椅子、盆栽與小桌。');
+ area('柳熙瑾的私人套房',575,105,265,460,'熙瑾套房設私人臥室、梳妝桌、休息沙發、更衣室與衛浴，北側連接專屬陽台。');
+ area('阿姐陽台',575,60,265,45,'熙瑾的專屬陽台配置戶外座椅、盆栽及小桌，由臥室進入。');
  // upper shared lounge and minibar
- rug(344,288,218,115);sofa(355,295,114,43);round(398,354,63,32,9,'#947960');cabinet(526,292,27,95);rect(526,302,27,28,'#e6ded1');circle(539,316,8,'#8eaaa7');label('家庭起居室',460,397,22);area('二樓家庭起居室',330,270,245,150,'共用沙發、閱讀區與小飲料吧，兩人可以在這裡聊天。');
+ rug(344,288,218,115);sofa(355,295,114,43);round(398,354,63,32,9,'#947960');cabinet(526,292,27,95);rect(526,302,27,28,'#e6ded1');circle(539,316,8,'#8eaaa7');label('家庭起居室',460,397,22);area('二樓家庭起居室',330,270,245,150,'家庭起居室設共用沙發、閱讀區及茶水吧，供姊弟休息及交流。');
  stairs(false);area('室內樓梯',440,420,90,142,'與一樓樓梯同一位置。');
  floor(60,565,270,105);line(330,565,330,670);doorV(330,606,646,-1);rug(75,575,153,85);bed(93,650,65,107,'#a9a79d',-Math.PI/2);cabinet(240,575,18,77);label('客房',240,640,22);area('客房',60,565,270,105,'供其他親友留宿，公共衛浴位於電梯玄關旁。');
  floor(680,565,70,105,'stone');line(680,565,680,670);line(680,565,750,565);doorV(680,590,628);round(687,576,24,29,6,'#fffdf7');rect(716,576,28,24,'#a08a76');circle(730,588,8,'#f3f1e9');rect(713,612,29,35,'#c5d6d6',glass);label('客衛',715,659,19);area('客用衛浴',680,565,70,105,'供客房和二樓公共空間使用，有淋浴。');
- cabinet(350,643,125,17);entry();area('二樓電梯玄關',330,565,330,105,'仍保留電梯入口與原有公共梯廳；兩套房共用中央走道。');
+ cabinet(350,643,125,17);entry();area('二樓電梯玄關',330,565,330,105,'十三樓的電梯玄關連接公共梯廳，中央走道通往姊弟套房與客房。');
 }
-function draw(){c.setTransform(S,0,0,S,0,0);rect(0,0,880,750,'#fffdf9');hit=[];level===0?lower():upper();if(selected){c.save();c.setLineDash([6,4]);c.strokeStyle='#85608d';c.lineWidth=3;c.strokeRect(selected.x+3,selected.y+3,selected.w-6,selected.h-6);c.restore()}}
-const title=root.querySelector('#ys-room-title'),desc=root.querySelector('#ys-room-desc');
-function setFloor(i){level=i;selected=null;root.querySelectorAll('[data-floor]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.floor===i)));root.querySelector('#ys-floor-title').textContent=i?'13F / 姊弟私人套房・家庭起居室':'12F / 家庭生活與接待';cv.setAttribute('aria-label','柳家韓國住宅'+(i?'二樓':'一樓')+'家具配置概念圖');title.textContent='點選任一空間';desc.textContent=(i?'姊弟套房的大小及格局相近，各自保留獨立更衣室與浴室。':'挑高客廳、餐廳與中島廚房連成開放大空間。')+' 點選平面圖中的房間／區域，即可查看文字介紹。';draw()}
+function addIndividualSpaces(){
+ if(level===0){
+  area("父母臥室",60,105,330,230,"父母臥室設大床、私人沙發及書桌，面向外窗。");
+  area("主衛浴",60,335,145,140,"主衛浴設浴缸、淋浴、馬桶及洗手檯，由私人前廳進入。");
+  area("主更衣室",255,335,135,140,"獨立更衣室配置衣物及配件收納櫃與中央整理檯。");
+  area("私人前廳",60,475,330,90,"父母套房的前廳連接臥室、更衣室及主衛浴。");
+  area("挑高客廳",390,60,210,220,"挑高客廳面向景觀露台，與餐廳相通，十三樓正上方保留挑空。");
+  area("餐廳",390,280,210,130,"家庭餐桌位於客廳與中島廚房之間。");
+  area("中島廚房",600,60,240,135,"開放式中島設料理檯與吧椅，面向餐廳。");
+  area("備餐室",750,195,90,85,"獨立備餐室設食材、家電及餐具收納。");
+  area("客用衛浴",600,410,95,70,"客用洗手間服務十二樓的家庭與接待空間。");
+  area("洗衣家事間",695,410,145,155,"洗衣機、乾衣機、晾曬與燙衣檯集中配置。");
+  area("景觀露台",390,12,210,48,"景觀露台連接挑高客廳，面向室外景觀。");
+ }else{
+  area("丹泰臥室",60,105,270,245,"丹泰的臥室以金棕與暖白為主，設大床、休息沙發及書桌。");
+  area("丹泰衛浴",60,350,135,125,"獨立衛浴設浴缸、淋浴、馬桶與洗手檯，由私人前廳經走道進入。");
+  area("丹泰更衣室",240,350,90,125,"衣物與配件集中收納於獨立更衣室。");
+  area("丹泰私人前廳",60,475,270,90,"私人前廳設收納與書桌，連接臥室、衛浴及更衣室。");
+  area("熙瑾臥室",575,105,265,245,"熙瑾的臥室設大床、梳妝桌及休息沙發，直接連通北側陽台。");
+  area("熙瑾更衣室",575,350,95,125,"獨立更衣室收納衣物、包包及配件。");
+  area("熙瑾衛浴",715,350,125,125,"獨立衛浴設浴缸、淋浴、馬桶及洗手檯。");
+  area("熙瑾私人前廳",575,475,265,90,"私人前廳連接臥室、衛浴、更衣室及中央走道。");
+ }
+ area("電梯與公共梯廳",535,677,215,63,"住宅的公共梯廳與電梯對位於十二樓及十三樓，分別連接各層玄關。");
+}
+function draw(){c.setTransform(S,0,0,S,0,0);rect(0,0,880,750,'#fffdf9');hit=[];level===0?lower():upper();addIndividualSpaces();if(selected){c.save();c.setLineDash([6,4]);c.strokeStyle='#85608d';c.lineWidth=3;c.strokeRect(selected.x+3,selected.y+3,selected.w-6,selected.h-6);c.restore()}}
+const title=root.querySelector('#ys-room-title'),desc=root.querySelector('#ys-room-desc'),picker=root.querySelector("#ys-room-select"),zoom=root.querySelector("#ys-zoom"),viewport=root.querySelector(".han-plan-viewport");
+const intros=["父母套房、開放式客餐廚及家庭工作空間位於十二樓，家事區與公共動線分開。","丹泰與熙瑾的私人套房位於十三樓兩側，中央保留客廳挑空及家庭起居室，另設客房與衛浴。"];
+let expanded=false;
+function choose(i){selected=hit[i]||null;picker.value=selected?String(i):"";title.textContent=selected?.name||"點選任一空間";desc.textContent=selected?.desc||intros[level];draw()}
+function setFloor(i){level=i;selected=null;root.querySelectorAll('[data-floor]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.floor===i)));root.querySelector('#ys-floor-title').textContent=i?'13F / 姊弟私人套房・家庭起居':'12F / 家庭生活・接待';cv.setAttribute('aria-label','柳家韓國住宅 '+(i?'13F / 姊弟私人套房':'12F / 家庭生活・接待')+' 家具平面圖');draw();picker.innerHTML='<option value="">點選任一空間</option>'+hit.map((r,i)=>'<option value="'+i+'">'+esc(r.name)+'</option>').join("");choose(-1);viewport.scrollLeft=0}
 root.querySelectorAll('[data-floor]').forEach(b=>b.addEventListener('click',()=>setFloor(+b.dataset.floor)));
-cv.addEventListener('click',e=>{const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*880/r.width,y=(e.clientY-r.top)*750/r.height;selected=[...hit].reverse().find(a=>x>=a.x&&x<=a.x+a.w&&y>=a.y&&y<=a.y+a.h)||null;if(selected){title.textContent=selected.name;desc.textContent=selected.desc;draw()}else setFloor(level)});
+cv.addEventListener('click',e=>{const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*880/r.width,y=(e.clientY-r.top)*750/r.height;choose(hit.findLastIndex(a=>x>=a.x&&x<=a.x+a.w&&y>=a.y&&y<=a.y+a.h))});
+picker.addEventListener("change",()=>choose(picker.value===""?-1:Number(picker.value)));
+zoom.addEventListener("click",()=>{expanded=!expanded;viewport.classList.toggle("han-zoomed",expanded);zoom.setAttribute("aria-pressed",String(expanded));zoom.textContent=expanded?"還原平面圖 −":"放大平面圖 ＋";if(!expanded)viewport.scrollLeft=0});
 setFloor(0);
 })();
 
