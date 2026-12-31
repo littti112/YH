@@ -2472,6 +2472,9 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .warm-qq-track.paused .warm-runner-motion,.archive-entry .warm-runner-motion{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){.cocoa-editorial .warm-runner-motion,.cocoa-editorial .warm-runner-motion img{animation:none}.cocoa-editorial .warm-runner-motion{left:50%;transform:translateX(-50%)}}
 @media(max-width:350px){.cocoa-editorial .journal-collection-head.has-story-cover h1{font-size:25px}.cocoa-editorial .journal-collection-list .chapter-item{gap:8px;grid-template-columns:52px minmax(0,1fr) 10px}.cocoa-editorial .journal-collection-list .chapter-copy .story-ages span{font-size:10px;padding:2px 5px}.lifestyle-columns .lifestyle-tile{padding-top:28px}}
+
+/* Move the original daily/chat cards together to the first full-width Lifestyle row. */
+.cocoa-editorial .lifestyle-grid>.lifestyle-daily-entries{grid-column:1/-1;margin:0 0 10px;min-width:0}
 </style></head>
 <body><main class="desktop">
 <div class="archive-folder-scene" hidden aria-hidden="true">
@@ -3742,7 +3745,7 @@ const YHAdmin=(()=>{
  const sorting=sortState?.g===g;
  const sortButton=sortableGroup(g)&&!sorting&&!(selection?.g===g&&!origin)?'<button type="button" data-yh-sort-start '+(saving||YHCloud.busy?'disabled':'')+'>調整排序</button>':"";
  const feedback=sortableGroup(g)&&sortFeedback?'<p class="admin-sort-saved" role="status">'+e(sortFeedback)+'</p>':"";
- return '<article class="admin-page"><div class="admin-title"><div><h1>YH 管理後台</h1><p>雲端管理 · 私人草稿 <small>版本 2026.12.31-r8</small></p></div><a href="#files">返回網站 ↗</a></div>'+(sorting?'<p class="admin-hint">先儲存排序，再發布網站。</p>':YHCloud.controls())+'<div class="admin-layout">'+nav+'<div class="admin-main">'+(!g?dashboard:'<div class="admin-section-title"><h2>'+e(title(g))+'</h2><div class="admin-title-actions">'+sortButton+(!sorting&&["homeQQ","stories","timeline","daily","album","outfits","refstyles","socialPosts","inbox"].includes(g)?'<button data-yh-action="add">＋ 新增</button>':"")+'</div></div>'+feedback+(sorting?sortPanel():g==="commissions"?commissionList():selection?.g===g&&!origin?editor():(g==="album"?batchForm():g==="homeQQ"?qqBatchForm():"")+recordCards(g)))+'</div></div><p class="admin-status" role="status">'+e(notice)+'</p>'+(g==="album"?albumDeleteFeedbackView():"")+'</article>';
+ return '<article class="admin-page"><div class="admin-title"><div><h1>YH 管理後台</h1><p>雲端管理 · 私人草稿 <small>版本 2026.12.31-r9</small></p></div><a href="#files">返回網站 ↗</a></div>'+(sorting?'<p class="admin-hint">先儲存排序，再發布網站。</p>':YHCloud.controls())+'<div class="admin-layout">'+nav+'<div class="admin-main">'+(!g?dashboard:'<div class="admin-section-title"><h2>'+e(title(g))+'</h2><div class="admin-title-actions">'+sortButton+(!sorting&&["homeQQ","stories","timeline","daily","album","outfits","refstyles","socialPosts","inbox"].includes(g)?'<button data-yh-action="add">＋ 新增</button>':"")+'</div></div>'+feedback+(sorting?sortPanel():g==="commissions"?commissionList():selection?.g===g&&!origin?editor():(g==="album"?batchForm():g==="homeQQ"?qqBatchForm():"")+recordCards(g)))+'</div></div><p class="admin-status" role="status">'+e(notice)+'</p>'+(g==="album"?albumDeleteFeedbackView():"")+'</article>';
  }
  function template(g){const id=uid();if(g==="homeQQ")return {id,title:"QQ 人 "+((window.YH_DATA.homeQQ||[]).length+1),image:""};if(g==="stories")return {id,collection:"couple",title:"",date:"",place:"",time:"",summary:"",body:""};if(g==="inbox")return {id,title:"",date:"",time:"",messages:[newMessage()],hidden:false};if(g==="socialPosts")return {id,category:"dantae",kind:"post",title:"",date:"",image:"",variants:[],artist:"",likes:"",body:"",translation:"",commentThreads:[],order:100,hidden:false};if(g==="album")return {id,title:"",category:"雙人",artist:"",artistUrl:"",date:"",image:"",variants:[],ratio:"4/5",tone:"cream",order:100,note:"",placeholder:false,hidden:false};if(g==="outfits")return {id,title:"",category:"柳丹泰",source:"委託",artist:"",sourceUrl:"",image:"",tone:"gold",order:100,note:"",placeholder:false,hidden:false};if(g==="timeline")return {id,title:"",category:"couple",date:"2023-01-01",end:"",chapter:"",place:"",body:""};if(g==="refstyles")return {id,title:"",image:"",credit:"",sourceUrl:"",note:""};return {id,title:"",date:"",place:"",time:"",summary:"",body:""}}
  function add(g){sortFeedback="";let p=[g];if(g==="refstyles"){const person=prompt("新增給誰？輸入 1 丹泰／2 奕煐","1");if(!["1","2"].includes(person))return;const kind=prompt("輸入 1 服裝／2 髮型","1");if(!["1","2"].includes(kind))return;p=["refGuide","styling",person==="1"?"dantae":"yeyoung",kind==="1"?"outfits":"hair"]}const a=get(window.YH_DATA,p);selection=desc(g,a.length,[...p,a.length],"新增"+title(g));draft=template(g);origin="";notice="";preview=false;render()}
@@ -4206,7 +4209,7 @@ function storyChapterList(k){
 function journalArchive(){
  const arrow='<i class="warm-chevron" aria-hidden="true"></i>';
  const card=([k,n,desc,label])=>'<a class="archive-story-card story-card-'+k+'" href="#'+storyCollectionRoute(k)+'"><span class="archive-card-label">'+label+'</span><strong>'+esc(n)+'</strong><small>'+esc(desc)+'</small>'+arrow+'</a>';
- return '<section class="journal-contents journal-archive journal-spread"><header class="journal-spread-heading"><h1>Our<br>stories.</h1><span lang="ko">유 &amp; 한</span></header><nav class="journal-archive-index" aria-label="Journal 目錄"><a class="archive-timeline" href="#story/timeline"><div><strong>Timeline.</strong><small>一起走過的時間</small></div>'+arrow+'</a><div class="archive-story-group"><h2>Story collection</h2>'+card(storyCollections[0])+'<div class="archive-friend-grid">'+storyCollections.slice(1).map(card).join("")+'</div></div><div class="archive-extra-grid"><a class="archive-daily" href="#story/daily"><strong>Daily notes.</strong><small>兩個人的日常片段</small>'+arrow+'</a><a class="archive-inbox" href="#story/inbox"><span class="archive-mail" aria-hidden="true"><span class="inbox-mail"></span></span><strong>Inbox.</strong><small>日常聊天紀錄</small>'+arrow+'</a></div></nav></section>';
+ return '<section class="journal-contents journal-archive journal-spread"><header class="journal-spread-heading"><h1>Our<br>stories.</h1><span lang="ko">유 &amp; 한</span></header><nav class="journal-archive-index" aria-label="Journal 目錄"><a class="archive-timeline" href="#story/timeline"><div><strong>Timeline.</strong><small>一起走過的時間</small></div>'+arrow+'</a><div class="archive-story-group"><h2>Story collection</h2>'+card(storyCollections[0])+'<div class="archive-friend-grid">'+storyCollections.slice(1).map(card).join("")+'</div></div></nav></section>';
 }
 function timelineRoute(view,cat){return "story/timeline/"+view+"/"+cat;}
 function eventTitle(e,view,cat){
@@ -4269,11 +4272,15 @@ function lifestyleIcon(type){
  const paths={bag:'<rect x="4" y="8" width="16" height="13" rx="2"/><path d="M8 8V6a4 4 0 0 1 8 0v2"/>',places:'<path d="M3 10 12 3l9 7v10H3z"/><path d="M9 20v-7h6v7"/>',random:'<path d="M10 3c1.4 5.5 2.5 6.6 8 8-5.5 1.4-6.6 2.5-8 8-1.4-5.5-2.5-6.6-8-8 5.5-1.4 6.6-2.5 8-8Z"/><circle cx="20" cy="4" r="2"/>'};
  return paths[type]?'<svg class="lifestyle-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+paths[type]+'</svg>':"";
 }
+function lifestyleDailyEntries(){
+ const arrow='<i class="warm-chevron" aria-hidden="true"></i>';
+ return '<nav class="journal-archive-index journal-spread lifestyle-daily-entries" aria-label="日常與聊天">'+'<div class="archive-extra-grid"><a class="archive-daily" href="#story/daily"><strong>Daily notes.</strong><small>兩個人的日常片段</small>'+arrow+'</a><a class="archive-inbox" href="#story/inbox"><span class="archive-mail" aria-hidden="true"><span class="inbox-mail"></span></span><strong>Inbox.</strong><small>日常聊天紀錄</small>'+arrow+'</a></div>'+ '</nav>';
+}
 function lifestylePage(parts,sub){
  if(sub==="places")return parts[2]==="ny"?residenceNY():parts[2]==="seoul"?residenceSeoul():parts[2]==="han"?residenceHan():residencePlaces();
  if(lifestyleSections[sub]){const item=lifestyleSections[sub];return '<section class="lifestyle-page lifestyle-blank"><div class="journal-return"><a class="back-link" href="#lifestyle"><i class="warm-chevron left" aria-hidden="true"></i> Lifestyle</a></div><header class="lifestyle-heading"><h1>'+esc(item.title)+'</h1><p>'+esc(item.desc)+'</p></header></section>';}
  const tile=id=>{const item=lifestyleSections[id];return '<a class="lifestyle-tile lifestyle-'+id+'" href="#lifestyle/'+id+'">'+lifestyleIcon(id)+'<span class="lifestyle-tile-arrow" aria-hidden="true">↗</span><div><strong>'+esc(item.title)+'</strong><small>'+esc(item.desc)+'</small></div></a>';};
- return '<section class="lifestyle-page"><header class="lifestyle-heading"><h1>Lifestyle.</h1></header><div class="lifestyle-grid">'+tile("bag")+tile("places")+tile("random")+'<section class="lifestyle-columns"><h2>Personal columns.</h2><div>'+tile("ollie")+tile("quiet")+'</div></section></div></section>';
+ return '<section class="lifestyle-page"><header class="lifestyle-heading"><h1>Lifestyle.</h1></header><div class="lifestyle-grid">'+lifestyleDailyEntries()+tile("bag")+tile("places")+tile("random")+'<section class="lifestyle-columns"><h2>Personal columns.</h2><div>'+tile("ollie")+tile("quiet")+'</div></section></div></section>';
 }
 function residencePlaces(){
  return '<section class="residence-page living-spaces-page"><div class="journal-return"><a class="back-link" href="#lifestyle"><i class="warm-chevron left" aria-hidden="true"></i> Lifestyle</a></div><header class="lifestyle-heading"><h1>Living spaces.</h1></header><div class="living-spaces-grid"><a class="living-card living-ny" href="#lifestyle/places/ny"><div class="living-kicker">OLIVER YU / NEW YORK</div><h2>Where it all began.</h2><div class="living-caption"><span>柳丹泰・美國的家</span><span class="living-arrow" aria-hidden="true">↗</span></div></a><a class="living-card living-ollie" href="#lifestyle/places/seoul"><h2>Ollie’s Place.</h2><div class="living-caption"><span>柳丹泰・韓國的家</span><span class="living-arrow" aria-hidden="true">↗</span></div></a><a class="living-card living-yeyoung" href="#lifestyle/places/han"><h2>Yeyoung’s Place.</h2><div class="living-caption"><span>韓奕煐・韓國的家</span><span class="living-arrow">↗</span></div></a><article class="living-card living-together"><div class="living-kicker">SOMEDAY, TOGETHER</div><h2>A home for two.</h2><div class="living-caption"><span>未來屬於柳韓的家</span></div><small class="living-status">規劃中</small><svg class="living-key" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 3a6.5 6.5 0 0 0-6.2 8.5L2 18v4h4v-3h3v-3l2.5-2.5A6.5 6.5 0 1 0 14.5 3Z"/><circle cx="16" cy="8" r="1.5"/></svg></article></div></section>';
@@ -5030,7 +5037,8 @@ function storyPage(parts,sub){
  ];
  const mode=sections.find(([k])=>k===sub);
  if(!mode)return journalArchive();
- const back='<div class="journal-return"><a class="back-link" href="#story"><i class="warm-chevron left" aria-hidden="true"></i> Journal</a></div>';
+ const inLifestyle=sub==="daily"||sub==="inbox";
+ const back='<div class="journal-return"><a class="back-link" href="#'+(inLifestyle?"lifestyle":"story")+'"><i class="warm-chevron left" aria-hidden="true"></i> '+(inLifestyle?"Lifestyle":"Journal")+'</a></div>';
  const title=back+'<header class="editorial-head journal-section-head"><h1>'+mode[1]+'</h1><p>'+mode[3]+'</p></header>';
  if(sub==="inbox")return back+inboxPage(parts[2]);
  if(sub==="chapters"){
@@ -5528,10 +5536,11 @@ function siblingNext(parts,sub){
   return nextAfter(Object.entries(lifestyleSections).map(([k,v])=>["lifestyle/"+k,v.title]),"lifestyle/"+sub);
  }
  if(page==="story"){
-  const journal=[["story/timeline","Timeline."],...storyCollections.map(([k,n])=>[storyCollectionRoute(k),n]),["story/daily","Daily notes."],["story/inbox","Inbox."]];
+  const journal=[["story/timeline","Timeline."],...storyCollections.map(([k,n])=>[storyCollectionRoute(k),n])];
   if(sub==="timeline")return nextAfter(journal,"story/timeline");
   if(sub==="chapters")return nextAfter(journal,storyCollectionRoute(storyCollections.some(([k])=>k===third)?third:"couple"));
-  if(sub==="daily"||sub==="inbox")return nextAfter(journal,"story/"+sub);
+  if(sub==="daily")return ["story/inbox","Inbox."];
+  if(sub==="inbox")return null; // Inbox already has an actual next-conversation control.
   const s=[...D.stories,...D.daily].find(x=>x.id===sub);
   const event=sub==="event"?D.timeline.find(x=>x.id===third&&x.body):null;
   if(!s&&!event)return null;
@@ -5576,6 +5585,10 @@ function withPageNext(html,next){
  return '<nav class="page-next-top" aria-label="分頁切換">'+link+'</nav>'+html;
 }
 
+function activeNavigationPage(page,sub){
+ // Preserve all existing #story/... URLs; only the navigation ownership changes.
+ return page==="story"&&(sub==="daily"||sub==="inbox"||D.daily.some(x=>x.id===sub))?"lifestyle":page;
+}
 function render(){
  noteRegistry=[];const nd=$("#annotationDialog");if(nd?.open)nd.close();
  const oldScroll=content.scrollTop,oldPageScroll=window.scrollY||0;
@@ -5592,7 +5605,7 @@ function render(){
  win.classList.toggle("warm-home",homeScreen);win.classList.toggle("cocoa-editorial",!artistPreview&&!restricted&&page!=="admin");$("#warmMast").hidden=!homeScreen;
  win.classList.toggle("commission-preview-window",artistPreview);
  tabs.hidden=artistPreview||restricted;
- tabs.innerHTML=homeScreen?homeIndex():names.map(n=>'<a class="nav-'+n+'" href="#'+n+'" '+(n===page||n==="files"&&homeScreen?'aria-current="page"':'')+'><span>'+navNames[n]+'</span>'+(homeScreen?(n==="files"?'<small>유단태 &amp; 한예영</small>':'<i class="warm-chevron" aria-hidden="true"></i>'):"")+'</a>').join("");
+ tabs.innerHTML=homeScreen?homeIndex():names.map(n=>'<a class="nav-'+n+'" href="#'+n+'" '+(n===activeNavigationPage(page,sub)||n==="files"&&homeScreen?'aria-current="page"':'')+'><span>'+navNames[n]+'</span>'+(homeScreen?(n==="files"?'<small>유단태 &amp; 한예영</small>':'<i class="warm-chevron" aria-hidden="true"></i>'):"")+'</a>').join("");
  if(!YHCloud.ready){html=YHCloud.waitView()}else if(page==="share"){html=YHCloud.sharedView(parts)}else if(page==="admin"){html=YHCloud.owner?YHAdmin.page(sub):YHCloud.loginView()}else if(!YHCloud.owner&&!YHCloud.publicReady){html=YHCloud.closedView()}else if(page==="commission-local"){html=heading("委託資料")+empty("尚未開放雲端委託單。")}else if(homeScreen){
   html=homeView();
  }else if(page==="files"){
