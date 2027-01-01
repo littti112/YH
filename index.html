@@ -2690,6 +2690,11 @@ Copyright 2010-2012, Google Corporation. SIL Open Font License 1.1.
 .cocoa-editorial .story-reader .reader-head *,
 .cocoa-editorial .story-reader .reader-nav *{font-family:inherit!important}
 .ig-group.other .ig-bubble{background:#efebe7}
+
+/* Han & Hwan: retain the existing message layout, with Dohwan’s blue accent. */
+.ig-group.dohwan .ig-bubble{background:#dbeaf7;color:#294b6c}
+
+.cloud-unified-upload{background:#f8e9b0;font-weight:700;flex:1 1 180px}.cloud-import-preview .cloud-import-counts{padding-left:20px;margin:12px 0;line-height:1.7}.cloud-import-counts li{margin:6px 0;overflow-wrap:anywhere}.cloud-import-counts small{display:block;font-size:11px;line-height:1.6;color:#736257}.cloud-import-preview .cloud-import-actions{flex-wrap:wrap}.cloud-import-actions button{flex:1 1 auto}.cloud-import-preview .cloud-import-actions #yhImportConfirm{background:#442216;color:#fff0af;border:1px solid #442216}
 </style></head>
 <body><main class="desktop">
 <div class="archive-folder-scene" hidden aria-hidden="true">
@@ -3279,7 +3284,7 @@ const YHCloud=(()=>{
  const clone=x=>JSON.parse(JSON.stringify(x));
  const blank=clone(window.YH_DATA);
  let session=null,owner=false,ready=false,publicReady=false,version=null,busy=false,status="",refreshing=null;
- let publishPending=false;
+ let publishPending=false,importPending=null,lastImport=null;
  let orders=[], shared=null, sharedToken="", sharedLoading=false, activeOrder=null, published=null;
  const images=new Map();
  const mediaPath=v=>typeof v==="string"&&/^yh-private\/[a-f0-9-]+\.(?:png|jpg|webp|gif)$/.test(v);
@@ -3404,7 +3409,7 @@ const YHCloud=(()=>{
   return visit(d);
  }
  function keep(s){session=s;try{sessionStorage.setItem(SESSION,JSON.stringify(s))}catch{}}
- function clear(){publishPending=false;session=null;owner=false;version=null;orders=[];activeOrder=null;published=null;images.clear();mediaEpoch++;mediaQueue.clear();if(mediaTimer){clearTimeout(mediaTimer);mediaTimer=0}shared=null;sharedToken="";try{sessionStorage.removeItem(SESSION)}catch{}}
+ function clear(){publishPending=false;importPending=null;lastImport=null;session=null;owner=false;version=null;orders=[];activeOrder=null;published=null;images.clear();mediaEpoch++;mediaQueue.clear();if(mediaTimer){clearTimeout(mediaTimer);mediaTimer=0}shared=null;sharedToken="";try{sessionStorage.removeItem(SESSION)}catch{}}
  async function request(path,{method="GET",body,auth=false,headers={}}={}){
   if(auth)await token();
   const h={apikey:KEY,"Content-Type":"application/json",...headers};if(auth)h.Authorization="Bearer "+session.access_token;
@@ -3524,7 +3529,7 @@ const YHCloud=(()=>{
  function loginView(){return '<section class="cloud-login"><h1>YH 管理員登入</h1><p>請使用在 Supabase 建立的管理員帳號。</p><form id="yhCloudLogin"><label>電子郵件<input type="email" name="email" autocomplete="username" required></label><label>密碼<input type="password" name="password" autocomplete="current-password" required></label><button class="admin-primary" '+(busy?'disabled':'')+'>登入</button></form><p role="status">'+esc(status)+'</p><a href="#cover">返回網站</a></section>'}
  function waitView(){return '<section class="cloud-login"><h1>YH</h1><p>正在連線至資料庫…</p></section>'}
  function closedView(){return '<section class="cloud-login"><h1>YH</h1><p>網站尚未公開。</p></section>'}
- function controls(){const locked=busy||YHAdmin.saving,disable=locked?" disabled":"";return '<div class="cloud-strip"><span>目前編輯私人草稿</span><span class="cloud-operation-state" role="status">'+(locked?"處理中，完成後即可發布…":"可以匯入／發布")+'</span><label class="cloud-upload">匯入網站初始資料 JSON<input type="file" accept=".json,application/json" id="yhCloudImport"'+disable+'></label><label class="cloud-upload">僅更新個人資料 JSON<input type="file" accept=".json,application/json" id="yhProfileImport"'+disable+'></label><label class="cloud-upload">僅更新雙人資料 JSON<input type="file" accept=".json,application/json" id="yhCoupleImport"'+disable+'></label><label class="cloud-upload">僅匯入主線故事 JSON<input type="file" accept=".json,application/json" id="yhStoryImport"'+disable+'></label><label class="cloud-upload">更新主線故事＋日常 JSON<input type="file" accept=".json,application/json" id="yhStoryDailyImport"'+disable+'></label><label class="cloud-upload">僅新增 Inbox 聊天 JSON<input type="file" accept=".json,application/json" id="yhInboxImport"'+disable+'></label><button type="button" id="yhPublish"'+disable+'>發布網站</button><button id="yhUnpublish"'+disable+'>停止公開</button><button id="yhCloudLogout"'+disable+'>登出</button></div>'+ (publishPending?'<section class="cloud-publish-confirm" role="group" aria-label="確認發布網站"><strong>確認發布網站？</strong><p>將公開目前已儲存的草稿與圖片。任何人都可以瀏覽公開內容。</p><div><button type="button" id="yhPublishCancel"'+disable+'>取消</button><button type="button" id="yhPublishConfirm"'+disable+'>確認發布</button></div></section>':'')+'<p role="status" class="admin-status cloud-result">'+esc(status)+'</p>'}
+ function controls(){const locked=busy||YHAdmin.saving,disable=locked?" disabled":"",editDisable=locked||YHAdmin.editing?" disabled":"";return '<div class="cloud-strip"><span>目前編輯私人草稿</span><span class="cloud-operation-state" role="status">'+(locked?"處理中，完成後即可發布…":YHAdmin.editing?"請先儲存或關閉個別編輯":"可以匯入／發布")+'</span><label class="cloud-upload cloud-unified-upload">內容更新 · 匯入 JSON<input type="file" accept=".json,application/json" id="yhUnifiedImport"'+editDisable+'></label><button type="button" id="yhBackupDownload"'+disable+'>下載草稿備份</button>'+(undoAvailable()?'<button type="button" id="yhImportUndo"'+editDisable+'>還原上次匯入</button>':'')+'<button type="button" id="yhPublish"'+(importPending?" disabled":disable)+'>發布網站</button><button id="yhUnpublish"'+disable+'>停止公開</button><button id="yhCloudLogout"'+disable+'>登出</button></div>'+importPreviewView(disable)+(publishPending?'<section class="cloud-publish-confirm" role="group" aria-label="確認發布網站"><strong>確認發布網站？</strong><p>將公開目前已儲存的草稿與圖片。任何人都可以瀏覽公開內容。</p><div><button type="button" id="yhPublishCancel"'+disable+'>取消</button><button type="button" id="yhPublishConfirm"'+disable+'>確認發布</button></div></section>':'')+'<p role="status" class="admin-status cloud-result">'+esc(status)+'</p>'}
  async function submit(e){if(e.target.id!=="yhCloudLogin")return;e.preventDefault();if(busy)return;const f=new FormData(e.target),email=String(f.get("email")),password=String(f.get("password"));busy=true;status="登入中…";render();try{await login(email,password)}catch(err){status="登入失敗："+err.message}finally{busy=false;render()}}
  function applyStoryUpdate(current,pack){
   if(pack?.type!=="yh-story-update-v1"||!Array.isArray(pack.stories)||!pack.stories.length||pack.stories.some(s=>!s||!/^ep[0-9]+$/.test(s.id)||typeof s.title!=="string"||!s.title.trim()||!/^\d{4}-\d{2}-\d{2}$/.test(s.date)||!Number.isFinite(Date.parse(s.date))||typeof s.body!=="string"||!s.body.trim()||typeof s.place!=="string"||typeof s.time!=="string"||typeof s.summary!=="string")||new Set(pack.stories.map(s=>s.id)).size!==pack.stories.length)throw Error("不是可用的主線故事更新檔");
@@ -3622,36 +3627,182 @@ const YHCloud=(()=>{
   p.notes=[...old,...notes.filter(n=>!old.some(x=>x.id===n.id)).map(({id,section,field,anchor,occurrence,text,image,url,hidden})=>({id,section,field,anchor,occurrence,text,image,url,hidden}))];
   return d;
  }
- async function change(e){
-  const onlyCombined=e.target.id==="yhStoryDailyImport",onlyStory=e.target.id==="yhStoryImport",onlyInbox=e.target.id==="yhInboxImport",onlyProfile=e.target.id==="yhProfileImport",onlyCouple=e.target.id==="yhCoupleImport";
-  if((!onlyCombined&&!onlyStory&&!onlyInbox&&!onlyProfile&&!onlyCouple&&e.target.id!=="yhCloudImport")||e.type!=="change"||!owner||busy||YHAdmin.saving)return;
-  const f=e.target.files[0];if(!f)return;
-  if(!confirm(onlyCombined?"更新這批主線章節、對應時間線與日常篇？未列出的故事、日常、圖片及其他資料都會保留。":onlyCouple?"僅更新雙人關係與稱呼文字？保留感情發展、圖片及其他內容；新增的註記可於私人草稿確認後發布。":onlyProfile?"僅更新柳丹泰與韓奕煐的個人文字資料？原本圖片、雙人檔案、故事、相簿及其他資料都會保留。":onlyInbox?"將聊天紀錄新增至私人草稿？同 ID 紀錄會略過，所有現有資料都會保留。":onlyStory?"更新主線故事及其連結的時間線事件？友情篇、其他角色、圖片、衣櫃、日常及未連結主線的時間線內容保留。":"將此 JSON 匯入私人草稿？現有草稿會被替換。")){e.target.value="";return;}
-  busy=true;status="正在讀取匯入檔…";
-  const state=document.querySelector(".cloud-operation-state");if(state)state.textContent=status;
-  for(const control of document.querySelectorAll(".cloud-strip button,.cloud-strip input"))if(control!==e.target)control.disabled=true;
-  let fileTimer;
-  try{
-   const reading=new Promise((resolve,reject)=>{
-    const reader=new FileReader();
-    reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(Error("無法讀取檔案，請重新下載 JSON 再選取"));
-    reader.onabort=()=>reject(Error("讀取檔案已取消"));
-    fileTimer=setTimeout(()=>{reader.abort();reject(Error("讀取檔案逾時"))},20000);
-    reader.readAsText(f,"UTF-8");
-   });
-   // Keep the file input connected until the mobile file reader has completed.
-   const raw=await reading;clearTimeout(fileTimer);
-   status="正在匯入並儲存私人草稿…";render();
-   const pack=JSON.parse(raw.replace(/^\uFEFF/,"")),inboxResult=onlyInbox?appendInbox(window.YH_DATA,pack):null,d=inboxResult?inboxResult.data:onlyCombined?applyStoryDailyUpdate(window.YH_DATA,pack):onlyStory?applyStoryUpdate(window.YH_DATA,pack):onlyProfile?applyProfileUpdate(window.YH_DATA,pack):onlyCouple?applyCoupleUpdate(window.YH_DATA,pack):pack;
-   if(!safeData(d))throw Error("不是可用的 YH 資料檔");
-   if(!onlyCombined&&!onlyStory&&!onlyInbox&&!onlyProfile&&!onlyCouple){d.album=d.album.filter(x=>!x.placeholder||x.image);d.outfits=d.outfits.filter(x=>!x.placeholder||x.image);}
-   if(onlyInbox&&!inboxResult.count){status="這批聊天紀錄已存在，未覆蓋任何資料。";return;}
-   yhSocialDefaults(d);await saveDraft(d);replaceData(d);YHAdmin.reset();status=onlyCombined?"已更新 "+pack.stories.length+" 篇主線與 "+pack.daily.length+" 篇日常至私人草稿，其他資料保留。":onlyCouple?"雙人文字資料已更新；感情發展、圖片及其他內容均保留。":onlyProfile?"兩人的個人文字資料已更新；圖片、雙人檔案及其他內容均保留。":onlyInbox?"已新增 "+inboxResult.count+" 篇聊天紀錄至私人草稿；原有資料保留。":onlyStory?"主線故事與章節時間線已更新至私人草稿，其他資料保留。":"已匯入私人草稿。";
-  }catch(err){status="匯入失敗："+err.message;alert(status)}finally{clearTimeout(fileTimer);busy=false;render()}
+ // Unified content updates are validated and prepared on an isolated copy.
+ // Existing record IDs, media, annotation metadata and unrelated rows are retained.
+ const contentLabels={stories:"故事",daily:"日常片段",timeline:"時間線",inbox:"Inbox",profiles:"角色資料",album:"相簿",outfits:"衣櫃",cover:"封面",homeQQ:"QQ 人",storyCovers:"故事封面"};
+ const validID=v=>typeof v==="string"&&/^[A-Za-z0-9_-]+$/.test(v);
+ const validISO=v=>typeof v==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&!!dateParts(v);
+ const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+ function mergeTextRecords(current,pack){
+  const d=clone(current),storyRows=pack.stories??[],dailyRows=pack.daily??[];
+  const fields=["title","date","end","dateLabel","datePrecision","ageDate","place","time","summary","body"];
+  if(!Array.isArray(storyRows)||!Array.isArray(dailyRows)||[...storyRows,...dailyRows].some(r=>!r||!validID(r.id))||new Set([...storyRows,...dailyRows].map(r=>r.id)).size!==storyRows.length+dailyRows.length)throw Error("內容 ID 格式錯誤或重複");
+  const updated=[],touched=new Set();
+  for(const r of storyRows){
+   const collection=r.collection;
+   if(!["couple","hanhwan","aoliu"].includes(collection))throw Error("故事分類不正確："+r.id);
+   if(d.daily.some(x=>x.id===r.id)||d.stories.some(x=>x.id===r.id&&storyCollection(x)!==collection))throw Error("章節 ID 與其他內容重複："+r.id);
+   const matches=d.stories.filter(x=>x.id===r.id||(storyCollection(x)===collection&&r.title&&x.title===r.title));
+   if(matches.length>1||matches[0]&&touched.has(matches[0].id))throw Error("找到多筆相同章節，請先確認："+r.title);
+   const prior=matches[0],id=prior?.id||r.id;
+   if(touched.has(id))throw Error("章節重複："+id);
+   const n={...prior,id,collection};
+   for(const k of fields)if(Object.hasOwn(r,k)){if(typeof r[k]!=="string")throw Error("文字欄位格式不正確："+id+" / "+k);if(k==="summary"&&!r[k]&&prior?.summary)continue;n[k]=r[k];}
+   if(!n.title?.trim()||!n.body?.trim()||!(validISO(n.date)||n.date===""&&n.dateLabel?.trim())||n.end&&(!validISO(n.end)||!validISO(n.date)||n.end<n.date)||n.ageDate&&!validISO(n.ageDate))throw Error("故事日期或正文格式不符："+id);
+   if(n.datePrecision!==undefined&&!["day","range","undated"].includes(n.datePrecision))throw Error("日期精度不符："+id);
+   updated.push(n);touched.add(id);
+   if(!n.date)continue; // Undated bonus stays in its chapter collection, not on a fabricated timeline date.
+   const linked=d.timeline.filter(e=>e.chapter===id);
+   if(linked.length>1||linked[0]&&linked[0].category!==collection)throw Error("章節已有衝突的時間線："+id);
+   let event=linked[0];
+   if(r.legacyEvent!==undefined){
+    const legacy=r.legacyEvent;
+    if(!legacy||!validID(legacy.id)||typeof legacy.title!=="string")throw Error("既有事件辨識格式不符："+id);
+    const old=d.timeline.find(e=>e.id===legacy.id);
+    if(old&&old!==event){
+     if(old.category!==collection||old.title!==legacy.title||old.chapter||event)throw Error("舊時間線已有不同內容，請先確認："+legacy.title);
+     event=old;
+    }
+   }
+   if(!event){let eid="story-"+id;while(d.timeline.some(e=>e.id===eid))eid+="-new";event={id:eid,category:collection,chapter:id};d.timeline.push(event);}
+   Object.assign(event,{chapter:id,title:n.title,date:n.date,dateLabel:n.dateLabel||"",end:n.end||""});
+  }
+  // Each imported collection follows its file's chapter order. Unmentioned records retain relative order.
+  for(const c of ["couple","hanhwan","aoliu"]){
+   const batch=updated.filter(x=>x.collection===c);if(!batch.length)continue;
+   const ids=new Set(batch.map(x=>x.id)),first=d.stories.findIndex(x=>ids.has(x.id));
+   if(first<0)d.stories.push(...batch);
+   else d.stories=[...d.stories.slice(0,first),...batch,...d.stories.slice(first).filter(x=>!ids.has(x.id))];
+  }
+  if(updated.some(x=>x.date))d.timeline.sort((a,b)=>String(a.date||"").localeCompare(String(b.date||"")));
+  const seen=new Set();
+  for(const r of dailyRows){
+   if(d.stories.some(x=>x.id===r.id)||d.timeline.some(x=>x.id===r.id))throw Error("日常 ID 與其他內容重複："+r.id);
+   const matches=d.daily.filter(x=>x.id===r.id||r.title&&x.title===r.title);
+   if(matches.length>1||matches[0]&&seen.has(matches[0].id))throw Error("有重複的日常篇："+r.title);
+   const prior=matches[0],n={...prior,id:prior?.id||r.id};
+   for(const k of fields)if(Object.hasOwn(r,k)){if(typeof r[k]!=="string")throw Error("日常文字欄位格式不符："+r.id);if(k==="summary"&&!r[k]&&prior?.summary)continue;n[k]=r[k];}
+   if(!n.title?.trim()||!n.body?.trim()||!(validISO(n.date)||n.date===""&&n.dateLabel?.trim())||n.end&&(!validISO(n.end)||!validISO(n.date)||n.end<n.date)||n.ageDate&&!validISO(n.ageDate))throw Error("日常日期或正文格式不符："+r.id);
+   if(prior)d.daily[d.daily.indexOf(prior)]=n;else d.daily.push(n);seen.add(n.id);
+  }
+  return d;
  }
+ function preserveProfileFields(before,next){
+  // Keep legacy text updates compatible without dropping unmentioned items or sections.
+  for(const p of next.profiles){
+   const old=before.profiles.find(x=>x.id===p.id);if(!old)continue;
+   for(const s of p.sections){
+    const prev=old.sections.find(x=>x.title===s.title);
+    if(prev&&Array.isArray(prev.items)&&Array.isArray(s.items)){
+     const m=new Map(s.items),keys=new Set(prev.items.map(x=>x[0]));
+     s.items=[...prev.items.map(([k,v])=>[k,m.has(k)?m.get(k):v]),...s.items.filter(([k])=>!keys.has(k))];
+    }
+   }
+   const sections=new Map(p.sections.map(s=>[s.title,s])),oldTitles=new Set(old.sections.map(s=>s.title));
+   p.sections=[...old.sections.map(s=>sections.get(s.title)||s),...p.sections.filter(s=>!oldTitles.has(s.title))];
+  }
+  return next;
+ }
+ function dispatchContent(current,pack,nested=false){
+  if(!pack||typeof pack!=="object"||Array.isArray(pack))throw Error("不是可用的 JSON 更新檔");
+  switch(pack.type){
+   case "yh-content-update-v1":{
+    if(nested)throw Error("更新檔不能重複包裝");
+    const keys=["stories","daily","inbox","profiles","couple","updates"];
+    if(Object.keys(pack).some(k=>k!=="type"&&!keys.includes(k))||!keys.some(k=>pack[k]!==undefined))throw Error("不支援的更新分類，未變更資料");
+    let d=mergeTextRecords(current,pack);
+    if(pack.inbox!==undefined)d=appendInbox(d,{type:"yh-inbox-import-v1",inbox:pack.inbox}).data;
+    if(pack.profiles!==undefined)d=preserveProfileFields(d,applyProfileUpdate(d,{type:"yh-profile-update-v1",profiles:pack.profiles}));
+    if(pack.couple!==undefined)d=preserveProfileFields(d,applyCoupleUpdate(d,{type:"yh-couple-update-v1",profile:pack.couple}));
+    if(pack.updates!==undefined){if(!Array.isArray(pack.updates)||pack.updates.length>20)throw Error("更新組合格式不符");for(const item of pack.updates){if(!["yh-story-update-v1","yh-story-daily-update-v1","yh-inbox-import-v1","yh-profile-update-v1","yh-couple-update-v1"].includes(item?.type))throw Error("組合檔只接受文字更新");d=dispatchContent(d,item,true).data;}}
+    return {data:d,full:false,label:"內容更新"};
+   }
+   case "yh-story-update-v1":
+   case "yh-story-daily-update-v1":{
+    if(!Array.isArray(pack.stories)||pack.type==="yh-story-daily-update-v1"&&!Array.isArray(pack.daily)||pack.stories.some(r=>!r||!/^ep[0-9]+$/.test(r.id)))throw Error("主線故事檔格式不符");
+    return {data:mergeTextRecords(current,{stories:pack.stories.map(r=>({...r,collection:"couple"})),daily:pack.daily||[]}),full:false,label:"主線與日常更新"};
+   }
+   case "yh-inbox-import-v1":return {data:appendInbox(current,pack).data,full:false,label:"Inbox 新增"};
+   case "yh-profile-update-v1":return {data:preserveProfileFields(current,applyProfileUpdate(current,pack)),full:false,label:"個人資料更新"};
+   case "yh-couple-update-v1":return {data:preserveProfileFields(current,applyCoupleUpdate(current,pack)),full:false,label:"雙人資料更新"};
+   case "yh-content-backup-v1":if(nested||!safeData(pack.data))throw Error("備份格式不符");return {data:clone(pack.data),full:true,label:"完整草稿還原"};
+   default:if(nested||pack.type!==undefined||!safeData(pack))throw Error("不支援此檔案格式，請使用 YH 內容更新 JSON");return {data:clone(pack),full:true,label:"完整初始資料替換"};
+  }
+ }
+ function importDiff(before,after){
+  const rows=[];
+  for(const key of new Set([...Object.keys(before),...Object.keys(after)])){
+   const a=before[key],b=after[key];
+   if(eq(a,b))continue;
+   if(Array.isArray(a)&&Array.isArray(b)&&[...a,...b].every(x=>x&&typeof x==="object"&&validID(x.id))&&new Set(a.map(x=>x.id)).size===a.length&&new Set(b.map(x=>x.id)).size===b.length){
+    const old=new Map(a.map(x=>[x.id,x])),next=new Map(b.map(x=>[x.id,x]));
+    const added=b.filter(x=>!old.has(x.id)),changed=b.filter(x=>old.has(x.id)&&!eq(old.get(x.id),x)),removed=a.filter(x=>!next.has(x.id));
+    rows.push({name:contentLabels[key]||key,added:added.length,changed:changed.length,removed:removed.length,names:[...added,...changed].map(x=>x.title||x.chinese||x.name||x.id),order:!added.length&&!changed.length&&!removed.length});
+   }else rows.push({name:contentLabels[key]||key,added:0,changed:1,removed:0,names:[],order:false});
+  }
+  return rows;
+ }
+ function previewImport(pack,filename){
+  const before=clone(window.YH_DATA),result=dispatchContent(before,pack),after=yhSocialDefaults(result.data);
+  if(!safeData(after))throw Error("更新結果格式不符，草稿未變更");
+  return {before,after,version,full:result.full,label:result.label,filename,rows:importDiff(before,after)};
+ }
+ function undoAvailable(){return !!lastImport&&lastImport.version===version&&eq(lastImport.after,window.YH_DATA);}
+ function downloadBackup(data){
+  const blob=new Blob([JSON.stringify({type:"yh-content-backup-v1",data},null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url;a.download="YH-backup-"+new Date().toISOString().replace(/[:.]/g,"-")+".json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ }
+ function importPreviewView(disable){
+  if(!importPending)return "";
+  const p=importPending;
+  return '<section class="cloud-publish-confirm cloud-import-preview" role="group" aria-label="匯入預覽"><strong>'+esc(p.label)+'｜匯入預覽</strong><p>'+esc(p.filename)+'</p>'+
+   (p.full?'<p><strong>注意：此檔會完整替換草稿，可能移除現有資料及圖片連結。</strong> 建議先下載下方的目前備份。</p>':'<p>僅更新列出的內容。原有圖片、繪師資料與未列出內容保留。尚未儲存或發布。</p>')+
+   (p.rows.length?'<ul class="cloud-import-counts">'+p.rows.map(r=>'<li><strong>'+esc(r.name)+'</strong>：'+(r.order?'調整順序':"新增 "+r.added+" ・ 修改 "+r.changed+" ・ 移除 "+r.removed)+(r.names.length?'<small>'+esc(r.names.join("、"))+'</small>':"")+'</li>').join("")+'</ul>':'<p>內容完全相同，不需要重新儲存。</p>')+
+   '<div class="cloud-import-actions"><button type="button" id="yhImportBackup"'+disable+'>下載更新前備份</button><button type="button" id="yhImportCancel"'+disable+'>取消</button>'+(p.rows.length?'<button type="button" id="yhImportConfirm"'+disable+'>'+ (p.full?'確認完整替換':'確認匯入草稿')+'</button>':'')+'</div></section>';
+ }
+ async function unifiedChange(e){
+  if(e.type!=="change"||!owner||busy||YHAdmin.saving)return;
+  const f=e.target.files?.[0];if(!f)return;
+  if(YHAdmin.editing){e.target.value="";status="請先儲存或關閉個別資料編輯，再匯入。";render();return;}
+  if(f.size>25*1024*1024){e.target.value="";status="更新檔須小於 25 MB；未變更資料。";render();return;}
+  importPending=null;publishPending=false;busy=true;status="正在讀取並檢查更新檔…";
+  const state=document.querySelector(".cloud-operation-state");if(state)state.textContent=status;
+  for(const c of document.querySelectorAll(".cloud-strip button,.cloud-strip input"))if(c!==e.target)c.disabled=true;
+  let timer;
+  try{
+   const raw=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(Error("無法讀取檔案"));reader.onabort=()=>reject(Error("讀取取消"));timer=setTimeout(()=>{reader.abort();reject(Error("讀取逾時"))},20000);reader.readAsText(f,"UTF-8");});
+   importPending=previewImport(JSON.parse(String(raw).replace(/^\uFEFF/,"")),f.name||"JSON 更新檔");
+   status="請查看匯入預覽，確認後才會儲存。";
+  }catch(err){status="匯入檢查失敗："+err.message+"；未變更草稿。";}
+  finally{clearTimeout(timer);e.target.value="";busy=false;render();document.querySelector(".cloud-import-preview")?.scrollIntoView({block:"nearest"});}
+ }
+ async function commitUnified(){
+  const p=importPending;if(!p||!p.rows.length)return;
+  if(YHAdmin.editing||p.version!==version||!eq(p.before,window.YH_DATA)){importPending=null;status="草稿已有其他修改，請關閉編輯後重新選取更新檔。";render();return;}
+  busy=true;status="正在儲存私人草稿…";render();
+  try{
+   await saveDraft(p.after);replaceData(p.after);lastImport={before:p.before,after:clone(window.YH_DATA),version};importPending=null;YHAdmin.reset();status="內容已匯入私人草稿；尚未發布。";
+  }catch(err){status="匯入儲存失敗："+err.message+"；請確認連線後再試。";}
+  finally{busy=false;render();}
+ }
+ async function undoUnified(){
+  if(!undoAvailable()||YHAdmin.editing){status="草稿已有後續修改，請使用下載的備份還原。";render();return;}
+  publishPending=false;importPending=previewImport({type:"yh-content-backup-v1",data:lastImport.before},"本次更新前的暫存備份");importPending.label="還原上次匯入前的草稿";status="請確認還原內容。";render();
+ }
+
+ async function change(e){if(e.target.id==="yhUnifiedImport")return unifiedChange(e);}
+
  async function click(e){
-  const el=e.target.closest("#yhCloudLogout,#yhPublish,#yhPublishCancel,#yhPublishConfirm,#yhUnpublish,#yhCreateOrder,[data-order-action]");
+  const el=e.target.closest("#yhBackupDownload,#yhImportUndo,#yhImportBackup,#yhImportCancel,#yhImportConfirm,#yhCloudLogout,#yhPublish,#yhPublishCancel,#yhPublishConfirm,#yhUnpublish,#yhCreateOrder,[data-order-action]");
   if(!el||busy||!owner||YHAdmin.saving)return;
+  if(["yhBackupDownload","yhImportBackup","yhImportUndo","yhImportCancel","yhImportConfirm"].includes(el.id)){
+   e.preventDefault?.();
+   if(el.id==="yhBackupDownload"||el.id==="yhImportBackup"){try{downloadBackup(el.id==="yhImportBackup"&&importPending?importPending.before:window.YH_DATA);}catch(err){status="無法下載備份："+err.message;render();}return;}
+   if(el.id==="yhImportCancel"){importPending=null;status="已取消匯入；草稿未變更。";render();return;}
+   if(el.id==="yhImportUndo")return undoUnified();
+   return commitUnified();
+  }
+  if(importPending&&["yhPublish","yhPublishConfirm"].includes(el.id))return;
   const action=el.dataset.orderAction,x=orders.find(o=>o.id===el.dataset.orderId);
   if(action==="new"||action==="load"){activeOrder=action==="load"&&!x?.revoked?x.id:null;commissionDraft=action==="load"&&x?clone(x.payload.draft):defaultCommission();go("ref/commission");return}
   if(action==="copy"&&x){await copyLink(x.token);return}
@@ -3996,7 +4147,7 @@ const YHAdmin=(()=>{
  const sorting=sortState?.g===g;
  const sortButton=sortableGroup(g)&&!sorting&&!(selection?.g===g&&!origin)?'<button type="button" data-yh-sort-start '+(saving||YHCloud.busy?'disabled':'')+'>調整排序</button>':"";
  const feedback=sortableGroup(g)&&sortFeedback?'<p class="admin-sort-saved" role="status">'+e(sortFeedback)+'</p>':"";
- return '<article class="admin-page"><div class="admin-title"><div><h1>YH 管理後台</h1><p>雲端管理 · 私人草稿 <small>版本 2027.01.01-r14</small></p></div><a href="#files">返回網站 ↗</a></div>'+(sorting?'<p class="admin-hint">先儲存排序，再發布網站。</p>':YHCloud.controls())+'<div class="admin-layout">'+nav+'<div class="admin-main">'+(!g?dashboard:'<div class="admin-section-title"><h2>'+e(title(g))+'</h2><div class="admin-title-actions">'+sortButton+(!sorting&&["homeQQ","stories","timeline","daily","album","outfits","refstyles","socialPosts","inbox"].includes(g)?'<button data-yh-action="add">＋ 新增</button>':"")+'</div></div>'+feedback+(sorting?sortPanel():g==="commissions"?commissionList():selection?.g===g&&!origin?editor():(g==="album"?batchForm():g==="homeQQ"?qqBatchForm():"")+recordCards(g)))+'</div></div><p class="admin-status" role="status">'+e(notice)+'</p>'+(g==="album"?albumDeleteFeedbackView():"")+'</article>';
+ return '<article class="admin-page"><div class="admin-title"><div><h1>YH 管理後台</h1><p>雲端管理 · 私人草稿 <small>版本 2027.01.01-r15</small></p></div><a href="#files">返回網站 ↗</a></div>'+(sorting?'<p class="admin-hint">先儲存排序，再發布網站。</p>':YHCloud.controls())+'<div class="admin-layout">'+nav+'<div class="admin-main">'+(!g?dashboard:'<div class="admin-section-title"><h2>'+e(title(g))+'</h2><div class="admin-title-actions">'+sortButton+(!sorting&&["homeQQ","stories","timeline","daily","album","outfits","refstyles","socialPosts","inbox"].includes(g)?'<button data-yh-action="add">＋ 新增</button>':"")+'</div></div>'+feedback+(sorting?sortPanel():g==="commissions"?commissionList():selection?.g===g&&!origin?editor():(g==="album"?batchForm():g==="homeQQ"?qqBatchForm():"")+recordCards(g)))+'</div></div><p class="admin-status" role="status">'+e(notice)+'</p>'+(g==="album"?albumDeleteFeedbackView():"")+'</article>';
  }
  function template(g){const id=uid();if(g==="homeQQ")return {id,title:"QQ 人 "+((window.YH_DATA.homeQQ||[]).length+1),image:""};if(g==="stories")return {id,collection:"couple",title:"",date:"",place:"",time:"",summary:"",body:""};if(g==="daily")return {id,title:"",date:"",dateLabel:"",place:"",time:"",summary:"",body:""};if(g==="inbox")return {id,title:"",date:"",time:"",messages:[newMessage()],hidden:false};if(g==="socialPosts")return {id,category:"dantae",kind:"post",title:"",date:"",image:"",variants:[],artist:"",likes:"",body:"",translation:"",commentThreads:[],order:100,hidden:false};if(g==="album")return {id,title:"",category:"雙人",artist:"",artistUrl:"",date:"",image:"",variants:[],ratio:"4/5",tone:"cream",order:100,note:"",placeholder:false,hidden:false};if(g==="outfits")return {id,title:"",category:"柳丹泰",source:"委託",artist:"",sourceUrl:"",image:"",tone:"gold",order:100,note:"",placeholder:false,hidden:false};if(g==="timeline")return {id,title:"",category:"couple",date:"2023-01-01",end:"",chapter:"",place:"",body:""};if(g==="refstyles")return {id,title:"",image:"",credit:"",sourceUrl:"",note:""};return {id,title:"",date:"",place:"",time:"",summary:"",body:""}}
  function add(g){sortFeedback="";let p=[g];if(g==="refstyles"){const person=prompt("新增給誰？輸入 1 丹泰／2 奕煐","1");if(!["1","2"].includes(person))return;const kind=prompt("輸入 1 服裝／2 髮型","1");if(!["1","2"].includes(kind))return;p=["refGuide","styling",person==="1"?"dantae":"yeyoung",kind==="1"?"outfits":"hair"]}const a=get(window.YH_DATA,p);selection=desc(g,a.length,[...p,a.length],"新增"+title(g));draft=template(g);origin="";notice="";preview=false;render()}
@@ -4112,7 +4263,7 @@ const YHAdmin=(()=>{
  function localView(parts){const x=list.find(x=>x.id===parts[1]);if(!x||x.revoked)return '<section class="admin-unavailable"><h1>委託資料無法閱覽</h1><p>此本機委託單不存在或已撤銷。</p><a href="#admin/commissions">返回委託單管理</a></section>';
   const old=commissionDraft;commissionDraft=x.draft;try{return commissionViewer(parts[2]==="two"?"yeyoung":"dantae").replaceAll("#ref/commission/preview/","#commission-local/"+x.id+"/").replace('href="#ref/commission">返回編輯','href="#admin/commissions">返回管理')}finally{commissionDraft=old}}
  function reset(){finishSortDrag(true);sortState=null;sortFeedback="";pendingAlbumDelete=null;albumDeleteFeedback="";selection=null;draft=null;origin="";preview=false;notice="";owner=false;}
- return {batch,page,get saving(){return saving},inline,before,change,click,localView,records,reset};
+ return {batch,page,get saving(){return saving},get editing(){return !!selection},inline,before,change,click,localView,records,reset};
 })();
 </script>
 <script>
@@ -4333,7 +4484,7 @@ function storyPlain(raw){
 const storyHasKorean=s=>/[\u1100-\u11ff\u3130-\u318f\uac00-\ud7af]/.test(s);
 const storyHasChinese=s=>/[\u3400-\u9fff]/.test(s);
 const storySender=p=>{
- const m=storyPlain(p).match(/^@(on1yudantae_|ye\.ong|seoyong)\s*[:：]?$/i);
+ const m=storyPlain(p).match(/^@(on1yudantae_|ye\.ong|seoyong|d0hwanii)\s*[:：]?$/i);
  return m?m[1].toLowerCase():"";
 };
 function storyIGHead(p){
@@ -4355,7 +4506,9 @@ function storyDialogue(a,b){
 function storyIGMessage(parts,i){
  const raw=parts[i],p=storyPlain(raw);
  if(!p||p==="<p />"||p==="---"||storySender(raw)||storyIGHead(raw))return null;
- if(/^（[^）]*(?:傳送|傳來|貼圖|照片|圖片)[^）]*）$/.test(p))return {kind:"note",text:p,next:i+1};
+ if(/^（[^）]*(?:傳送|傳來|貼圖|照片|圖片)[^）]*）$/.test(p)||/^［[\s\S]+］$/.test(p))return {kind:"note",text:p,next:i+1};
+ if(dateParts(p))return {kind:"note",text:fmtDate(p),next:i+1};
+ if(!/[\p{L}\p{N}]/u.test(p)&&/\p{Extended_Pictographic}/u.test(p))return {original:p,translation:"",next:i+1};
  if(!storyHasKorean(p)&&!(/[A-Za-z]/.test(p)&&!storyHasChinese(p)&&i+1<parts.length&&storyTranslation(parts[i+1])))return null;
  // Both languages sometimes appear in the same paragraph, on separate lines or separated by a space.
  const lines=p.split(/\n+/).map(x=>x.trim()).filter(Boolean);
@@ -4387,7 +4540,7 @@ function storyIGCard(parts,start,context){
  const header='<div class="ig-card-head"><span class="ig-camera" aria-hidden="true"></span><div><strong>Instagram</strong><span>Direct messages</span></div></div>';
  const meta=info?'<div class="'+(isReply?"ig-context":"ig-date")+'">'+esc(isReply?info:fmtDate(info))+'</div>':"";
  const body=groups.map(({sender,msgs})=>{
-  const side=sender==="on1yudantae_"?"dantae":sender==="ye.ong"?"yeyoung":"other";
+  const side=sender==="on1yudantae_"?"dantae":sender==="ye.ong"?"yeyoung":sender==="d0hwanii"?"dohwan":"other";
   let html='<div class="ig-group '+side+'"><span class="ig-sender">'+socialMention("@"+sender)+'</span>';
   for(const m of msgs){
    if(m.kind==="note"){html+='<div class="ig-attachment">'+esc(m.text)+'</div>';continue;}
@@ -4456,7 +4609,7 @@ function storyBody(raw){
 }
 function storyRead(s,back){
  const note=!!s.category&&!D.stories.includes(s);
- return '<article class="story-reader reader-'+storyFont+' face-'+storyFace+'"><div class="reader-tools"><a class="back-link" href="#'+back+'"><i class="warm-chevron left" aria-hidden="true"></i> 返回'+(back.includes("timeline")?"時間線":back.includes("daily")?"日常":"章節列表")+'</a><details class="reader-settings"><summary aria-label="閱讀設定">Aa <span>閱讀設定</span></summary><div class="reader-preferences">'+readerSelect("storyFont","字級",storySizes,storyFont)+readerSelect("storyFace","字體",storyFaces,storyFace)+'</div></details></div><header class="reader-head">'+(dateParts(s.date)?ages(s.date,s.end,storyCollection(s)):'')+'<h1>'+esc(s.title)+'</h1><p class="meta">'+esc([dateDisplay(s),s.place,s.time].filter(Boolean).join(" · "))+'</p>'+(s.meta?'<div class="reader-metadata">'+esc(s.meta)+'</div>':'')+'</header><div class="story-text">'+(s.body?annotatedStory(s):empty("目前沒有故事正文。"))+'</div>'+(!note?'<nav class="reader-nav">'+chapterNav(s)+'</nav>':'')+'</article>';
+ return '<article class="story-reader reader-'+storyFont+' face-'+storyFace+'"><div class="reader-tools"><a class="back-link" href="#'+back+'"><i class="warm-chevron left" aria-hidden="true"></i> 返回'+(back.includes("timeline")?"時間線":back.includes("daily")?"日常":"章節列表")+'</a><details class="reader-settings"><summary aria-label="閱讀設定">Aa <span>閱讀設定</span></summary><div class="reader-preferences">'+readerSelect("storyFont","字級",storySizes,storyFont)+readerSelect("storyFace","字體",storyFaces,storyFace)+'</div></details></div><header class="reader-head">'+(dateParts(s.date||s.ageDate)?ages(s.date||s.ageDate,s.end,storyCollection(s)):'')+'<h1>'+esc(s.title)+'</h1><p class="meta">'+esc([dateDisplay(s),s.place,s.time].filter(Boolean).join(" · "))+'</p>'+(s.meta?'<div class="reader-metadata">'+esc(s.meta)+'</div>':'')+'</header><div class="story-text">'+(s.body?annotatedStory(s):empty("目前沒有故事正文。"))+'</div>'+(!note?'<nav class="reader-nav">'+chapterNav(s)+'</nav>':'')+'</article>';
 }
 function chapterNav(s){
  const list=D.daily.includes(s)?D.daily:D.stories.filter(x=>storyCollection(x)===storyCollection(s)),i=list.indexOf(s);
@@ -4475,11 +4628,11 @@ function storyChapterList(k){
  const events=k==="couple"?[]:D.timeline.filter(e=>e.category===k&&e.body&&!D.stories.some(s=>s.id===e.chapter));
  const card=(s,route)=>{
   const title=String(s.title||""),ep=title.match(/^EP\.\d+/)?.[0],date=dateParts(s.date),end=s.end&&s.end!==s.date?fmtDate(s.end):"";
-  const label=fmtDate(s.dateLabel),start=date?fmtDate(s.date):label||fmtDate(s.date);
+  const label=fmtDate(s.dateLabel),start=s.datePrecision==="range"&&label?label:date?fmtDate(s.date):label||fmtDate(s.date);
   const dateMarkup=start?'<strong>'+esc(start)+'</strong>':"";
-  const extra=date&&label?label.replace(/^.*?～/,"至 "):end?"至 "+end:"";
+  const extra=s.datePrecision==="range"?"":date&&label?label.replace(/^.*?～/,"至 "):end?"至 "+end:"";
   const dateExtra=extra&&extra!==start?'<small>'+esc(extra)+'</small>':"";
-  return '<a class="chapter-item" href="#'+esc(route)+'">'+(dateMarkup?'<div class="chapter-date">'+dateMarkup+dateExtra+'</div>':'<div class="chapter-date chapter-date-empty" aria-hidden="true"></div>')+'<div class="chapter-copy">'+(ep?'<span class="chapter-number">'+esc(ep)+'</span>':"")+'<h2>'+esc(ep?title.replace(/^EP\.\d+\s*[｜|]?\s*/,""):title)+'</h2>'+ages(s.date,s.end,k)+(s.place?'<div class="meta">'+esc(s.place)+'</div>':"")+(s.summary?'<p>'+esc(s.summary)+'</p>':"")+'</div><span class="chapter-arrow warm-chevron" aria-hidden="true"></span></a>';
+  return '<a class="chapter-item" href="#'+esc(route)+'">'+(dateMarkup?'<div class="chapter-date">'+dateMarkup+dateExtra+'</div>':'<div class="chapter-date chapter-date-empty" aria-hidden="true"></div>')+'<div class="chapter-copy">'+(ep?'<span class="chapter-number">'+esc(ep)+'</span>':"")+'<h2>'+esc(ep?title.replace(/^EP\.\d+\s*[｜|]?\s*/,""):title)+'</h2>'+ages(s.date||s.ageDate,s.end,k)+(s.place?'<div class="meta">'+esc(s.place)+'</div>':"")+(s.summary?'<p>'+esc(s.summary)+'</p>':"")+'</div><span class="chapter-arrow warm-chevron" aria-hidden="true"></span></a>';
  };
  return '<div class="chapter-list journal-collection-list">'+(items.length||events.length?items.map(s=>card(s,"story/"+s.id)).join("")+events.map(e=>card(e,"story/event/"+e.id+"/collection/"+k)).join(""):empty("目前尚未收錄故事。"))+'</div>';
 }
